@@ -1,0 +1,435 @@
+{
+  "schema_version": "1.1.0",
+  "locked_by": "Phase1_Contract_Lock_T1_T2_T3",
+  "units": "meters",
+  "coordinate_system": {
+    "canonical": "gltf_threejs_right_handed",
+    "up": "+Y (y=0.000 ground contact plane)",
+    "forward": "+Z",
+    "left": "+X (symmetric across X=0)",
+    "blender_mapping": "blender(x, y, z) = (gltf.x, -gltf.z, gltf.y)"
+  },
+  "baseline_dimensions": {
+    "wheelbase_cruise": 2.15,
+    "tire_radius": 0.39,
+    "tire_diameter": 0.78,
+    "tire_width": 0.42,
+    "rim_outer_radius": 0.255,
+    "rim_inner_bore": 0.185,
+    "ground_clearance_cruise": 0.19,
+    "overall_width_cruise": 0.96,
+    "saddle_height_cruise": 0.76,
+    "front_rake_deg": 24.0,
+    "max_steer_deg": 28.0,
+    "suspension_travel_m": 0.11,
+    "wheelbase_pursuit_spine": 2.38,
+    "wheelbase_pursuit_effective": 2.40118,
+    "wheelbase_combat": 2.19,
+    "wheelbase_crab_strafe": 2.35,
+    "pursuit_ride_height_drop_m": -0.055,
+    "ground_clearance_pursuit": 0.135
+  },
+  "datums": {
+    "DATUM_ORIGIN": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "DATUM_CHASSIS_CORE_CENTER": [
+      0.0,
+      0.46,
+      0.0
+    ],
+    "DATUM_SPINE_FRONT_RAIL_BASE": [
+      0.0,
+      0.56,
+      0.36
+    ],
+    "DATUM_SPINE_REAR_RAIL_BASE": [
+      0.0,
+      0.48,
+      -0.36
+    ],
+    "DATUM_STEERING_HEAD_TOP": [
+      0.0,
+      0.76,
+      0.5
+    ],
+    "DATUM_STEERING_HEAD_BOT": [
+      0.0,
+      0.54,
+      0.59795
+    ],
+    "DATUM_FRONT_SWINGARM_PIVOT_L": [
+      0.16,
+      0.58,
+      0.62
+    ],
+    "DATUM_FRONT_SWINGARM_PIVOT_R": [
+      -0.16,
+      0.58,
+      0.62
+    ],
+    "DATUM_FRONT_SHOCK_UPPER_L": [
+      0.15,
+      0.74,
+      0.54
+    ],
+    "DATUM_FRONT_SHOCK_UPPER_R": [
+      -0.15,
+      0.74,
+      0.54
+    ],
+    "DATUM_FRONT_PORTAL_TRUNNION": [
+      0.0,
+      0.835,
+      1.075
+    ],
+    "DATUM_FRONT_AXLE": [
+      0.0,
+      0.39,
+      1.075
+    ],
+    "DATUM_REAR_SWINGARM_PIVOT_L": [
+      0.17,
+      0.44,
+      -0.44
+    ],
+    "DATUM_REAR_SWINGARM_PIVOT_R": [
+      -0.17,
+      0.44,
+      -0.44
+    ],
+    "DATUM_REAR_SHOCK_UPPER": [
+      0.0,
+      0.68,
+      -0.38
+    ],
+    "DATUM_REAR_SHOCK_LOWER": [
+      0.0,
+      0.8,
+      -0.72
+    ],
+    "DATUM_REAR_PORTAL_TRUNNION": [
+      0.0,
+      0.835,
+      -1.075
+    ],
+    "DATUM_REAR_AXLE": [
+      0.0,
+      0.39,
+      -1.075
+    ],
+    "DATUM_POWERTRAIN_MOUNT": [
+      0.0,
+      0.38,
+      -0.14
+    ],
+    "DATUM_THRUSTER_NOZZLE": [
+      0.0,
+      0.52,
+      -0.64
+    ],
+    "DATUM_SADDLE_PIVOT_FRONT": [
+      0.0,
+      0.67,
+      0.06
+    ],
+    "DATUM_SADDLE_PIVOT_REAR": [
+      0.0,
+      0.64,
+      -0.26
+    ],
+    "DATUM_HANDLEBAR_BASE_L": [
+      0.23,
+      0.8,
+      0.3
+    ],
+    "DATUM_HANDLEBAR_BASE_R": [
+      -0.23,
+      0.8,
+      0.3
+    ],
+    "DATUM_FOOTPEG_L": [
+      0.28,
+      0.31,
+      -0.22
+    ],
+    "DATUM_FOOTPEG_R": [
+      -0.28,
+      0.31,
+      -0.22
+    ],
+    "DATUM_WEAPON_BAY_MOUNT_L": [
+      0.28,
+      0.68,
+      0.46
+    ],
+    "DATUM_WEAPON_BAY_MOUNT_R": [
+      -0.28,
+      0.68,
+      0.46
+    ],
+    "DATUM_GRAPPLE_MOUNT": [
+      0.0,
+      0.79,
+      0.42
+    ],
+    "DATUM_COWL_NOSE_HINGE": [
+      0.0,
+      0.82,
+      0.52
+    ],
+    "DATUM_BAY_DOOR_HINGE_L": [
+      0.2,
+      0.74,
+      0.44
+    ],
+    "DATUM_BAY_DOOR_HINGE_R": [
+      -0.2,
+      0.74,
+      0.44
+    ],
+    "DATUM_AERO_FLAP_HINGE_L": [
+      0.24,
+      0.66,
+      -0.18
+    ],
+    "DATUM_AERO_FLAP_HINGE_R": [
+      -0.24,
+      0.66,
+      -0.18
+    ],
+    "DATUM_FRONT_SHOCK_LOWER_L": [
+      0.15,
+      0.83,
+      0.82
+    ],
+    "DATUM_FRONT_SHOCK_LOWER_R": [
+      -0.15,
+      0.83,
+      0.82
+    ],
+    "DATUM_GRAPPLE_HATCH_HINGE": [
+      0.0,
+      0.83,
+      0.34
+    ],
+    "DATUM_SADDLE_CRADLE_FRONT": [
+      0.0,
+      0.79803,
+      0.08257
+    ],
+    "DATUM_SADDLE_CRADLE_REAR": [
+      0.0,
+      0.72356,
+      -0.35959
+    ],
+    "DATUM_SPINE_FRONT_HYD_BASE_L": [
+      0.085,
+      0.56,
+      0.02
+    ],
+    "DATUM_SPINE_FRONT_HYD_BASE_R": [
+      -0.085,
+      0.56,
+      0.02
+    ],
+    "DATUM_SPINE_FRONT_HYD_ROD_L": [
+      0.085,
+      0.56,
+      0.44
+    ],
+    "DATUM_SPINE_FRONT_HYD_ROD_R": [
+      -0.085,
+      0.56,
+      0.44
+    ],
+    "DATUM_SPINE_REAR_HYD_BASE": [
+      0.0,
+      0.52,
+      -0.06
+    ],
+    "DATUM_SPINE_REAR_HYD_ROD": [
+      0.0,
+      0.52,
+      -0.39
+    ],
+    "DATUM_THRUSTER_PETAL_HINGE_Z": [
+      0.0,
+      0.52,
+      -0.58
+    ]
+  },
+  "part_envelopes_cruise": {
+    "chassis": {
+      "min": [
+        -0.24,
+        0.19,
+        -0.58
+      ],
+      "max": [
+        0.24,
+        0.8,
+        0.68
+      ]
+    },
+    "front_assembly": {
+      "min": [
+        -0.34,
+        0.0,
+        0.46
+      ],
+      "max": [
+        0.34,
+        0.9,
+        1.48
+      ]
+    },
+    "rear_powertrain": {
+      "min": [
+        -0.34,
+        0.0,
+        -1.48
+      ],
+      "max": [
+        0.34,
+        0.9,
+        0.1
+      ]
+    },
+    "ergonomics": {
+      "min": [
+        -0.46,
+        0.24,
+        -0.44
+      ],
+      "max": [
+        0.46,
+        0.94,
+        0.56
+      ]
+    },
+    "armor_aero": {
+      "min": [
+        -0.38,
+        0.24,
+        -0.72
+      ],
+      "max": [
+        0.38,
+        0.94,
+        0.76
+      ]
+    },
+    "weapons": {
+      "min": [
+        -0.34,
+        0.5,
+        0.22
+      ],
+      "max": [
+        0.34,
+        0.88,
+        0.96
+      ]
+    }
+  },
+  "builder_constraints": {
+    "chassis": {
+      "lower_keel_max_z_below_y048": 0.56,
+      "bulkhead_front_max_z": 0.62,
+      "bulkhead_rear_min_z": -0.58,
+      "belly_min_y": 0.19,
+      "front_rail_nested_len_m": 0.34,
+      "rear_rail_nested_len_m": 0.3
+    },
+    "front_assembly": {
+      "swingarm_profile": "high_arch_swan_neck",
+      "swingarm_knee_gltf": [
+        0.16,
+        0.835,
+        0.78
+      ],
+      "portal_bridge_min_y": 0.835,
+      "u_yoke_crown_min_y": 0.805,
+      "u_yoke_inner_abs_x_min": 0.23,
+      "steering_rake_deg": 24.0,
+      "head_tube_outer_radius_m": 0.036,
+      "tire_radius_m": 0.39,
+      "tire_width_m": 0.42
+    },
+    "rear_powertrain": {
+      "swingarm_profile": "high_arch_swan_neck",
+      "swingarm_knee_gltf": [
+        0.17,
+        0.835,
+        -0.68
+      ],
+      "portal_bridge_min_y": 0.835,
+      "u_yoke_crown_min_y": 0.805,
+      "u_yoke_inner_abs_x_min": 0.23,
+      "thruster_petal_hinge_z": -0.58,
+      "thruster_petal_length_m": 0.06,
+      "thruster_closed_exit_z": -0.64,
+      "tire_radius_m": 0.39,
+      "tire_width_m": 0.42
+    },
+    "ergonomics": {
+      "chest_pad_cruise_max_z": 0.34,
+      "chest_pad_cruise_max_y": 0.85,
+      "chest_pad_max_abs_x": 0.14,
+      "saddle_rear_max_abs_x": 0.16,
+      "four_bar_L1_m": 0.13,
+      "four_bar_L2_m": 0.44839,
+      "four_bar_L3_m": 0.13
+    },
+    "armor_aero": {
+      "bay_door_closed_min_abs_x": 0.25,
+      "bay_door_closed_max_abs_x": 0.375,
+      "bay_door_closed_max_z": 0.67,
+      "bay_door_open_deg": 72.0,
+      "nose_cowl_max_abs_x_ahead_z068": 0.12,
+      "nose_cowl_max_z": 0.74,
+      "grapple_hatch_hinge_gltf": [
+        0.0,
+        0.83,
+        0.34
+      ],
+      "grapple_hatch_open_deg": 95.0
+    },
+    "weapons": {
+      "cannon_mount_gltf_L": [
+        0.28,
+        0.68,
+        0.46
+      ],
+      "cannon_mount_gltf_R": [
+        -0.28,
+        0.68,
+        0.46
+      ],
+      "stowed_cannon_max_z": 0.645,
+      "cannon_rail_stroke_m": 0.22,
+      "cannon_recoil_stroke_m": -0.055,
+      "grapple_mount_gltf": [
+        0.0,
+        0.79,
+        0.42
+      ],
+      "grapple_elevate_stroke_m": 0.085,
+      "gimbal_yaw_left_deg": [
+        -6.0,
+        15.0
+      ],
+      "gimbal_yaw_right_deg": [
+        -15.0,
+        6.0
+      ],
+      "gimbal_pitch_deg": [
+        -12.0,
+        12.0
+      ]
+    }
+  }
+}

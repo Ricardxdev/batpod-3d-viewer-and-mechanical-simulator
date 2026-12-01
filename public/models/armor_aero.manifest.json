@@ -1,0 +1,9516 @@
+{
+  "part_id": "armor_aero",
+  "glb_file": "armor_aero.glb",
+  "glb_size_bytes": 912100,
+  "object_count": 346,
+  "mesh_count": 63,
+  "unbatched_mesh_count": 331,
+  "total_verts": 25112,
+  "total_tris": 48972,
+  "aabb_gltf": {
+    "min": [
+      -0.37281,
+      0.246,
+      -0.5718
+    ],
+    "max": [
+      0.37281,
+      0.928,
+      0.736
+    ],
+    "size": [
+      0.74561,
+      0.682,
+      1.3078
+    ],
+    "center": [
+      0.0,
+      0.587,
+      0.0821
+    ]
+  },
+  "joints": {
+    "JNT_ARMOR_ATTACH": {
+      "world_pos_gltf": [
+        0.0,
+        0.46,
+        -0.0
+      ],
+      "parent": null,
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_CHASSIS_ROOT",
+        "type": "fixed_mount",
+        "axis": "[0.0, 0.0, 1.0]",
+        "world_pos_gltf": "[0.0, 0.46, 0.0]",
+        "min": 0.0,
+        "max": 0.0,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Root mount of armor_aero.glb attached to JNT_CHASSIS_ROOT."
+      }
+    },
+    "JNT_AERO_FLAP_L": {
+      "world_pos_gltf": [
+        0.24,
+        0.66,
+        -0.18
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[0.24, 0.66, -0.18]",
+        "min": -12.0,
+        "max": 42.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": -10.0, \"combat\": 15.0, \"crab_strafe\": 0.0}",
+        "notes": "Left active rear aero / braking flap; -10 deg flattens flush in Pursuit, +15 deg flares in Combat, up to +42 deg under hard braking."
+      }
+    },
+    "JNT_AERO_FLAP_R": {
+      "world_pos_gltf": [
+        -0.24,
+        0.66,
+        -0.18
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[-0.24, 0.66, -0.18]",
+        "min": -12.0,
+        "max": 42.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": -10.0, \"combat\": 15.0, \"crab_strafe\": 0.0}",
+        "notes": "Right active rear aero / braking flap synchronized with JNT_AERO_FLAP_L."
+      }
+    },
+    "JNT_BAY_DOOR_L": {
+      "world_pos_gltf": [
+        0.2,
+        0.74,
+        0.44
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[0.0, 0.0, 1.0]",
+        "world_pos_gltf": "[0.2, 0.74, 0.44]",
+        "min": 0.0,
+        "max": 75.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 72.0, \"crab_strafe\": 0.0}",
+        "notes": "Left gullwing weapon-bay armor door; +72 deg lifts door upward & outward (+129.6 mm clear of deployed left 40mm cannon)."
+      }
+    },
+    "JNT_BAY_DOOR_R": {
+      "world_pos_gltf": [
+        -0.2,
+        0.74,
+        0.44
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[0.0, 0.0, -1.0]",
+        "world_pos_gltf": "[-0.2, 0.74, 0.44]",
+        "min": 0.0,
+        "max": 75.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 72.0, \"crab_strafe\": 0.0}",
+        "notes": "Right gullwing weapon-bay armor door (mirrored -Z axis so +72 deg lifts door symmetrically upward & outward)."
+      }
+    },
+    "JNT_COWL_NOSE": {
+      "world_pos_gltf": [
+        0.0,
+        0.82,
+        0.52
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[0.0, 0.82, 0.52]",
+        "min": -6.0,
+        "max": 16.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 14.0, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Forward stealth armor nose cowl; positive lowers forward lip into Pursuit low-drag aero tuck (+86.5 mm clear of Pursuit front tire)."
+      }
+    },
+    "JNT_GRAPPLE_HATCH": {
+      "world_pos_gltf": [
+        0.0,
+        0.83,
+        0.34
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[-1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[0.0, 0.83, 0.34]",
+        "min": 0.0,
+        "max": 95.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 95.0, \"crab_strafe\": 0.0}",
+        "notes": "Flush upper-spine armor hatch covering stowed grapple/LiDAR pod; opens +95 deg rearward-upward (+37.2 mm behind pod) before pod elevates."
+      }
+    },
+    "JNT_RADIATOR_LOUVER_L": {
+      "world_pos_gltf": [
+        0.29,
+        0.46,
+        0.08
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[0.0, -1.0, 0.0]",
+        "world_pos_gltf": "[0.29, 0.46, 0.08]",
+        "min": 0.0,
+        "max": 35.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 18.0, \"pursuit\": 0.0, \"combat\": 32.0, \"crab_strafe\": 22.0}",
+        "notes": "Left side radiator cooling louver bank; positive angle swings trailing edge outward (+X) to vent thermal load; seals 0 deg in Pursuit."
+      }
+    },
+    "JNT_RADIATOR_LOUVER_R": {
+      "world_pos_gltf": [
+        -0.29,
+        0.46,
+        0.08
+      ],
+      "parent": "JNT_ARMOR_ATTACH",
+      "meta": {
+        "part": "armor_aero",
+        "parent": "JNT_ARMOR_ATTACH",
+        "type": "revolute",
+        "axis": "[0.0, 1.0, 0.0]",
+        "world_pos_gltf": "[-0.29, 0.46, 0.08]",
+        "min": 0.0,
+        "max": 35.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 18.0, \"pursuit\": 0.0, \"combat\": 32.0, \"crab_strafe\": 22.0}",
+        "notes": "Right side radiator cooling louver bank; positive angle swings trailing edge outward (-X)."
+      }
+    }
+  },
+  "datums": {
+    "DATUM_AERO_FLAP_HINGE_L": [
+      0.24,
+      0.66,
+      -0.18
+    ],
+    "DATUM_AERO_FLAP_HINGE_R": [
+      -0.24,
+      0.66,
+      -0.18
+    ],
+    "DATUM_BAY_DOOR_HINGE_L": [
+      0.2,
+      0.74,
+      0.44
+    ],
+    "DATUM_BAY_DOOR_HINGE_R": [
+      -0.2,
+      0.74,
+      0.44
+    ],
+    "DATUM_COWL_NOSE_HINGE": [
+      0.0,
+      0.82,
+      0.52
+    ],
+    "DATUM_GRAPPLE_HATCH_HINGE": [
+      0.0,
+      0.83,
+      0.34
+    ]
+  },
+  "meshes": [
+    {
+      "name": "Armor_BayHingeRail_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.173,
+          0.7245,
+          0.377
+        ],
+        "max": [
+          0.187,
+          0.7415,
+          0.491
+        ],
+        "size": [
+          0.014,
+          0.017,
+          0.114
+        ],
+        "center": [
+          0.18,
+          0.733,
+          0.434
+        ]
+      }
+    },
+    {
+      "name": "Armor_BayHingeRail_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.187,
+          0.7245,
+          0.377
+        ],
+        "max": [
+          -0.173,
+          0.7415,
+          0.491
+        ],
+        "size": [
+          0.014,
+          0.017,
+          0.114
+        ],
+        "center": [
+          -0.18,
+          0.733,
+          0.434
+        ]
+      }
+    },
+    {
+      "name": "Armor_BayRearArch_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.17196,
+          0.737,
+          0.371
+        ],
+        "max": [
+          0.34804,
+          0.747,
+          0.377
+        ],
+        "size": [
+          0.17609,
+          0.00999,
+          0.006
+        ],
+        "center": [
+          0.26,
+          0.742,
+          0.374
+        ]
+      }
+    },
+    {
+      "name": "Armor_BayRearArch_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.34804,
+          0.737,
+          0.371
+        ],
+        "max": [
+          -0.17196,
+          0.747,
+          0.377
+        ],
+        "size": [
+          0.17609,
+          0.00999,
+          0.006
+        ],
+        "center": [
+          -0.26,
+          0.742,
+          0.374
+        ]
+      }
+    },
+    {
+      "name": "Armor_ChinProw",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 110,
+      "tris": 216,
+      "aabb_gltf": {
+        "min": [
+          -0.214,
+          0.24675,
+          0.5363
+        ],
+        "max": [
+          0.214,
+          0.34143,
+          0.558
+        ],
+        "size": [
+          0.428,
+          0.09468,
+          0.0217
+        ],
+        "center": [
+          0.0,
+          0.29409,
+          0.54715
+        ]
+      }
+    },
+    {
+      "name": "Armor_ChinSkidPlate",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.044,
+          0.24649,
+          0.54606
+        ],
+        "max": [
+          0.044,
+          0.32953,
+          0.558
+        ],
+        "size": [
+          0.088,
+          0.08303,
+          0.01194
+        ],
+        "center": [
+          0.0,
+          0.28801,
+          0.55203
+        ]
+      }
+    },
+    {
+      "name": "Armor_CowlHingeCrossbar",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.104,
+          0.821,
+          0.5
+        ],
+        "max": [
+          0.104,
+          0.831,
+          0.511
+        ],
+        "size": [
+          0.208,
+          0.01,
+          0.011
+        ],
+        "center": [
+          0.0,
+          0.826,
+          0.5055
+        ]
+      }
+    },
+    {
+      "name": "Armor_DorsalCoaming_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 127,
+      "tris": 250,
+      "aabb_gltf": {
+        "min": [
+          0.09,
+          0.72824,
+          0.348
+        ],
+        "max": [
+          0.18291,
+          0.83738,
+          0.444
+        ],
+        "size": [
+          0.09291,
+          0.10915,
+          0.096
+        ],
+        "center": [
+          0.13645,
+          0.78281,
+          0.396
+        ]
+      }
+    },
+    {
+      "name": "Armor_DorsalCoaming_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 127,
+      "tris": 250,
+      "aabb_gltf": {
+        "min": [
+          -0.18291,
+          0.72824,
+          0.348
+        ],
+        "max": [
+          -0.09,
+          0.83738,
+          0.444
+        ],
+        "size": [
+          0.09291,
+          0.10915,
+          0.096
+        ],
+        "center": [
+          -0.13645,
+          0.78281,
+          0.396
+        ]
+      }
+    },
+    {
+      "name": "Armor_DorsalCoamingFwd_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.09,
+          0.80828,
+          0.44
+        ],
+        "max": [
+          0.13163,
+          0.83741,
+          0.514
+        ],
+        "size": [
+          0.04163,
+          0.02913,
+          0.074
+        ],
+        "center": [
+          0.11081,
+          0.82284,
+          0.477
+        ]
+      }
+    },
+    {
+      "name": "Armor_DorsalCoamingFwd_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.13163,
+          0.80828,
+          0.44
+        ],
+        "max": [
+          -0.09,
+          0.83741,
+          0.514
+        ],
+        "size": [
+          0.04163,
+          0.02913,
+          0.074
+        ],
+        "center": [
+          -0.11081,
+          0.82284,
+          0.477
+        ]
+      }
+    },
+    {
+      "name": "Armor_DorsalRearTab_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.09,
+          0.808,
+          0.34
+        ],
+        "max": [
+          0.114,
+          0.822,
+          0.354
+        ],
+        "size": [
+          0.024,
+          0.014,
+          0.014
+        ],
+        "center": [
+          0.102,
+          0.815,
+          0.347
+        ]
+      }
+    },
+    {
+      "name": "Armor_DorsalRearTab_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.114,
+          0.808,
+          0.34
+        ],
+        "max": [
+          -0.09,
+          0.822,
+          0.354
+        ],
+        "size": [
+          0.024,
+          0.014,
+          0.014
+        ],
+        "center": [
+          -0.102,
+          0.815,
+          0.347
+        ]
+      }
+    },
+    {
+      "name": "Armor_FixedBayCheekRoot_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 70,
+      "tris": 136,
+      "aabb_gltf": {
+        "min": [
+          0.25413,
+          0.54839,
+          0.228
+        ],
+        "max": [
+          0.3478,
+          0.59594,
+          0.338
+        ],
+        "size": [
+          0.09367,
+          0.04754,
+          0.11
+        ],
+        "center": [
+          0.30097,
+          0.57216,
+          0.283
+        ]
+      }
+    },
+    {
+      "name": "Armor_FixedBayCheekRoot_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 70,
+      "tris": 136,
+      "aabb_gltf": {
+        "min": [
+          -0.3478,
+          0.54839,
+          0.228
+        ],
+        "max": [
+          -0.25413,
+          0.59594,
+          0.338
+        ],
+        "size": [
+          0.09367,
+          0.04754,
+          0.11
+        ],
+        "center": [
+          -0.30097,
+          0.57216,
+          0.283
+        ]
+      }
+    },
+    {
+      "name": "Armor_FixedBayRearCheek_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 82,
+      "tris": 160,
+      "aabb_gltf": {
+        "min": [
+          0.33821,
+          0.59302,
+          0.236
+        ],
+        "max": [
+          0.364,
+          0.74088,
+          0.376
+        ],
+        "size": [
+          0.02578,
+          0.14787,
+          0.14
+        ],
+        "center": [
+          0.35111,
+          0.66695,
+          0.306
+        ]
+      }
+    },
+    {
+      "name": "Armor_FixedBayRearCheek_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 82,
+      "tris": 160,
+      "aabb_gltf": {
+        "min": [
+          -0.364,
+          0.59302,
+          0.236
+        ],
+        "max": [
+          -0.33821,
+          0.74088,
+          0.376
+        ],
+        "size": [
+          0.02578,
+          0.14787,
+          0.14
+        ],
+        "center": [
+          -0.35111,
+          0.66695,
+          0.306
+        ]
+      }
+    },
+    {
+      "name": "Armor_FlankShroud_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 150,
+      "tris": 296,
+      "aabb_gltf": {
+        "min": [
+          0.17244,
+          0.57646,
+          -0.335
+        ],
+        "max": [
+          0.28785,
+          0.72301,
+          0.018
+        ],
+        "size": [
+          0.11541,
+          0.14654,
+          0.353
+        ],
+        "center": [
+          0.23015,
+          0.64974,
+          -0.1585
+        ]
+      }
+    },
+    {
+      "name": "Armor_FlankShroud_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 150,
+      "tris": 296,
+      "aabb_gltf": {
+        "min": [
+          -0.28785,
+          0.57646,
+          -0.335
+        ],
+        "max": [
+          -0.17244,
+          0.72307,
+          0.018
+        ],
+        "size": [
+          0.11541,
+          0.1466,
+          0.353
+        ],
+        "center": [
+          -0.23015,
+          0.64977,
+          -0.1585
+        ]
+      }
+    },
+    {
+      "name": "Armor_FrontSkirtStrut_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.24397,
+          0.35252,
+          0.32764
+        ],
+        "max": [
+          0.26803,
+          0.40548,
+          0.45836
+        ],
+        "size": [
+          0.02406,
+          0.05296,
+          0.13073
+        ],
+        "center": [
+          0.256,
+          0.379,
+          0.393
+        ]
+      }
+    },
+    {
+      "name": "Armor_FrontSkirtStrut_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.26803,
+          0.35252,
+          0.32764
+        ],
+        "max": [
+          -0.24397,
+          0.40548,
+          0.45836
+        ],
+        "size": [
+          0.02406,
+          0.05296,
+          0.13073
+        ],
+        "center": [
+          -0.256,
+          0.379,
+          0.393
+        ]
+      }
+    },
+    {
+      "name": "Armor_GrappleHingeBulkhead",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.096,
+          0.808,
+          0.341
+        ],
+        "max": [
+          0.096,
+          0.82,
+          0.357
+        ],
+        "size": [
+          0.192,
+          0.012,
+          0.016
+        ],
+        "center": [
+          0.0,
+          0.814,
+          0.349
+        ]
+      }
+    },
+    {
+      "name": "Armor_IntakeLowerBridge_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.242,
+          0.34213,
+          -0.09
+        ],
+        "max": [
+          0.27774,
+          0.38572,
+          0.34
+        ],
+        "size": [
+          0.03574,
+          0.04359,
+          0.43
+        ],
+        "center": [
+          0.25987,
+          0.36393,
+          0.125
+        ]
+      }
+    },
+    {
+      "name": "Armor_IntakeLowerBridge_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.27774,
+          0.34213,
+          -0.09
+        ],
+        "max": [
+          -0.242,
+          0.38572,
+          0.34
+        ],
+        "size": [
+          0.03574,
+          0.04359,
+          0.43
+        ],
+        "center": [
+          -0.25987,
+          0.36393,
+          0.125
+        ]
+      }
+    },
+    {
+      "name": "Armor_IntakeUpperBridge_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.242,
+          0.54216,
+          -0.09
+        ],
+        "max": [
+          0.27972,
+          0.58977,
+          0.232
+        ],
+        "size": [
+          0.03772,
+          0.04761,
+          0.322
+        ],
+        "center": [
+          0.26086,
+          0.56596,
+          0.071
+        ]
+      }
+    },
+    {
+      "name": "Armor_IntakeUpperBridge_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.27972,
+          0.54216,
+          -0.09
+        ],
+        "max": [
+          -0.242,
+          0.58977,
+          0.232
+        ],
+        "size": [
+          0.03772,
+          0.04761,
+          0.322
+        ],
+        "center": [
+          -0.26086,
+          0.56596,
+          0.071
+        ]
+      }
+    },
+    {
+      "name": "Armor_LowerSkirt_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 122,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          0.20084,
+          0.246,
+          -0.12
+        ],
+        "max": [
+          0.28399,
+          0.37915,
+          0.538
+        ],
+        "size": [
+          0.08314,
+          0.13315,
+          0.658
+        ],
+        "center": [
+          0.24241,
+          0.31258,
+          0.209
+        ]
+      }
+    },
+    {
+      "name": "Armor_LowerSkirt_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 122,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          -0.28399,
+          0.246,
+          -0.12
+        ],
+        "max": [
+          -0.20091,
+          0.37915,
+          0.538
+        ],
+        "size": [
+          0.08308,
+          0.13315,
+          0.658
+        ],
+        "center": [
+          -0.24245,
+          0.31258,
+          0.209
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_L_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.255,
+          0.386,
+          -0.06
+        ],
+        "max": [
+          0.273,
+          0.39,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          0.264,
+          0.388,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_L_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.255,
+          0.41,
+          -0.06
+        ],
+        "max": [
+          0.273,
+          0.414,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          0.264,
+          0.412,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_L_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.255,
+          0.434,
+          -0.06
+        ],
+        "max": [
+          0.273,
+          0.438,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          0.264,
+          0.436,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_L_3",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.255,
+          0.458,
+          -0.06
+        ],
+        "max": [
+          0.273,
+          0.462,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          0.264,
+          0.46,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_L_4",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.255,
+          0.482,
+          -0.06
+        ],
+        "max": [
+          0.273,
+          0.486,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          0.264,
+          0.484,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_L_5",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.255,
+          0.506,
+          -0.06
+        ],
+        "max": [
+          0.273,
+          0.51,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          0.264,
+          0.508,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_L_6",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.255,
+          0.53,
+          -0.06
+        ],
+        "max": [
+          0.273,
+          0.534,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          0.264,
+          0.532,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_R_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.273,
+          0.386,
+          -0.06
+        ],
+        "max": [
+          -0.255,
+          0.39,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          -0.264,
+          0.388,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_R_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.273,
+          0.41,
+          -0.06
+        ],
+        "max": [
+          -0.255,
+          0.414,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          -0.264,
+          0.412,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_R_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.273,
+          0.434,
+          -0.06
+        ],
+        "max": [
+          -0.255,
+          0.438,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          -0.264,
+          0.436,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_R_3",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.273,
+          0.458,
+          -0.06
+        ],
+        "max": [
+          -0.255,
+          0.462,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          -0.264,
+          0.46,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_R_4",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.273,
+          0.482,
+          -0.06
+        ],
+        "max": [
+          -0.255,
+          0.486,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          -0.264,
+          0.484,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_R_5",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.273,
+          0.506,
+          -0.06
+        ],
+        "max": [
+          -0.255,
+          0.51,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          -0.264,
+          0.508,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadCoreFin_R_6",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.273,
+          0.53,
+          -0.06
+        ],
+        "max": [
+          -0.255,
+          0.534,
+          0.072
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.132
+        ],
+        "center": [
+          -0.264,
+          0.532,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctBacking_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.241,
+          0.361,
+          -0.091
+        ],
+        "max": [
+          0.259,
+          0.559,
+          0.103
+        ],
+        "size": [
+          0.018,
+          0.198,
+          0.194
+        ],
+        "center": [
+          0.25,
+          0.46,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctBacking_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.259,
+          0.361,
+          -0.091
+        ],
+        "max": [
+          -0.241,
+          0.559,
+          0.103
+        ],
+        "size": [
+          0.018,
+          0.198,
+          0.194
+        ],
+        "center": [
+          -0.25,
+          0.46,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctBotRail_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.242,
+          0.356,
+          -0.091
+        ],
+        "max": [
+          0.298,
+          0.372,
+          0.103
+        ],
+        "size": [
+          0.056,
+          0.016,
+          0.194
+        ],
+        "center": [
+          0.27,
+          0.364,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctBotRail_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.298,
+          0.356,
+          -0.091
+        ],
+        "max": [
+          -0.242,
+          0.372,
+          0.103
+        ],
+        "size": [
+          0.056,
+          0.016,
+          0.194
+        ],
+        "center": [
+          -0.27,
+          0.364,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctRearLip_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.242,
+          0.356,
+          -0.092
+        ],
+        "max": [
+          0.294,
+          0.564,
+          -0.068
+        ],
+        "size": [
+          0.052,
+          0.208,
+          0.024
+        ],
+        "center": [
+          0.268,
+          0.46,
+          -0.08
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctRearLip_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.294,
+          0.356,
+          -0.092
+        ],
+        "max": [
+          -0.242,
+          0.564,
+          -0.068
+        ],
+        "size": [
+          0.052,
+          0.208,
+          0.024
+        ],
+        "center": [
+          -0.268,
+          0.46,
+          -0.08
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctTopRail_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.242,
+          0.548,
+          -0.091
+        ],
+        "max": [
+          0.298,
+          0.564,
+          0.103
+        ],
+        "size": [
+          0.056,
+          0.016,
+          0.194
+        ],
+        "center": [
+          0.27,
+          0.556,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadDuctTopRail_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.298,
+          0.548,
+          -0.091
+        ],
+        "max": [
+          -0.242,
+          0.564,
+          0.103
+        ],
+        "size": [
+          0.056,
+          0.016,
+          0.194
+        ],
+        "center": [
+          -0.27,
+          0.556,
+          0.006
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeCowl_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 164,
+      "tris": 324,
+      "aabb_gltf": {
+        "min": [
+          0.2422,
+          0.35828,
+          0.095
+        ],
+        "max": [
+          0.316,
+          0.56179,
+          0.342
+        ],
+        "size": [
+          0.0738,
+          0.20351,
+          0.247
+        ],
+        "center": [
+          0.2791,
+          0.46003,
+          0.2185
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeCowl_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 164,
+      "tris": 324,
+      "aabb_gltf": {
+        "min": [
+          -0.316,
+          0.35828,
+          0.095
+        ],
+        "max": [
+          -0.2422,
+          0.56179,
+          0.342
+        ],
+        "size": [
+          0.0738,
+          0.20351,
+          0.247
+        ],
+        "center": [
+          -0.2791,
+          0.46003,
+          0.2185
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeVane_L_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.24169,
+          0.41975,
+          0.31145
+        ],
+        "max": [
+          0.29631,
+          0.42425,
+          0.34255
+        ],
+        "size": [
+          0.05461,
+          0.0045,
+          0.03109
+        ],
+        "center": [
+          0.269,
+          0.422,
+          0.327
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeVane_L_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.24169,
+          0.45775,
+          0.31145
+        ],
+        "max": [
+          0.29631,
+          0.46225,
+          0.34255
+        ],
+        "size": [
+          0.05461,
+          0.0045,
+          0.03109
+        ],
+        "center": [
+          0.269,
+          0.46,
+          0.327
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeVane_L_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.24169,
+          0.49575,
+          0.31145
+        ],
+        "max": [
+          0.29631,
+          0.50025,
+          0.34255
+        ],
+        "size": [
+          0.05461,
+          0.0045,
+          0.03109
+        ],
+        "center": [
+          0.269,
+          0.498,
+          0.327
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeVane_R_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.29631,
+          0.41975,
+          0.31145
+        ],
+        "max": [
+          -0.24169,
+          0.42425,
+          0.34255
+        ],
+        "size": [
+          0.05461,
+          0.0045,
+          0.03109
+        ],
+        "center": [
+          -0.269,
+          0.422,
+          0.327
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeVane_R_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.29631,
+          0.45775,
+          0.31145
+        ],
+        "max": [
+          -0.24169,
+          0.46225,
+          0.34255
+        ],
+        "size": [
+          0.05461,
+          0.0045,
+          0.03109
+        ],
+        "center": [
+          -0.269,
+          0.46,
+          0.327
+        ]
+      }
+    },
+    {
+      "name": "Armor_RadIntakeVane_R_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.29631,
+          0.49575,
+          0.31145
+        ],
+        "max": [
+          -0.24169,
+          0.50025,
+          0.34255
+        ],
+        "size": [
+          0.05461,
+          0.0045,
+          0.03109
+        ],
+        "center": [
+          -0.269,
+          0.498,
+          0.327
+        ]
+      }
+    },
+    {
+      "name": "Armor_ShoulderShroud_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 92,
+      "tris": 180,
+      "aabb_gltf": {
+        "min": [
+          0.242,
+          0.57644,
+          0.024
+        ],
+        "max": [
+          0.292,
+          0.73116,
+          0.234
+        ],
+        "size": [
+          0.05,
+          0.15473,
+          0.21
+        ],
+        "center": [
+          0.267,
+          0.6538,
+          0.129
+        ]
+      }
+    },
+    {
+      "name": "Armor_ShoulderShroud_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 92,
+      "tris": 180,
+      "aabb_gltf": {
+        "min": [
+          -0.292,
+          0.57644,
+          0.024
+        ],
+        "max": [
+          -0.242,
+          0.73116,
+          0.234
+        ],
+        "size": [
+          0.05,
+          0.15473,
+          0.21
+        ],
+        "center": [
+          -0.267,
+          0.6538,
+          0.129
+        ]
+      }
+    },
+    {
+      "name": "Armor_ShoulderSubCowl_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.241,
+          0.56864,
+          0.026
+        ],
+        "max": [
+          0.26396,
+          0.72333,
+          0.232
+        ],
+        "size": [
+          0.02296,
+          0.15468,
+          0.206
+        ],
+        "center": [
+          0.25248,
+          0.64599,
+          0.129
+        ]
+      }
+    },
+    {
+      "name": "Armor_ShoulderSubCowl_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.26396,
+          0.56864,
+          0.026
+        ],
+        "max": [
+          -0.241,
+          0.72333,
+          0.232
+        ],
+        "size": [
+          0.02296,
+          0.15468,
+          0.206
+        ],
+        "center": [
+          -0.25248,
+          0.64599,
+          0.129
+        ]
+      }
+    },
+    {
+      "name": "Armor_ShroudSeamWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.242,
+          0.595,
+          0.01
+        ],
+        "max": [
+          0.258,
+          0.705,
+          0.032
+        ],
+        "size": [
+          0.016,
+          0.11,
+          0.022
+        ],
+        "center": [
+          0.25,
+          0.65,
+          0.021
+        ]
+      }
+    },
+    {
+      "name": "Armor_ShroudSeamWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.258,
+          0.595,
+          0.01
+        ],
+        "max": [
+          -0.242,
+          0.705,
+          0.032
+        ],
+        "size": [
+          0.016,
+          0.11,
+          0.022
+        ],
+        "center": [
+          -0.25,
+          0.65,
+          0.021
+        ]
+      }
+    },
+    {
+      "name": "Armor_SkirtSplitter_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.25001,
+          0.2465,
+          -0.11814
+        ],
+        "max": [
+          0.27999,
+          0.2575,
+          0.35514
+        ],
+        "size": [
+          0.02998,
+          0.011,
+          0.47329
+        ],
+        "center": [
+          0.265,
+          0.252,
+          0.1185
+        ]
+      }
+    },
+    {
+      "name": "Armor_SkirtSplitter_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.27999,
+          0.2465,
+          -0.11814
+        ],
+        "max": [
+          -0.25001,
+          0.2575,
+          0.35514
+        ],
+        "size": [
+          0.02998,
+          0.011,
+          0.47329
+        ],
+        "center": [
+          -0.265,
+          0.252,
+          0.1185
+        ]
+      }
+    },
+    {
+      "name": "Armor_TailCrestFin_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.082,
+          0.63033,
+          -0.57
+        ],
+        "max": [
+          0.19299,
+          0.73362,
+          -0.315
+        ],
+        "size": [
+          0.11099,
+          0.1033,
+          0.255
+        ],
+        "center": [
+          0.13749,
+          0.68198,
+          -0.4425
+        ]
+      }
+    },
+    {
+      "name": "Armor_TailCrestFin_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.19299,
+          0.63033,
+          -0.57
+        ],
+        "max": [
+          -0.082,
+          0.73362,
+          -0.315
+        ],
+        "size": [
+          0.11099,
+          0.1033,
+          0.255
+        ],
+        "center": [
+          -0.13749,
+          0.68198,
+          -0.4425
+        ]
+      }
+    },
+    {
+      "name": "Armor_TailCrestRidge_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.09301,
+          0.71653,
+          -0.56235
+        ],
+        "max": [
+          0.11699,
+          0.73347,
+          -0.42965
+        ],
+        "size": [
+          0.02398,
+          0.01694,
+          0.13269
+        ],
+        "center": [
+          0.105,
+          0.725,
+          -0.496
+        ]
+      }
+    },
+    {
+      "name": "Armor_TailCrestRidge_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.11699,
+          0.71653,
+          -0.56235
+        ],
+        "max": [
+          -0.09301,
+          0.73347,
+          -0.42965
+        ],
+        "size": [
+          0.02398,
+          0.01694,
+          0.13269
+        ],
+        "center": [
+          -0.105,
+          0.725,
+          -0.496
+        ]
+      }
+    },
+    {
+      "name": "Armor_TailCrossBridge",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.108,
+          0.63,
+          -0.566
+        ],
+        "max": [
+          0.108,
+          0.644,
+          -0.546
+        ],
+        "size": [
+          0.216,
+          0.014,
+          0.02
+        ],
+        "center": [
+          0.0,
+          0.637,
+          -0.556
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_L_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.27664,
+          0.69218,
+          0.05493
+        ],
+        "max": [
+          0.28409,
+          0.70249,
+          0.06498
+        ],
+        "size": [
+          0.00745,
+          0.01031,
+          0.01005
+        ],
+        "center": [
+          0.28036,
+          0.69733,
+          0.05995
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_L_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.27643,
+          0.69489,
+          0.19004
+        ],
+        "max": [
+          0.28367,
+          0.70511,
+          0.20004
+        ],
+        "size": [
+          0.00725,
+          0.01022,
+          0.01
+        ],
+        "center": [
+          0.28005,
+          0.7,
+          0.19504
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_L_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2727,
+          0.68564,
+          -0.0302
+        ],
+        "max": [
+          0.28009,
+          0.69609,
+          -0.01994
+        ],
+        "size": [
+          0.00739,
+          0.01045,
+          0.01026
+        ],
+        "center": [
+          0.2764,
+          0.69086,
+          -0.02507
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_L_3",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.26816,
+          0.68243,
+          -0.1102
+        ],
+        "max": [
+          0.27541,
+          0.69285,
+          -0.09993
+        ],
+        "size": [
+          0.00725,
+          0.01042,
+          0.01027
+        ],
+        "center": [
+          0.27179,
+          0.68764,
+          -0.10507
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_L_4",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.20553,
+          0.67676,
+          -0.28059
+        ],
+        "max": [
+          0.21345,
+          0.6878,
+          -0.26968
+        ],
+        "size": [
+          0.00792,
+          0.01105,
+          0.01091
+        ],
+        "center": [
+          0.20949,
+          0.68228,
+          -0.27514
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_R_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.28409,
+          0.69218,
+          0.05493
+        ],
+        "max": [
+          -0.27664,
+          0.70249,
+          0.06498
+        ],
+        "size": [
+          0.00745,
+          0.01031,
+          0.01005
+        ],
+        "center": [
+          -0.28036,
+          0.69733,
+          0.05995
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_R_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.28367,
+          0.69489,
+          0.19004
+        ],
+        "max": [
+          -0.27643,
+          0.70511,
+          0.20004
+        ],
+        "size": [
+          0.00725,
+          0.01022,
+          0.01
+        ],
+        "center": [
+          -0.28005,
+          0.7,
+          0.19504
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_R_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.28009,
+          0.68564,
+          -0.0302
+        ],
+        "max": [
+          -0.2727,
+          0.69609,
+          -0.01994
+        ],
+        "size": [
+          0.00739,
+          0.01045,
+          0.01026
+        ],
+        "center": [
+          -0.2764,
+          0.69086,
+          -0.02507
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_R_3",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.27541,
+          0.68243,
+          -0.1102
+        ],
+        "max": [
+          -0.26816,
+          0.69285,
+          -0.09993
+        ],
+        "size": [
+          0.00725,
+          0.01042,
+          0.01027
+        ],
+        "center": [
+          -0.27179,
+          0.68764,
+          -0.10507
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Shroud_R_4",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.21345,
+          0.67676,
+          -0.28059
+        ],
+        "max": [
+          -0.20553,
+          0.6878,
+          -0.26968
+        ],
+        "size": [
+          0.00792,
+          0.01105,
+          0.01091
+        ],
+        "center": [
+          -0.20949,
+          0.68228,
+          -0.27514
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Skirt_L_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2749,
+          0.30795,
+          -0.06498
+        ],
+        "max": [
+          0.28106,
+          0.31778,
+          -0.05508
+        ],
+        "size": [
+          0.00616,
+          0.00983,
+          0.0099
+        ],
+        "center": [
+          0.27798,
+          0.31287,
+          -0.06003
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Skirt_L_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2791,
+          0.30792,
+          0.10521
+        ],
+        "max": [
+          0.28496,
+          0.31746,
+          0.11479
+        ],
+        "size": [
+          0.00586,
+          0.00954,
+          0.00957
+        ],
+        "center": [
+          0.28203,
+          0.31269,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Skirt_L_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.26399,
+          0.32055,
+          0.45466
+        ],
+        "max": [
+          0.27049,
+          0.331,
+          0.46558
+        ],
+        "size": [
+          0.0065,
+          0.01045,
+          0.01092
+        ],
+        "center": [
+          0.26724,
+          0.32578,
+          0.46012
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Skirt_R_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.28106,
+          0.30795,
+          -0.06498
+        ],
+        "max": [
+          -0.2749,
+          0.31778,
+          -0.05508
+        ],
+        "size": [
+          0.00616,
+          0.00983,
+          0.0099
+        ],
+        "center": [
+          -0.27798,
+          0.31287,
+          -0.06003
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Skirt_R_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.28496,
+          0.30792,
+          0.10521
+        ],
+        "max": [
+          -0.2791,
+          0.31746,
+          0.11479
+        ],
+        "size": [
+          0.00586,
+          0.00954,
+          0.00957
+        ],
+        "center": [
+          -0.28203,
+          0.31269,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Bolt_Skirt_R_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.27049,
+          0.32055,
+          0.45466
+        ],
+        "max": [
+          -0.26399,
+          0.331,
+          0.46558
+        ],
+        "size": [
+          0.0065,
+          0.01045,
+          0.01092
+        ],
+        "center": [
+          -0.26724,
+          0.32578,
+          0.46012
+        ]
+      }
+    },
+    {
+      "name": "Bracket_FlankMount_L_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.2033,
+          0.595,
+          -0.108
+        ],
+        "max": [
+          0.252,
+          0.609,
+          -0.092
+        ],
+        "size": [
+          0.0487,
+          0.014,
+          0.016
+        ],
+        "center": [
+          0.22765,
+          0.602,
+          -0.1
+        ]
+      }
+    },
+    {
+      "name": "Bracket_FlankMount_L_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.188,
+          0.594,
+          -0.259
+        ],
+        "max": [
+          0.202,
+          0.632,
+          -0.241
+        ],
+        "size": [
+          0.014,
+          0.038,
+          0.018
+        ],
+        "center": [
+          0.195,
+          0.613,
+          -0.25
+        ]
+      }
+    },
+    {
+      "name": "Bracket_FlankMount_R_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.252,
+          0.595,
+          -0.108
+        ],
+        "max": [
+          -0.2033,
+          0.609,
+          -0.092
+        ],
+        "size": [
+          0.0487,
+          0.014,
+          0.016
+        ],
+        "center": [
+          -0.22765,
+          0.602,
+          -0.1
+        ]
+      }
+    },
+    {
+      "name": "Bracket_FlankMount_R_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.202,
+          0.594,
+          -0.259
+        ],
+        "max": [
+          -0.188,
+          0.632,
+          -0.241
+        ],
+        "size": [
+          0.014,
+          0.038,
+          0.018
+        ],
+        "center": [
+          -0.195,
+          0.613,
+          -0.25
+        ]
+      }
+    },
+    {
+      "name": "Bracket_ShoulderMount_L_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.2033,
+          0.603,
+          0.017
+        ],
+        "max": [
+          0.252,
+          0.617,
+          0.033
+        ],
+        "size": [
+          0.0487,
+          0.014,
+          0.016
+        ],
+        "center": [
+          0.22765,
+          0.61,
+          0.025
+        ]
+      }
+    },
+    {
+      "name": "Bracket_ShoulderMount_L_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.1883,
+          0.626,
+          0.172
+        ],
+        "max": [
+          0.252,
+          0.636,
+          0.188
+        ],
+        "size": [
+          0.0637,
+          0.01,
+          0.016
+        ],
+        "center": [
+          0.22015,
+          0.631,
+          0.18
+        ]
+      }
+    },
+    {
+      "name": "Bracket_ShoulderMount_R_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.252,
+          0.603,
+          0.017
+        ],
+        "max": [
+          -0.2033,
+          0.617,
+          0.033
+        ],
+        "size": [
+          0.0487,
+          0.014,
+          0.016
+        ],
+        "center": [
+          -0.22765,
+          0.61,
+          0.025
+        ]
+      }
+    },
+    {
+      "name": "Bracket_ShoulderMount_R_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.252,
+          0.626,
+          0.172
+        ],
+        "max": [
+          -0.1883,
+          0.636,
+          0.188
+        ],
+        "size": [
+          0.0637,
+          0.01,
+          0.016
+        ],
+        "center": [
+          -0.22015,
+          0.631,
+          0.18
+        ]
+      }
+    },
+    {
+      "name": "Bracket_SkirtMount_L_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.1883,
+          0.248,
+          -0.069
+        ],
+        "max": [
+          0.258,
+          0.26,
+          -0.051
+        ],
+        "size": [
+          0.0697,
+          0.012,
+          0.018
+        ],
+        "center": [
+          0.22315,
+          0.254,
+          -0.06
+        ]
+      }
+    },
+    {
+      "name": "Bracket_SkirtMount_L_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.2013,
+          0.293,
+          0.101
+        ],
+        "max": [
+          0.258,
+          0.307,
+          0.119
+        ],
+        "size": [
+          0.0567,
+          0.014,
+          0.018
+        ],
+        "center": [
+          0.22965,
+          0.3,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Bracket_SkirtMount_L_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.2013,
+          0.333,
+          0.451
+        ],
+        "max": [
+          0.254,
+          0.347,
+          0.469
+        ],
+        "size": [
+          0.0527,
+          0.014,
+          0.018
+        ],
+        "center": [
+          0.22765,
+          0.34,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Bracket_SkirtMount_R_0",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.258,
+          0.248,
+          -0.069
+        ],
+        "max": [
+          -0.1883,
+          0.26,
+          -0.051
+        ],
+        "size": [
+          0.0697,
+          0.012,
+          0.018
+        ],
+        "center": [
+          -0.22315,
+          0.254,
+          -0.06
+        ]
+      }
+    },
+    {
+      "name": "Bracket_SkirtMount_R_1",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.258,
+          0.293,
+          0.101
+        ],
+        "max": [
+          -0.2013,
+          0.307,
+          0.119
+        ],
+        "size": [
+          0.0567,
+          0.014,
+          0.018
+        ],
+        "center": [
+          -0.22965,
+          0.3,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Bracket_SkirtMount_R_2",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.254,
+          0.333,
+          0.451
+        ],
+        "max": [
+          -0.2013,
+          0.347,
+          0.469
+        ],
+        "size": [
+          0.0527,
+          0.014,
+          0.018
+        ],
+        "center": [
+          -0.22765,
+          0.34,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Bracket_TailFoot_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.162,
+          0.581,
+          -0.336
+        ],
+        "max": [
+          0.182,
+          0.649,
+          -0.314
+        ],
+        "size": [
+          0.02,
+          0.068,
+          0.022
+        ],
+        "center": [
+          0.172,
+          0.615,
+          -0.325
+        ]
+      }
+    },
+    {
+      "name": "Bracket_TailFoot_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.182,
+          0.581,
+          -0.336
+        ],
+        "max": [
+          -0.162,
+          0.649,
+          -0.314
+        ],
+        "size": [
+          0.02,
+          0.068,
+          0.022
+        ],
+        "center": [
+          -0.172,
+          0.615,
+          -0.325
+        ]
+      }
+    },
+    {
+      "name": "Bracket_TailMount_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.131,
+          0.63811,
+          -0.3779
+        ],
+        "max": [
+          0.197,
+          0.66789,
+          -0.3071
+        ],
+        "size": [
+          0.066,
+          0.02979,
+          0.07079
+        ],
+        "center": [
+          0.164,
+          0.653,
+          -0.3425
+        ]
+      }
+    },
+    {
+      "name": "Bracket_TailMount_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.197,
+          0.63811,
+          -0.3779
+        ],
+        "max": [
+          -0.131,
+          0.66789,
+          -0.3071
+        ],
+        "size": [
+          0.066,
+          0.02979,
+          0.07079
+        ],
+        "center": [
+          -0.164,
+          0.653,
+          -0.3425
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_L_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.248,
+          0.648,
+          -0.192
+        ],
+        "max": [
+          0.254,
+          0.672,
+          -0.168
+        ],
+        "size": [
+          0.006,
+          0.024,
+          0.024
+        ],
+        "center": [
+          0.251,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_L_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.226,
+          0.648,
+          -0.192
+        ],
+        "max": [
+          0.232,
+          0.672,
+          -0.168
+        ],
+        "size": [
+          0.006,
+          0.024,
+          0.024
+        ],
+        "center": [
+          0.229,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_L_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.2456,
+          0.64238,
+          -0.18188
+        ],
+        "max": [
+          0.2564,
+          0.66506,
+          -0.14438
+        ],
+        "size": [
+          0.0108,
+          0.02268,
+          0.03751
+        ],
+        "center": [
+          0.251,
+          0.65372,
+          -0.16313
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_L_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.2236,
+          0.64238,
+          -0.18188
+        ],
+        "max": [
+          0.2344,
+          0.66506,
+          -0.14438
+        ],
+        "size": [
+          0.0108,
+          0.02268,
+          0.03751
+        ],
+        "center": [
+          0.229,
+          0.65372,
+          -0.16313
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_L_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.22,
+          0.6554,
+          -0.1846
+        ],
+        "max": [
+          0.26,
+          0.6646,
+          -0.1754
+        ],
+        "size": [
+          0.04,
+          0.0092,
+          0.0092
+        ],
+        "center": [
+          0.24,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_R_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.232,
+          0.648,
+          -0.192
+        ],
+        "max": [
+          -0.226,
+          0.672,
+          -0.168
+        ],
+        "size": [
+          0.006,
+          0.024,
+          0.024
+        ],
+        "center": [
+          -0.229,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_R_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.254,
+          0.648,
+          -0.192
+        ],
+        "max": [
+          -0.248,
+          0.672,
+          -0.168
+        ],
+        "size": [
+          0.006,
+          0.024,
+          0.024
+        ],
+        "center": [
+          -0.251,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_R_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.2344,
+          0.64238,
+          -0.18188
+        ],
+        "max": [
+          -0.2236,
+          0.66506,
+          -0.14438
+        ],
+        "size": [
+          0.0108,
+          0.02268,
+          0.03751
+        ],
+        "center": [
+          -0.229,
+          0.65372,
+          -0.16313
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_R_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.2564,
+          0.64238,
+          -0.18188
+        ],
+        "max": [
+          -0.2456,
+          0.66506,
+          -0.14438
+        ],
+        "size": [
+          0.0108,
+          0.02268,
+          0.03751
+        ],
+        "center": [
+          -0.251,
+          0.65372,
+          -0.16313
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroFlap_R_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.26,
+          0.6554,
+          -0.1846
+        ],
+        "max": [
+          -0.22,
+          0.6646,
+          -0.1754
+        ],
+        "size": [
+          0.04,
+          0.0092,
+          0.0092
+        ],
+        "center": [
+          -0.24,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroMountPad_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.214,
+          0.637,
+          -0.156
+        ],
+        "max": [
+          0.258,
+          0.659,
+          -0.132
+        ],
+        "size": [
+          0.044,
+          0.022,
+          0.024
+        ],
+        "center": [
+          0.236,
+          0.648,
+          -0.144
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroMountPad_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.258,
+          0.637,
+          -0.156
+        ],
+        "max": [
+          -0.214,
+          0.659,
+          -0.132
+        ],
+        "size": [
+          0.044,
+          0.022,
+          0.024
+        ],
+        "center": [
+          -0.236,
+          0.648,
+          -0.144
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroServo_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          0.206,
+          0.64515,
+          -0.195
+        ],
+        "max": [
+          0.225,
+          0.67485,
+          -0.165
+        ],
+        "size": [
+          0.019,
+          0.02969,
+          0.03
+        ],
+        "center": [
+          0.2155,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroServo_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          -0.225,
+          0.64515,
+          -0.195
+        ],
+        "max": [
+          -0.206,
+          0.67485,
+          -0.165
+        ],
+        "size": [
+          0.019,
+          0.02969,
+          0.03
+        ],
+        "center": [
+          -0.2155,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroServoCoupler_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.222,
+          0.64966,
+          -0.1905
+        ],
+        "max": [
+          0.226,
+          0.67034,
+          -0.1695
+        ],
+        "size": [
+          0.004,
+          0.02068,
+          0.021
+        ],
+        "center": [
+          0.224,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_AeroServoCoupler_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.226,
+          0.64966,
+          -0.1905
+        ],
+        "max": [
+          -0.222,
+          0.67034,
+          -0.1695
+        ],
+        "size": [
+          0.004,
+          0.02068,
+          0.021
+        ],
+        "center": [
+          -0.224,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Front_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1875,
+          0.7275,
+          0.487
+        ],
+        "max": [
+          0.2125,
+          0.7525,
+          0.493
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.49
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Front_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1875,
+          0.7275,
+          0.463
+        ],
+        "max": [
+          0.2125,
+          0.7525,
+          0.469
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Front_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.17747,
+          0.72744,
+          0.4846
+        ],
+        "max": [
+          0.20184,
+          0.74508,
+          0.4954
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          0.18966,
+          0.73626,
+          0.49
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Front_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.17747,
+          0.72744,
+          0.4606
+        ],
+        "max": [
+          0.20184,
+          0.74508,
+          0.4714
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          0.18966,
+          0.73626,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Front_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1952,
+          0.7352,
+          0.457
+        ],
+        "max": [
+          0.2048,
+          0.7448,
+          0.499
+        ],
+        "size": [
+          0.0096,
+          0.0096,
+          0.042
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.478
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Rear_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1875,
+          0.7275,
+          0.411
+        ],
+        "max": [
+          0.2125,
+          0.7525,
+          0.417
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.414
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Rear_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1875,
+          0.7275,
+          0.387
+        ],
+        "max": [
+          0.2125,
+          0.7525,
+          0.393
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.39
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Rear_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.17747,
+          0.72744,
+          0.4086
+        ],
+        "max": [
+          0.20184,
+          0.74508,
+          0.4194
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          0.18966,
+          0.73626,
+          0.414
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Rear_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.17747,
+          0.72744,
+          0.3846
+        ],
+        "max": [
+          0.20184,
+          0.74508,
+          0.3954
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          0.18966,
+          0.73626,
+          0.39
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_L_Rear_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1952,
+          0.7352,
+          0.381
+        ],
+        "max": [
+          0.2048,
+          0.7448,
+          0.423
+        ],
+        "size": [
+          0.0096,
+          0.0096,
+          0.042
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.402
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Front_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2125,
+          0.7275,
+          0.487
+        ],
+        "max": [
+          -0.1875,
+          0.7525,
+          0.493
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.49
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Front_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2125,
+          0.7275,
+          0.463
+        ],
+        "max": [
+          -0.1875,
+          0.7525,
+          0.469
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Front_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.20184,
+          0.72744,
+          0.4846
+        ],
+        "max": [
+          -0.17747,
+          0.74508,
+          0.4954
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          -0.18966,
+          0.73626,
+          0.49
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Front_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.20184,
+          0.72744,
+          0.4606
+        ],
+        "max": [
+          -0.17747,
+          0.74508,
+          0.4714
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          -0.18966,
+          0.73626,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Front_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2048,
+          0.7352,
+          0.457
+        ],
+        "max": [
+          -0.1952,
+          0.7448,
+          0.499
+        ],
+        "size": [
+          0.0096,
+          0.0096,
+          0.042
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.478
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Rear_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2125,
+          0.7275,
+          0.411
+        ],
+        "max": [
+          -0.1875,
+          0.7525,
+          0.417
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.414
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Rear_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2125,
+          0.7275,
+          0.387
+        ],
+        "max": [
+          -0.1875,
+          0.7525,
+          0.393
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.006
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.39
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Rear_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.20184,
+          0.72744,
+          0.4086
+        ],
+        "max": [
+          -0.17747,
+          0.74508,
+          0.4194
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          -0.18966,
+          0.73626,
+          0.414
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Rear_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.20184,
+          0.72744,
+          0.3846
+        ],
+        "max": [
+          -0.17747,
+          0.74508,
+          0.3954
+        ],
+        "size": [
+          0.02436,
+          0.01764,
+          0.0108
+        ],
+        "center": [
+          -0.18966,
+          0.73626,
+          0.39
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayDoor_R_Rear_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2048,
+          0.7352,
+          0.381
+        ],
+        "max": [
+          -0.1952,
+          0.7448,
+          0.423
+        ],
+        "size": [
+          0.0096,
+          0.0096,
+          0.042
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.402
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayServoCollar_L_Front",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.185,
+          0.725,
+          0.452
+        ],
+        "max": [
+          0.215,
+          0.755,
+          0.458
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.006
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayServoCollar_L_Rear",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.185,
+          0.725,
+          0.422
+        ],
+        "max": [
+          0.215,
+          0.755,
+          0.428
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.006
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.425
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayServoCollar_R_Front",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.215,
+          0.725,
+          0.452
+        ],
+        "max": [
+          -0.185,
+          0.755,
+          0.458
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.006
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayServoCollar_R_Rear",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.215,
+          0.725,
+          0.422
+        ],
+        "max": [
+          -0.185,
+          0.755,
+          0.428
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.006
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.425
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayServoDrum_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.1865,
+          0.7265,
+          0.422
+        ],
+        "max": [
+          0.2135,
+          0.7535,
+          0.458
+        ],
+        "size": [
+          0.027,
+          0.027,
+          0.036
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_BayServoDrum_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.2135,
+          0.7265,
+          0.422
+        ],
+        "max": [
+          -0.1865,
+          0.7535,
+          0.458
+        ],
+        "size": [
+          0.027,
+          0.027,
+          0.036
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_L_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.0915,
+          0.813,
+          0.513
+        ],
+        "max": [
+          0.096,
+          0.827,
+          0.527
+        ],
+        "size": [
+          0.0045,
+          0.014,
+          0.014
+        ],
+        "center": [
+          0.09375,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_L_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.072,
+          0.813,
+          0.513
+        ],
+        "max": [
+          0.0765,
+          0.827,
+          0.527
+        ],
+        "size": [
+          0.0045,
+          0.014,
+          0.014
+        ],
+        "center": [
+          0.07425,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_L_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0897,
+          0.81619,
+          0.5017
+        ],
+        "max": [
+          0.0978,
+          0.82993,
+          0.52138
+        ],
+        "size": [
+          0.0081,
+          0.01374,
+          0.01968
+        ],
+        "center": [
+          0.09375,
+          0.82306,
+          0.51154
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_L_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0702,
+          0.81619,
+          0.5017
+        ],
+        "max": [
+          0.0783,
+          0.82993,
+          0.52138
+        ],
+        "size": [
+          0.0081,
+          0.01374,
+          0.01968
+        ],
+        "center": [
+          0.07425,
+          0.82306,
+          0.51154
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_L_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.066,
+          0.8166,
+          0.5166
+        ],
+        "max": [
+          0.102,
+          0.8234,
+          0.5234
+        ],
+        "size": [
+          0.036,
+          0.0068,
+          0.0068
+        ],
+        "center": [
+          0.084,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_R_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.0765,
+          0.813,
+          0.513
+        ],
+        "max": [
+          -0.072,
+          0.827,
+          0.527
+        ],
+        "size": [
+          0.0045,
+          0.014,
+          0.014
+        ],
+        "center": [
+          -0.07425,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_R_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.096,
+          0.813,
+          0.513
+        ],
+        "max": [
+          -0.0915,
+          0.827,
+          0.527
+        ],
+        "size": [
+          0.0045,
+          0.014,
+          0.014
+        ],
+        "center": [
+          -0.09375,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_R_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0783,
+          0.81619,
+          0.5017
+        ],
+        "max": [
+          -0.0702,
+          0.82993,
+          0.52138
+        ],
+        "size": [
+          0.0081,
+          0.01374,
+          0.01968
+        ],
+        "center": [
+          -0.07425,
+          0.82306,
+          0.51154
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_R_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0978,
+          0.81619,
+          0.5017
+        ],
+        "max": [
+          -0.0897,
+          0.82993,
+          0.52138
+        ],
+        "size": [
+          0.0081,
+          0.01374,
+          0.01968
+        ],
+        "center": [
+          -0.09375,
+          0.82306,
+          0.51154
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_CowlNose_R_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.102,
+          0.8166,
+          0.5166
+        ],
+        "max": [
+          -0.066,
+          0.8234,
+          0.5234
+        ],
+        "size": [
+          0.036,
+          0.0068,
+          0.0068
+        ],
+        "center": [
+          -0.084,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_L_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.066,
+          0.8218,
+          0.3318
+        ],
+        "max": [
+          0.071,
+          0.8382,
+          0.3482
+        ],
+        "size": [
+          0.005,
+          0.0164,
+          0.0164
+        ],
+        "center": [
+          0.0685,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_L_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.045,
+          0.8218,
+          0.3318
+        ],
+        "max": [
+          0.05,
+          0.8382,
+          0.3482
+        ],
+        "size": [
+          0.005,
+          0.0164,
+          0.0164
+        ],
+        "center": [
+          0.0475,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_L_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.064,
+          0.812,
+          0.33603
+        ],
+        "max": [
+          0.073,
+          0.83212,
+          0.35245
+        ],
+        "size": [
+          0.009,
+          0.02012,
+          0.01642
+        ],
+        "center": [
+          0.0685,
+          0.82206,
+          0.34424
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_L_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.043,
+          0.812,
+          0.33603
+        ],
+        "max": [
+          0.052,
+          0.83212,
+          0.35245
+        ],
+        "size": [
+          0.009,
+          0.02012,
+          0.01642
+        ],
+        "center": [
+          0.0475,
+          0.82206,
+          0.34424
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_L_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.039,
+          0.8264,
+          0.3364
+        ],
+        "max": [
+          0.077,
+          0.8336,
+          0.3436
+        ],
+        "size": [
+          0.038,
+          0.0072,
+          0.0072
+        ],
+        "center": [
+          0.058,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_R_EarBoss_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.05,
+          0.8218,
+          0.3318
+        ],
+        "max": [
+          -0.045,
+          0.8382,
+          0.3482
+        ],
+        "size": [
+          0.005,
+          0.0164,
+          0.0164
+        ],
+        "center": [
+          -0.0475,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_R_EarBoss_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.071,
+          0.8218,
+          0.3318
+        ],
+        "max": [
+          -0.066,
+          0.8382,
+          0.3482
+        ],
+        "size": [
+          0.005,
+          0.0164,
+          0.0164
+        ],
+        "center": [
+          -0.0685,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_R_EarWeb_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.052,
+          0.812,
+          0.33603
+        ],
+        "max": [
+          -0.043,
+          0.83212,
+          0.35245
+        ],
+        "size": [
+          0.009,
+          0.02012,
+          0.01642
+        ],
+        "center": [
+          -0.0475,
+          0.82206,
+          0.34424
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_R_EarWeb_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.073,
+          0.812,
+          0.33603
+        ],
+        "max": [
+          -0.064,
+          0.83212,
+          0.35245
+        ],
+        "size": [
+          0.009,
+          0.02012,
+          0.01642
+        ],
+        "center": [
+          -0.0685,
+          0.82206,
+          0.34424
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_GrappleHatch_R_PivotPin",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.077,
+          0.8264,
+          0.3364
+        ],
+        "max": [
+          -0.039,
+          0.8336,
+          0.3436
+        ],
+        "size": [
+          0.038,
+          0.0072,
+          0.0072
+        ],
+        "center": [
+          -0.058,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_RadLouver_L_Bot",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.2795,
+          0.356,
+          0.0695
+        ],
+        "max": [
+          0.3005,
+          0.372,
+          0.0905
+        ],
+        "size": [
+          0.021,
+          0.016,
+          0.021
+        ],
+        "center": [
+          0.29,
+          0.364,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_RadLouver_L_Top",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.2795,
+          0.548,
+          0.0695
+        ],
+        "max": [
+          0.3005,
+          0.564,
+          0.0905
+        ],
+        "size": [
+          0.021,
+          0.016,
+          0.021
+        ],
+        "center": [
+          0.29,
+          0.556,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_RadLouver_R_Bot",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.3005,
+          0.356,
+          0.0695
+        ],
+        "max": [
+          -0.2795,
+          0.372,
+          0.0905
+        ],
+        "size": [
+          0.021,
+          0.016,
+          0.021
+        ],
+        "center": [
+          -0.29,
+          0.364,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "HingeFixed_RadLouver_R_Top",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.3005,
+          0.548,
+          0.0695
+        ],
+        "max": [
+          -0.2795,
+          0.564,
+          0.0905
+        ],
+        "size": [
+          0.021,
+          0.016,
+          0.021
+        ],
+        "center": [
+          -0.29,
+          0.556,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_ArmorCap_L",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.254,
+          0.66626,
+          -0.3557
+        ],
+        "max": [
+          0.342,
+          0.68494,
+          -0.20439
+        ],
+        "size": [
+          0.088,
+          0.01868,
+          0.1513
+        ],
+        "center": [
+          0.298,
+          0.6756,
+          -0.28004
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_BrakeLED_L_Bezel",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.2527,
+          0.65218,
+          -0.45692
+        ],
+        "max": [
+          0.3633,
+          0.67807,
+          -0.42253
+        ],
+        "size": [
+          0.1106,
+          0.02589,
+          0.03439
+        ],
+        "center": [
+          0.308,
+          0.66513,
+          -0.43972
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_BrakeLED_L_Emitter",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.25727,
+          0.65609,
+          -0.4558
+        ],
+        "max": [
+          0.35873,
+          0.67544,
+          -0.42803
+        ],
+        "size": [
+          0.10145,
+          0.01935,
+          0.02777
+        ],
+        "center": [
+          0.308,
+          0.66577,
+          -0.44191
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_HingeBoss_L",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.2338,
+          0.649,
+          -0.191
+        ],
+        "max": [
+          0.2462,
+          0.671,
+          -0.169
+        ],
+        "size": [
+          0.0124,
+          0.022,
+          0.022
+        ],
+        "center": [
+          0.24,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_HingeYoke_L",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.23586,
+          0.65451,
+          -0.21855
+        ],
+        "max": [
+          0.26014,
+          0.66649,
+          -0.18745
+        ],
+        "size": [
+          0.02429,
+          0.01197,
+          0.03109
+        ],
+        "center": [
+          0.248,
+          0.6605,
+          -0.203
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_Wing_L",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.246,
+          0.65408,
+          -0.45588
+        ],
+        "max": [
+          0.366,
+          0.68383,
+          -0.19824
+        ],
+        "size": [
+          0.12,
+          0.02975,
+          0.25764
+        ],
+        "center": [
+          0.306,
+          0.66895,
+          -0.32706
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_WingletTip_L",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 62,
+      "tris": 120,
+      "aabb_gltf": {
+        "min": [
+          0.3635,
+          0.666,
+          -0.4278
+        ],
+        "max": [
+          0.3705,
+          0.70595,
+          -0.2726
+        ],
+        "size": [
+          0.007,
+          0.03995,
+          0.1552
+        ],
+        "center": [
+          0.367,
+          0.68598,
+          -0.3502
+        ]
+      }
+    },
+    {
+      "name": "Bolt_AeroFlap_L_0",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.27446,
+          0.67893,
+          -0.29836
+        ],
+        "max": [
+          0.2815,
+          0.68259,
+          -0.29093
+        ],
+        "size": [
+          0.00705,
+          0.00366,
+          0.00743
+        ],
+        "center": [
+          0.27798,
+          0.68076,
+          -0.29464
+        ]
+      }
+    },
+    {
+      "name": "Bolt_AeroFlap_L_1",
+      "parent": "JNT_AERO_FLAP_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.31645,
+          0.6812,
+          -0.32023
+        ],
+        "max": [
+          0.3235,
+          0.6849,
+          -0.31279
+        ],
+        "size": [
+          0.00705,
+          0.0037,
+          0.00745
+        ],
+        "center": [
+          0.31998,
+          0.68305,
+          -0.31651
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_ArmorCap_R",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.342,
+          0.66626,
+          -0.3557
+        ],
+        "max": [
+          -0.254,
+          0.68494,
+          -0.20439
+        ],
+        "size": [
+          0.088,
+          0.01868,
+          0.1513
+        ],
+        "center": [
+          -0.298,
+          0.6756,
+          -0.28005
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_BrakeLED_R_Bezel",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.3633,
+          0.65218,
+          -0.45692
+        ],
+        "max": [
+          -0.2527,
+          0.67807,
+          -0.42253
+        ],
+        "size": [
+          0.1106,
+          0.02589,
+          0.03439
+        ],
+        "center": [
+          -0.308,
+          0.66513,
+          -0.43972
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_BrakeLED_R_Emitter",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.35873,
+          0.65609,
+          -0.4558
+        ],
+        "max": [
+          -0.25727,
+          0.67544,
+          -0.42803
+        ],
+        "size": [
+          0.10145,
+          0.01935,
+          0.02777
+        ],
+        "center": [
+          -0.308,
+          0.66577,
+          -0.44191
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_HingeBoss_R",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.2462,
+          0.649,
+          -0.191
+        ],
+        "max": [
+          -0.2338,
+          0.671,
+          -0.169
+        ],
+        "size": [
+          0.0124,
+          0.022,
+          0.022
+        ],
+        "center": [
+          -0.24,
+          0.66,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_HingeYoke_R",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.26014,
+          0.65451,
+          -0.21855
+        ],
+        "max": [
+          -0.23586,
+          0.66649,
+          -0.18745
+        ],
+        "size": [
+          0.02429,
+          0.01197,
+          0.03109
+        ],
+        "center": [
+          -0.248,
+          0.6605,
+          -0.203
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_Wing_R",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.366,
+          0.65408,
+          -0.45588
+        ],
+        "max": [
+          -0.246,
+          0.68383,
+          -0.19824
+        ],
+        "size": [
+          0.12,
+          0.02975,
+          0.25764
+        ],
+        "center": [
+          -0.306,
+          0.66895,
+          -0.32706
+        ]
+      }
+    },
+    {
+      "name": "AeroFlap_WingletTip_R",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 62,
+      "tris": 120,
+      "aabb_gltf": {
+        "min": [
+          -0.3705,
+          0.666,
+          -0.4278
+        ],
+        "max": [
+          -0.3635,
+          0.70595,
+          -0.2726
+        ],
+        "size": [
+          0.007,
+          0.03995,
+          0.1552
+        ],
+        "center": [
+          -0.367,
+          0.68598,
+          -0.3502
+        ]
+      }
+    },
+    {
+      "name": "Bolt_AeroFlap_R_0",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2815,
+          0.67893,
+          -0.29836
+        ],
+        "max": [
+          -0.27446,
+          0.68259,
+          -0.29093
+        ],
+        "size": [
+          0.00705,
+          0.00366,
+          0.00743
+        ],
+        "center": [
+          -0.27798,
+          0.68076,
+          -0.29464
+        ]
+      }
+    },
+    {
+      "name": "Bolt_AeroFlap_R_1",
+      "parent": "JNT_AERO_FLAP_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3235,
+          0.6812,
+          -0.32023
+        ],
+        "max": [
+          -0.31645,
+          0.6849,
+          -0.31279
+        ],
+        "size": [
+          0.00705,
+          0.0037,
+          0.00745
+        ],
+        "center": [
+          -0.31998,
+          0.68305,
+          -0.31651
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_Beacon_L_Bezel",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.35067,
+          0.6214,
+          0.57574
+        ],
+        "max": [
+          0.3611,
+          0.63372,
+          0.63611
+        ],
+        "size": [
+          0.01044,
+          0.01232,
+          0.06037
+        ],
+        "center": [
+          0.35588,
+          0.62756,
+          0.60592
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_Beacon_L_Emitter",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.35501,
+          0.62375,
+          0.57992
+        ],
+        "max": [
+          0.36051,
+          0.63056,
+          0.63208
+        ],
+        "size": [
+          0.0055,
+          0.00681,
+          0.05217
+        ],
+        "center": [
+          0.35776,
+          0.62716,
+          0.606
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_DiagStrip_L_Bezel",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.34479,
+          0.71541,
+          0.40093
+        ],
+        "max": [
+          0.35455,
+          0.73081,
+          0.59911
+        ],
+        "size": [
+          0.00976,
+          0.0154,
+          0.19818
+        ],
+        "center": [
+          0.34967,
+          0.72311,
+          0.50002
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_DiagStrip_L_Emitter",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.34902,
+          0.71945,
+          0.40494
+        ],
+        "max": [
+          0.35348,
+          0.72896,
+          0.595
+        ],
+        "size": [
+          0.00446,
+          0.00952,
+          0.19006
+        ],
+        "center": [
+          0.35125,
+          0.72421,
+          0.49997
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_FlankApplique_L",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 92,
+      "tris": 180,
+      "aabb_gltf": {
+        "min": [
+          0.35043,
+          0.63264,
+          0.396
+        ],
+        "max": [
+          0.37281,
+          0.69735,
+          0.62
+        ],
+        "size": [
+          0.02238,
+          0.06471,
+          0.224
+        ],
+        "center": [
+          0.36162,
+          0.665,
+          0.508
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_FrontCap_L",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.32428,
+          0.60015,
+          0.646
+        ],
+        "max": [
+          0.36379,
+          0.74853,
+          0.653
+        ],
+        "size": [
+          0.03951,
+          0.14838,
+          0.007
+        ],
+        "center": [
+          0.34404,
+          0.67434,
+          0.6495
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_FrontLockBar_L",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.3285,
+          0.622,
+          0.64875
+        ],
+        "max": [
+          0.3395,
+          0.718,
+          0.65325
+        ],
+        "size": [
+          0.011,
+          0.096,
+          0.0045
+        ],
+        "center": [
+          0.334,
+          0.67,
+          0.651
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmLink_L_Front",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.22228,
+          0.73929,
+          0.45608
+        ],
+        "max": [
+          0.26972,
+          0.75071,
+          0.48192
+        ],
+        "size": [
+          0.04744,
+          0.01143,
+          0.02584
+        ],
+        "center": [
+          0.246,
+          0.745,
+          0.469
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmLink_L_Rear",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.22228,
+          0.73929,
+          0.39808
+        ],
+        "max": [
+          0.26972,
+          0.75071,
+          0.42392
+        ],
+        "size": [
+          0.04744,
+          0.01143,
+          0.02584
+        ],
+        "center": [
+          0.246,
+          0.745,
+          0.411
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmMain_L_Front",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.20953,
+          0.73506,
+          0.472
+        ],
+        "max": [
+          0.27847,
+          0.75194,
+          0.484
+        ],
+        "size": [
+          0.06895,
+          0.01687,
+          0.012
+        ],
+        "center": [
+          0.244,
+          0.7435,
+          0.478
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmMain_L_Rear",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.20953,
+          0.73506,
+          0.396
+        ],
+        "max": [
+          0.27847,
+          0.75194,
+          0.408
+        ],
+        "size": [
+          0.06895,
+          0.01687,
+          0.012
+        ],
+        "center": [
+          0.244,
+          0.7435,
+          0.402
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeBoss_L_Front",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.189,
+          0.729,
+          0.471
+        ],
+        "max": [
+          0.211,
+          0.751,
+          0.485
+        ],
+        "size": [
+          0.022,
+          0.022,
+          0.014
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.478
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeBoss_L_Rear",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.189,
+          0.729,
+          0.395
+        ],
+        "max": [
+          0.211,
+          0.751,
+          0.409
+        ],
+        "size": [
+          0.022,
+          0.022,
+          0.014
+        ],
+        "center": [
+          0.2,
+          0.74,
+          0.402
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeBridgeBar_L",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.2575,
+          0.74275,
+          0.396
+        ],
+        "max": [
+          0.2705,
+          0.75125,
+          0.484
+        ],
+        "size": [
+          0.013,
+          0.0085,
+          0.088
+        ],
+        "center": [
+          0.264,
+          0.747,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerRoofRib_L_0",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.26193,
+          0.74026,
+          0.435
+        ],
+        "max": [
+          0.33807,
+          0.74774,
+          0.445
+        ],
+        "size": [
+          0.07613,
+          0.00748,
+          0.01
+        ],
+        "center": [
+          0.3,
+          0.744,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerRoofRib_L_1",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.26193,
+          0.74026,
+          0.56
+        ],
+        "max": [
+          0.33807,
+          0.74774,
+          0.57
+        ],
+        "size": [
+          0.07613,
+          0.00748,
+          0.01
+        ],
+        "center": [
+          0.3,
+          0.744,
+          0.565
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerSideRib_L_0",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.35025,
+          0.634,
+          0.435
+        ],
+        "max": [
+          0.35575,
+          0.702,
+          0.445
+        ],
+        "size": [
+          0.0055,
+          0.068,
+          0.01
+        ],
+        "center": [
+          0.353,
+          0.668,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerSideRib_L_1",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.35025,
+          0.634,
+          0.56
+        ],
+        "max": [
+          0.35575,
+          0.702,
+          0.57
+        ],
+        "size": [
+          0.0055,
+          0.068,
+          0.01
+        ],
+        "center": [
+          0.353,
+          0.668,
+          0.565
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_OuterShell_L",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 176,
+      "tris": 348,
+      "aabb_gltf": {
+        "min": [
+          0.252,
+          0.598,
+          0.382
+        ],
+        "max": [
+          0.37,
+          0.75291,
+          0.646
+        ],
+        "size": [
+          0.118,
+          0.15491,
+          0.264
+        ],
+        "center": [
+          0.311,
+          0.67546,
+          0.514
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_L_0",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.27545,
+          0.74916,
+          0.41094
+        ],
+        "max": [
+          0.28319,
+          0.75308,
+          0.41905
+        ],
+        "size": [
+          0.00774,
+          0.00392,
+          0.00811
+        ],
+        "center": [
+          0.27932,
+          0.75112,
+          0.415
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_L_1",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.27604,
+          0.74914,
+          0.51094
+        ],
+        "max": [
+          0.2838,
+          0.75317,
+          0.51908
+        ],
+        "size": [
+          0.00776,
+          0.00403,
+          0.00814
+        ],
+        "center": [
+          0.27992,
+          0.75115,
+          0.51501
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_L_2",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3304,
+          0.71814,
+          0.65
+        ],
+        "max": [
+          0.3376,
+          0.72586,
+          0.6532
+        ],
+        "size": [
+          0.00719,
+          0.00772,
+          0.0032
+        ],
+        "center": [
+          0.334,
+          0.722,
+          0.6516
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_L_3",
+      "parent": "JNT_BAY_DOOR_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3344,
+          0.61614,
+          0.65
+        ],
+        "max": [
+          0.3416,
+          0.62386,
+          0.6532
+        ],
+        "size": [
+          0.00719,
+          0.00772,
+          0.0032
+        ],
+        "center": [
+          0.338,
+          0.62,
+          0.6516
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_Beacon_R_Bezel",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.3611,
+          0.6214,
+          0.57574
+        ],
+        "max": [
+          -0.35067,
+          0.63372,
+          0.63611
+        ],
+        "size": [
+          0.01044,
+          0.01232,
+          0.06037
+        ],
+        "center": [
+          -0.35588,
+          0.62756,
+          0.60592
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_Beacon_R_Emitter",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.36051,
+          0.62375,
+          0.57992
+        ],
+        "max": [
+          -0.35501,
+          0.63056,
+          0.63208
+        ],
+        "size": [
+          0.0055,
+          0.00681,
+          0.05217
+        ],
+        "center": [
+          -0.35776,
+          0.62716,
+          0.606
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_DiagStrip_R_Bezel",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.35455,
+          0.71541,
+          0.40093
+        ],
+        "max": [
+          -0.34479,
+          0.73081,
+          0.59911
+        ],
+        "size": [
+          0.00976,
+          0.0154,
+          0.19818
+        ],
+        "center": [
+          -0.34967,
+          0.72311,
+          0.50002
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_DiagStrip_R_Emitter",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.35348,
+          0.71945,
+          0.40494
+        ],
+        "max": [
+          -0.34902,
+          0.72896,
+          0.595
+        ],
+        "size": [
+          0.00446,
+          0.00952,
+          0.19006
+        ],
+        "center": [
+          -0.35125,
+          0.72421,
+          0.49997
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_FlankApplique_R",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 92,
+      "tris": 180,
+      "aabb_gltf": {
+        "min": [
+          -0.37281,
+          0.63264,
+          0.396
+        ],
+        "max": [
+          -0.35044,
+          0.69735,
+          0.62
+        ],
+        "size": [
+          0.02237,
+          0.06471,
+          0.224
+        ],
+        "center": [
+          -0.36162,
+          0.665,
+          0.508
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_FrontCap_R",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.36379,
+          0.60015,
+          0.646
+        ],
+        "max": [
+          -0.32428,
+          0.74853,
+          0.653
+        ],
+        "size": [
+          0.03951,
+          0.14838,
+          0.007
+        ],
+        "center": [
+          -0.34404,
+          0.67434,
+          0.6495
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_FrontLockBar_R",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.3395,
+          0.622,
+          0.64875
+        ],
+        "max": [
+          -0.3285,
+          0.718,
+          0.65325
+        ],
+        "size": [
+          0.011,
+          0.096,
+          0.0045
+        ],
+        "center": [
+          -0.334,
+          0.67,
+          0.651
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmLink_R_Front",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.26972,
+          0.73929,
+          0.45608
+        ],
+        "max": [
+          -0.22228,
+          0.75071,
+          0.48192
+        ],
+        "size": [
+          0.04744,
+          0.01143,
+          0.02584
+        ],
+        "center": [
+          -0.246,
+          0.745,
+          0.469
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmLink_R_Rear",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.26972,
+          0.73929,
+          0.39808
+        ],
+        "max": [
+          -0.22228,
+          0.75071,
+          0.42392
+        ],
+        "size": [
+          0.04744,
+          0.01143,
+          0.02584
+        ],
+        "center": [
+          -0.246,
+          0.745,
+          0.411
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmMain_R_Front",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.27847,
+          0.73506,
+          0.472
+        ],
+        "max": [
+          -0.20953,
+          0.75194,
+          0.484
+        ],
+        "size": [
+          0.06895,
+          0.01687,
+          0.012
+        ],
+        "center": [
+          -0.244,
+          0.7435,
+          0.478
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeArmMain_R_Rear",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.27847,
+          0.73506,
+          0.396
+        ],
+        "max": [
+          -0.20953,
+          0.75194,
+          0.408
+        ],
+        "size": [
+          0.06895,
+          0.01687,
+          0.012
+        ],
+        "center": [
+          -0.244,
+          0.7435,
+          0.402
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeBoss_R_Front",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.211,
+          0.729,
+          0.471
+        ],
+        "max": [
+          -0.189,
+          0.751,
+          0.485
+        ],
+        "size": [
+          0.022,
+          0.022,
+          0.014
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.478
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeBoss_R_Rear",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.211,
+          0.729,
+          0.395
+        ],
+        "max": [
+          -0.189,
+          0.751,
+          0.409
+        ],
+        "size": [
+          0.022,
+          0.022,
+          0.014
+        ],
+        "center": [
+          -0.2,
+          0.74,
+          0.402
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_HingeBridgeBar_R",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.2705,
+          0.74275,
+          0.396
+        ],
+        "max": [
+          -0.2575,
+          0.75125,
+          0.484
+        ],
+        "size": [
+          0.013,
+          0.0085,
+          0.088
+        ],
+        "center": [
+          -0.264,
+          0.747,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerRoofRib_R_0",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.33807,
+          0.74026,
+          0.435
+        ],
+        "max": [
+          -0.26193,
+          0.74774,
+          0.445
+        ],
+        "size": [
+          0.07613,
+          0.00748,
+          0.01
+        ],
+        "center": [
+          -0.3,
+          0.744,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerRoofRib_R_1",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.33807,
+          0.74026,
+          0.56
+        ],
+        "max": [
+          -0.26193,
+          0.74774,
+          0.57
+        ],
+        "size": [
+          0.07613,
+          0.00748,
+          0.01
+        ],
+        "center": [
+          -0.3,
+          0.744,
+          0.565
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerSideRib_R_0",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.35575,
+          0.634,
+          0.435
+        ],
+        "max": [
+          -0.35025,
+          0.702,
+          0.445
+        ],
+        "size": [
+          0.0055,
+          0.068,
+          0.01
+        ],
+        "center": [
+          -0.353,
+          0.668,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_InnerSideRib_R_1",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.35575,
+          0.634,
+          0.56
+        ],
+        "max": [
+          -0.35025,
+          0.702,
+          0.57
+        ],
+        "size": [
+          0.0055,
+          0.068,
+          0.01
+        ],
+        "center": [
+          -0.353,
+          0.668,
+          0.565
+        ]
+      }
+    },
+    {
+      "name": "BayDoor_OuterShell_R",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 176,
+      "tris": 348,
+      "aabb_gltf": {
+        "min": [
+          -0.37,
+          0.598,
+          0.382
+        ],
+        "max": [
+          -0.252,
+          0.75291,
+          0.646
+        ],
+        "size": [
+          0.118,
+          0.15491,
+          0.264
+        ],
+        "center": [
+          -0.311,
+          0.67546,
+          0.514
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_R_0",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.28319,
+          0.74916,
+          0.41094
+        ],
+        "max": [
+          -0.27545,
+          0.75308,
+          0.41905
+        ],
+        "size": [
+          0.00774,
+          0.00392,
+          0.00811
+        ],
+        "center": [
+          -0.27932,
+          0.75112,
+          0.415
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_R_1",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2838,
+          0.74914,
+          0.51094
+        ],
+        "max": [
+          -0.27604,
+          0.75317,
+          0.51908
+        ],
+        "size": [
+          0.00776,
+          0.00403,
+          0.00814
+        ],
+        "center": [
+          -0.27992,
+          0.75115,
+          0.51501
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_R_2",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3376,
+          0.71814,
+          0.65
+        ],
+        "max": [
+          -0.3304,
+          0.72586,
+          0.6532
+        ],
+        "size": [
+          0.00719,
+          0.00772,
+          0.0032
+        ],
+        "center": [
+          -0.334,
+          0.722,
+          0.6516
+        ]
+      }
+    },
+    {
+      "name": "Bolt_BayDoor_R_3",
+      "parent": "JNT_BAY_DOOR_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3416,
+          0.61614,
+          0.65
+        ],
+        "max": [
+          -0.3344,
+          0.62386,
+          0.6532
+        ],
+        "size": [
+          0.00719,
+          0.00772,
+          0.0032
+        ],
+        "center": [
+          -0.338,
+          0.62,
+          0.6516
+        ]
+      }
+    },
+    {
+      "name": "Bolt_NoseCowl_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.06971,
+          0.8841,
+          0.56514
+        ],
+        "max": [
+          0.07851,
+          0.89284,
+          0.57443
+        ],
+        "size": [
+          0.00879,
+          0.00874,
+          0.00929
+        ],
+        "center": [
+          0.07411,
+          0.88847,
+          0.56978
+        ]
+      }
+    },
+    {
+      "name": "Bolt_NoseCowl_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.07851,
+          0.8841,
+          0.56514
+        ],
+        "max": [
+          -0.06971,
+          0.89284,
+          0.57443
+        ],
+        "size": [
+          0.00879,
+          0.00874,
+          0.00929
+        ],
+        "center": [
+          -0.07411,
+          0.88847,
+          0.56978
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_CenterBeakBlade",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.008,
+          0.86261,
+          0.53
+        ],
+        "max": [
+          0.008,
+          0.926,
+          0.73571
+        ],
+        "size": [
+          0.016,
+          0.06339,
+          0.20571
+        ],
+        "center": [
+          0.0,
+          0.89431,
+          0.63286
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_HingeArm_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.07925,
+          0.81965,
+          0.52275
+        ],
+        "max": [
+          0.08875,
+          0.86135,
+          0.56525
+        ],
+        "size": [
+          0.0095,
+          0.04171,
+          0.04251
+        ],
+        "center": [
+          0.084,
+          0.8405,
+          0.544
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_HingeArm_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.08875,
+          0.81965,
+          0.52275
+        ],
+        "max": [
+          -0.07925,
+          0.86135,
+          0.56525
+        ],
+        "size": [
+          0.0095,
+          0.04171,
+          0.04251
+        ],
+        "center": [
+          -0.084,
+          0.8405,
+          0.544
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_HingeBoss_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.0785,
+          0.813,
+          0.513
+        ],
+        "max": [
+          0.0895,
+          0.827,
+          0.527
+        ],
+        "size": [
+          0.011,
+          0.014,
+          0.014
+        ],
+        "center": [
+          0.084,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_HingeBoss_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.0895,
+          0.813,
+          0.513
+        ],
+        "max": [
+          -0.0785,
+          0.827,
+          0.527
+        ],
+        "size": [
+          0.011,
+          0.014,
+          0.014
+        ],
+        "center": [
+          -0.084,
+          0.82,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_LowerChinLip",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 74,
+      "tris": 144,
+      "aabb_gltf": {
+        "min": [
+          -0.08299,
+          0.87805,
+          0.652
+        ],
+        "max": [
+          0.08299,
+          0.88795,
+          0.706
+        ],
+        "size": [
+          0.16598,
+          0.0099,
+          0.054
+        ],
+        "center": [
+          0.0,
+          0.883,
+          0.679
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_OpticsBulkhead",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 89,
+      "tris": 174,
+      "aabb_gltf": {
+        "min": [
+          -0.08942,
+          0.84061,
+          0.534
+        ],
+        "max": [
+          0.08942,
+          0.91176,
+          0.654
+        ],
+        "size": [
+          0.17885,
+          0.07115,
+          0.12
+        ],
+        "center": [
+          0.0,
+          0.87618,
+          0.594
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_SideCheek_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.07029,
+          0.84252,
+          0.534
+        ],
+        "max": [
+          0.0975,
+          0.91307,
+          0.696
+        ],
+        "size": [
+          0.02721,
+          0.07055,
+          0.162
+        ],
+        "center": [
+          0.08389,
+          0.87779,
+          0.615
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_SideCheek_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.0975,
+          0.84252,
+          0.534
+        ],
+        "max": [
+          -0.07029,
+          0.91307,
+          0.696
+        ],
+        "size": [
+          0.02721,
+          0.07055,
+          0.162
+        ],
+        "center": [
+          -0.08389,
+          0.87779,
+          0.615
+        ]
+      }
+    },
+    {
+      "name": "Cowl_Nose_UpperBrow",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 182,
+      "tris": 360,
+      "aabb_gltf": {
+        "min": [
+          -0.09768,
+          0.84245,
+          0.526
+        ],
+        "max": [
+          0.09768,
+          0.928,
+          0.736
+        ],
+        "size": [
+          0.19535,
+          0.08555,
+          0.21
+        ],
+        "center": [
+          -0.0,
+          0.88523,
+          0.631
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampBezel_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 336,
+      "tris": 672,
+      "aabb_gltf": {
+        "min": [
+          0.0265,
+          0.87851,
+          0.65137
+        ],
+        "max": [
+          0.0595,
+          0.91349,
+          0.70463
+        ],
+        "size": [
+          0.033,
+          0.03498,
+          0.05327
+        ],
+        "center": [
+          0.043,
+          0.896,
+          0.678
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampBezel_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 336,
+      "tris": 672,
+      "aabb_gltf": {
+        "min": [
+          -0.0595,
+          0.87851,
+          0.65137
+        ],
+        "max": [
+          -0.0265,
+          0.91349,
+          0.70463
+        ],
+        "size": [
+          0.033,
+          0.03498,
+          0.05327
+        ],
+        "center": [
+          -0.043,
+          0.896,
+          0.678
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampCore_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.0332,
+          0.8857,
+          0.65972
+        ],
+        "max": [
+          0.0528,
+          0.9063,
+          0.69528
+        ],
+        "size": [
+          0.0196,
+          0.02059,
+          0.03556
+        ],
+        "center": [
+          0.043,
+          0.896,
+          0.6775
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampCore_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.0528,
+          0.8857,
+          0.65972
+        ],
+        "max": [
+          -0.0332,
+          0.9063,
+          0.69528
+        ],
+        "size": [
+          0.0196,
+          0.02059,
+          0.03556
+        ],
+        "center": [
+          -0.043,
+          0.896,
+          0.6775
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampDRL_L_Bezel",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.01062,
+          0.90893,
+          0.67801
+        ],
+        "max": [
+          0.08283,
+          0.92122,
+          0.71754
+        ],
+        "size": [
+          0.07222,
+          0.01229,
+          0.03953
+        ],
+        "center": [
+          0.04672,
+          0.91508,
+          0.69777
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampDRL_L_Emitter",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.01559,
+          0.9115,
+          0.68368
+        ],
+        "max": [
+          0.0788,
+          0.91839,
+          0.71607
+        ],
+        "size": [
+          0.06321,
+          0.0069,
+          0.03239
+        ],
+        "center": [
+          0.0472,
+          0.91495,
+          0.69988
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampDRL_R_Bezel",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.08283,
+          0.90893,
+          0.67801
+        ],
+        "max": [
+          -0.01062,
+          0.92122,
+          0.71754
+        ],
+        "size": [
+          0.07222,
+          0.01229,
+          0.03953
+        ],
+        "center": [
+          -0.04672,
+          0.91508,
+          0.69777
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampDRL_R_Emitter",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.0788,
+          0.9115,
+          0.68368
+        ],
+        "max": [
+          -0.01559,
+          0.91839,
+          0.71607
+        ],
+        "size": [
+          0.06321,
+          0.0069,
+          0.03239
+        ],
+        "center": [
+          -0.0472,
+          0.91495,
+          0.69988
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampHalo_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 336,
+      "tris": 672,
+      "aabb_gltf": {
+        "min": [
+          0.0301,
+          0.88195,
+          0.69786
+        ],
+        "max": [
+          0.0559,
+          0.90805,
+          0.70464
+        ],
+        "size": [
+          0.0258,
+          0.0261,
+          0.00678
+        ],
+        "center": [
+          0.043,
+          0.895,
+          0.70125
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampHalo_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 336,
+      "tris": 672,
+      "aabb_gltf": {
+        "min": [
+          -0.0559,
+          0.88195,
+          0.69786
+        ],
+        "max": [
+          -0.0301,
+          0.90805,
+          0.70464
+        ],
+        "size": [
+          0.0258,
+          0.0261,
+          0.00678
+        ],
+        "center": [
+          -0.043,
+          0.895,
+          0.70125
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampLens_L",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 121,
+      "tris": 238,
+      "aabb_gltf": {
+        "min": [
+          0.03208,
+          0.88396,
+          0.69467
+        ],
+        "max": [
+          0.05406,
+          0.9059,
+          0.70482
+        ],
+        "size": [
+          0.02197,
+          0.02194,
+          0.01015
+        ],
+        "center": [
+          0.04307,
+          0.89493,
+          0.69975
+        ]
+      }
+    },
+    {
+      "name": "Light_HeadlampLens_R",
+      "parent": "JNT_COWL_NOSE",
+      "verts": 121,
+      "tris": 238,
+      "aabb_gltf": {
+        "min": [
+          -0.05406,
+          0.88396,
+          0.69467
+        ],
+        "max": [
+          -0.03208,
+          0.9059,
+          0.70482
+        ],
+        "size": [
+          0.02197,
+          0.02194,
+          0.01015
+        ],
+        "center": [
+          -0.04307,
+          0.89493,
+          0.69975
+        ]
+      }
+    },
+    {
+      "name": "Bolt_GrappleHatch_L",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05637,
+          0.84277,
+          0.36099
+        ],
+        "max": [
+          0.06422,
+          0.84825,
+          0.36896
+        ],
+        "size": [
+          0.00785,
+          0.00548,
+          0.00797
+        ],
+        "center": [
+          0.06029,
+          0.84551,
+          0.36497
+        ]
+      }
+    },
+    {
+      "name": "Bolt_GrappleHatch_R",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.06422,
+          0.84277,
+          0.36099
+        ],
+        "max": [
+          -0.05637,
+          0.84825,
+          0.36896
+        ],
+        "size": [
+          0.00785,
+          0.00548,
+          0.00797
+        ],
+        "center": [
+          -0.06029,
+          0.84551,
+          0.36497
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_HingeArm_L",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.05325,
+          0.8303,
+          0.34615
+        ],
+        "max": [
+          0.06275,
+          0.8417,
+          0.38635
+        ],
+        "size": [
+          0.0095,
+          0.0114,
+          0.0402
+        ],
+        "center": [
+          0.058,
+          0.836,
+          0.36625
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_HingeArm_R",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.06275,
+          0.8303,
+          0.34615
+        ],
+        "max": [
+          -0.05325,
+          0.8417,
+          0.38635
+        ],
+        "size": [
+          0.0095,
+          0.0114,
+          0.0402
+        ],
+        "center": [
+          -0.058,
+          0.836,
+          0.36625
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_HingeEye_L",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          0.0525,
+          0.8225,
+          0.33261
+        ],
+        "max": [
+          0.0635,
+          0.8375,
+          0.34739
+        ],
+        "size": [
+          0.011,
+          0.015,
+          0.01477
+        ],
+        "center": [
+          0.058,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_HingeEye_R",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          -0.0635,
+          0.8225,
+          0.33261
+        ],
+        "max": [
+          -0.0525,
+          0.8375,
+          0.34739
+        ],
+        "size": [
+          0.011,
+          0.015,
+          0.01477
+        ],
+        "center": [
+          -0.058,
+          0.83,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_InnerStiffener",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.071,
+          0.832,
+          0.358
+        ],
+        "max": [
+          0.071,
+          0.837,
+          0.486
+        ],
+        "size": [
+          0.142,
+          0.005,
+          0.128
+        ],
+        "center": [
+          0.0,
+          0.8345,
+          0.422
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_Shell",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 89,
+      "tris": 174,
+      "aabb_gltf": {
+        "min": [
+          -0.084,
+          0.83202,
+          0.346
+        ],
+        "max": [
+          0.084,
+          0.856,
+          0.498
+        ],
+        "size": [
+          0.168,
+          0.02398,
+          0.152
+        ],
+        "center": [
+          0.0,
+          0.84401,
+          0.422
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_StatusLED_Bezel",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.005,
+          0.85037,
+          0.372
+        ],
+        "max": [
+          0.005,
+          0.85587,
+          0.472
+        ],
+        "size": [
+          0.01,
+          0.0055,
+          0.1
+        ],
+        "center": [
+          0.0,
+          0.85312,
+          0.422
+        ]
+      }
+    },
+    {
+      "name": "Hatch_Grapple_StatusLED_Emitter",
+      "parent": "JNT_GRAPPLE_HATCH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.0025,
+          0.85373,
+          0.376
+        ],
+        "max": [
+          0.0025,
+          0.85552,
+          0.468
+        ],
+        "size": [
+          0.005,
+          0.0018,
+          0.092
+        ],
+        "center": [
+          0.0,
+          0.85462,
+          0.422
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_FrameRail_L_Bot",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.28601,
+          0.375,
+          -0.05609
+        ],
+        "max": [
+          0.29999,
+          0.385,
+          0.07409
+        ],
+        "size": [
+          0.01399,
+          0.01,
+          0.13017
+        ],
+        "center": [
+          0.293,
+          0.38,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_FrameRail_L_Top",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.28601,
+          0.535,
+          -0.05609
+        ],
+        "max": [
+          0.29999,
+          0.545,
+          0.07409
+        ],
+        "size": [
+          0.01399,
+          0.01,
+          0.13017
+        ],
+        "center": [
+          0.293,
+          0.54,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_HingeEar_L_Bot",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.28133,
+          0.375,
+          0.0712
+        ],
+        "max": [
+          0.29867,
+          0.386,
+          0.0888
+        ],
+        "size": [
+          0.01733,
+          0.011,
+          0.0176
+        ],
+        "center": [
+          0.29,
+          0.3805,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_HingeEar_L_Top",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.28133,
+          0.534,
+          0.0712
+        ],
+        "max": [
+          0.29867,
+          0.545,
+          0.0888
+        ],
+        "size": [
+          0.01733,
+          0.011,
+          0.0176
+        ],
+        "center": [
+          0.29,
+          0.5395,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_HingeShaft_L",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.2854,
+          0.354,
+          0.0754
+        ],
+        "max": [
+          0.2946,
+          0.566,
+          0.0846
+        ],
+        "size": [
+          0.0092,
+          0.212,
+          0.0092
+        ],
+        "center": [
+          0.29,
+          0.46,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_LeadingSpine_L",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.287,
+          0.384,
+          0.068
+        ],
+        "max": [
+          0.301,
+          0.536,
+          0.08
+        ],
+        "size": [
+          0.014,
+          0.152,
+          0.012
+        ],
+        "center": [
+          0.294,
+          0.46,
+          0.074
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_SyncBar_L",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.27575,
+          0.392,
+          -0.04125
+        ],
+        "max": [
+          0.28425,
+          0.528,
+          -0.03475
+        ],
+        "size": [
+          0.0085,
+          0.136,
+          0.0065
+        ],
+        "center": [
+          0.28,
+          0.46,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_ThermalLED_L_Bezel",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.29696,
+          0.408,
+          0.0696
+        ],
+        "max": [
+          0.30236,
+          0.512,
+          0.0784
+        ],
+        "size": [
+          0.0054,
+          0.104,
+          0.0088
+        ],
+        "center": [
+          0.29966,
+          0.46,
+          0.074
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_ThermalLED_L_Emitter",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.30024,
+          0.412,
+          0.0721
+        ],
+        "max": [
+          0.30196,
+          0.508,
+          0.0759
+        ],
+        "size": [
+          0.00173,
+          0.096,
+          0.0038
+        ],
+        "center": [
+          0.3011,
+          0.46,
+          0.074
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_TrailingLip_L",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          0.286,
+          0.376,
+          -0.0615
+        ],
+        "max": [
+          0.298,
+          0.544,
+          -0.0505
+        ],
+        "size": [
+          0.012,
+          0.168,
+          0.011
+        ],
+        "center": [
+          0.292,
+          0.46,
+          -0.056
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_L_0",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.28312,
+          0.39023,
+          -0.05
+        ],
+        "max": [
+          0.30495,
+          0.41875,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          0.29404,
+          0.40449,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_L_1",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.28312,
+          0.42723,
+          -0.05
+        ],
+        "max": [
+          0.30495,
+          0.45575,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          0.29404,
+          0.44149,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_L_2",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.28312,
+          0.46523,
+          -0.05
+        ],
+        "max": [
+          0.30495,
+          0.49375,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          0.29404,
+          0.47949,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_L_3",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          0.28312,
+          0.50223,
+          -0.05
+        ],
+        "max": [
+          0.30495,
+          0.53075,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          0.29404,
+          0.51649,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_L_0",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.278,
+          0.401,
+          -0.041
+        ],
+        "max": [
+          0.296,
+          0.407,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          0.287,
+          0.404,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_L_1",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.278,
+          0.438,
+          -0.041
+        ],
+        "max": [
+          0.296,
+          0.444,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          0.287,
+          0.441,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_L_2",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.278,
+          0.476,
+          -0.041
+        ],
+        "max": [
+          0.296,
+          0.482,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          0.287,
+          0.479,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_L_3",
+      "parent": "JNT_RADIATOR_LOUVER_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.278,
+          0.513,
+          -0.041
+        ],
+        "max": [
+          0.296,
+          0.519,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          0.287,
+          0.516,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_FrameRail_R_Bot",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.29999,
+          0.375,
+          -0.05609
+        ],
+        "max": [
+          -0.28601,
+          0.385,
+          0.07409
+        ],
+        "size": [
+          0.01399,
+          0.01,
+          0.13017
+        ],
+        "center": [
+          -0.293,
+          0.38,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_FrameRail_R_Top",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.29999,
+          0.535,
+          -0.05609
+        ],
+        "max": [
+          -0.28601,
+          0.545,
+          0.07409
+        ],
+        "size": [
+          0.01399,
+          0.01,
+          0.13017
+        ],
+        "center": [
+          -0.293,
+          0.54,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_HingeEar_R_Bot",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.29867,
+          0.375,
+          0.0712
+        ],
+        "max": [
+          -0.28133,
+          0.386,
+          0.0888
+        ],
+        "size": [
+          0.01733,
+          0.011,
+          0.0176
+        ],
+        "center": [
+          -0.29,
+          0.3805,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_HingeEar_R_Top",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.29867,
+          0.534,
+          0.0712
+        ],
+        "max": [
+          -0.28133,
+          0.545,
+          0.0888
+        ],
+        "size": [
+          0.01733,
+          0.011,
+          0.0176
+        ],
+        "center": [
+          -0.29,
+          0.5395,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_HingeShaft_R",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2946,
+          0.354,
+          0.0754
+        ],
+        "max": [
+          -0.2854,
+          0.566,
+          0.0846
+        ],
+        "size": [
+          0.0092,
+          0.212,
+          0.0092
+        ],
+        "center": [
+          -0.29,
+          0.46,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_LeadingSpine_R",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.301,
+          0.384,
+          0.068
+        ],
+        "max": [
+          -0.287,
+          0.536,
+          0.08
+        ],
+        "size": [
+          0.014,
+          0.152,
+          0.012
+        ],
+        "center": [
+          -0.294,
+          0.46,
+          0.074
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_SyncBar_R",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.28425,
+          0.392,
+          -0.04125
+        ],
+        "max": [
+          -0.27575,
+          0.528,
+          -0.03475
+        ],
+        "size": [
+          0.0085,
+          0.136,
+          0.0065
+        ],
+        "center": [
+          -0.28,
+          0.46,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_ThermalLED_R_Bezel",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.30236,
+          0.408,
+          0.0696
+        ],
+        "max": [
+          -0.29696,
+          0.512,
+          0.0784
+        ],
+        "size": [
+          0.0054,
+          0.104,
+          0.0088
+        ],
+        "center": [
+          -0.29966,
+          0.46,
+          0.074
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_ThermalLED_R_Emitter",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.30196,
+          0.412,
+          0.0721
+        ],
+        "max": [
+          -0.30024,
+          0.508,
+          0.0759
+        ],
+        "size": [
+          0.00173,
+          0.096,
+          0.0038
+        ],
+        "center": [
+          -0.3011,
+          0.46,
+          0.074
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_TrailingLip_R",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 32,
+      "tris": 60,
+      "aabb_gltf": {
+        "min": [
+          -0.298,
+          0.376,
+          -0.0615
+        ],
+        "max": [
+          -0.286,
+          0.544,
+          -0.0505
+        ],
+        "size": [
+          0.012,
+          0.168,
+          0.011
+        ],
+        "center": [
+          -0.292,
+          0.46,
+          -0.056
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_R_0",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.30495,
+          0.39023,
+          -0.05
+        ],
+        "max": [
+          -0.28312,
+          0.41875,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          -0.29404,
+          0.40449,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_R_1",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.30495,
+          0.42723,
+          -0.05
+        ],
+        "max": [
+          -0.28312,
+          0.45575,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          -0.29404,
+          0.44149,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_R_2",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.30495,
+          0.46523,
+          -0.05
+        ],
+        "max": [
+          -0.28312,
+          0.49375,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          -0.29404,
+          0.47949,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_Vane_R_3",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 68,
+      "tris": 132,
+      "aabb_gltf": {
+        "min": [
+          -0.30495,
+          0.50223,
+          -0.05
+        ],
+        "max": [
+          -0.28312,
+          0.53075,
+          0.068
+        ],
+        "size": [
+          0.02183,
+          0.02851,
+          0.118
+        ],
+        "center": [
+          -0.29404,
+          0.51649,
+          0.009
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_R_0",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.296,
+          0.401,
+          -0.041
+        ],
+        "max": [
+          -0.278,
+          0.407,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          -0.287,
+          0.404,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_R_1",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.296,
+          0.438,
+          -0.041
+        ],
+        "max": [
+          -0.278,
+          0.444,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          -0.287,
+          0.441,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_R_2",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.296,
+          0.476,
+          -0.041
+        ],
+        "max": [
+          -0.278,
+          0.482,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          -0.287,
+          0.479,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "RadLouver_VanePin_R_3",
+      "parent": "JNT_RADIATOR_LOUVER_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.296,
+          0.513,
+          -0.041
+        ],
+        "max": [
+          -0.278,
+          0.519,
+          -0.035
+        ],
+        "size": [
+          0.018,
+          0.006,
+          0.006
+        ],
+        "center": [
+          -0.287,
+          0.516,
+          -0.038
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Intake_L_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.29703,
+          0.50203,
+          0.24513
+        ],
+        "max": [
+          0.31251,
+          0.5221,
+          0.31934
+        ],
+        "size": [
+          0.01548,
+          0.02008,
+          0.0742
+        ],
+        "center": [
+          0.30477,
+          0.51207,
+          0.28224
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Intake_L_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.30247,
+          0.50628,
+          0.24969
+        ],
+        "max": [
+          0.31203,
+          0.5199,
+          0.31534
+        ],
+        "size": [
+          0.00956,
+          0.01361,
+          0.06565
+        ],
+        "center": [
+          0.30725,
+          0.51309,
+          0.28251
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Intake_R_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.31251,
+          0.50203,
+          0.24513
+        ],
+        "max": [
+          -0.29703,
+          0.5221,
+          0.31934
+        ],
+        "size": [
+          0.01548,
+          0.02008,
+          0.0742
+        ],
+        "center": [
+          -0.30477,
+          0.51207,
+          0.28224
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Intake_R_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.31203,
+          0.50628,
+          0.24969
+        ],
+        "max": [
+          -0.30247,
+          0.5199,
+          0.31534
+        ],
+        "size": [
+          0.00956,
+          0.01361,
+          0.06565
+        ],
+        "center": [
+          -0.30725,
+          0.51309,
+          0.28251
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Skirt_L_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.25966,
+          0.31884,
+          0.38008
+        ],
+        "max": [
+          0.27743,
+          0.33501,
+          0.45935
+        ],
+        "size": [
+          0.01777,
+          0.01617,
+          0.07927
+        ],
+        "center": [
+          0.26855,
+          0.32693,
+          0.41971
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Skirt_L_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.26476,
+          0.322,
+          0.38467
+        ],
+        "max": [
+          0.27706,
+          0.33245,
+          0.45533
+        ],
+        "size": [
+          0.0123,
+          0.01045,
+          0.07066
+        ],
+        "center": [
+          0.27091,
+          0.32722,
+          0.42
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Skirt_R_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.27743,
+          0.31884,
+          0.38008
+        ],
+        "max": [
+          -0.25966,
+          0.33501,
+          0.45935
+        ],
+        "size": [
+          0.01777,
+          0.01617,
+          0.07927
+        ],
+        "center": [
+          -0.26855,
+          0.32693,
+          0.41971
+        ]
+      }
+    },
+    {
+      "name": "Light_Beacon_Skirt_R_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.27706,
+          0.322,
+          0.38467
+        ],
+        "max": [
+          -0.26476,
+          0.33245,
+          0.45533
+        ],
+        "size": [
+          0.0123,
+          0.01045,
+          0.07066
+        ],
+        "center": [
+          -0.27091,
+          0.32722,
+          0.42
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Dorsal_L_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.10154,
+          0.82387,
+          0.36795
+        ],
+        "max": [
+          0.1139,
+          0.83248,
+          0.49907
+        ],
+        "size": [
+          0.01236,
+          0.00861,
+          0.13112
+        ],
+        "center": [
+          0.10772,
+          0.82818,
+          0.43351
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Dorsal_L_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.10493,
+          0.82814,
+          0.37196
+        ],
+        "max": [
+          0.11162,
+          0.83189,
+          0.49499
+        ],
+        "size": [
+          0.00669,
+          0.00375,
+          0.12303
+        ],
+        "center": [
+          0.10828,
+          0.83002,
+          0.43348
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Dorsal_R_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.1139,
+          0.82387,
+          0.36795
+        ],
+        "max": [
+          -0.10154,
+          0.83248,
+          0.49907
+        ],
+        "size": [
+          0.01236,
+          0.00861,
+          0.13112
+        ],
+        "center": [
+          -0.10772,
+          0.82818,
+          0.43351
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Dorsal_R_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.11162,
+          0.82814,
+          0.37196
+        ],
+        "max": [
+          -0.10493,
+          0.83189,
+          0.49499
+        ],
+        "size": [
+          0.00669,
+          0.00375,
+          0.12303
+        ],
+        "center": [
+          -0.10828,
+          0.83002,
+          0.43348
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Shoulder_L_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.27047,
+          0.69361,
+          0.05102
+        ],
+        "max": [
+          0.28064,
+          0.7079,
+          0.21912
+        ],
+        "size": [
+          0.01017,
+          0.01429,
+          0.16811
+        ],
+        "center": [
+          0.27556,
+          0.70075,
+          0.13507
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Shoulder_L_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.27533,
+          0.69731,
+          0.05494
+        ],
+        "max": [
+          0.2803,
+          0.70581,
+          0.21497
+        ],
+        "size": [
+          0.00496,
+          0.0085,
+          0.16002
+        ],
+        "center": [
+          0.27781,
+          0.70156,
+          0.13495
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Shoulder_R_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.28064,
+          0.69361,
+          0.05102
+        ],
+        "max": [
+          -0.27047,
+          0.7079,
+          0.21912
+        ],
+        "size": [
+          0.01017,
+          0.01429,
+          0.16811
+        ],
+        "center": [
+          -0.27556,
+          0.70075,
+          0.13507
+        ]
+      }
+    },
+    {
+      "name": "Light_DiagStrip_Shoulder_R_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.2803,
+          0.69731,
+          0.05494
+        ],
+        "max": [
+          -0.27533,
+          0.70581,
+          0.21497
+        ],
+        "size": [
+          0.00496,
+          0.0085,
+          0.16002
+        ],
+        "center": [
+          -0.27781,
+          0.70156,
+          0.13495
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Center_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.088,
+          0.63155,
+          -0.56641
+        ],
+        "max": [
+          0.088,
+          0.64429,
+          -0.55844
+        ],
+        "size": [
+          0.176,
+          0.01273,
+          0.00797
+        ],
+        "center": [
+          0.0,
+          0.63792,
+          -0.56243
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Center_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.084,
+          0.63426,
+          -0.56688
+        ],
+        "max": [
+          0.084,
+          0.64185,
+          -0.56336
+        ],
+        "size": [
+          0.168,
+          0.00759,
+          0.00352
+        ],
+        "center": [
+          0.0,
+          0.63806,
+          -0.56512
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Lens_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.08413,
+          0.63972,
+          -0.5718
+        ],
+        "max": [
+          0.14587,
+          0.69728,
+          -0.5682
+        ],
+        "size": [
+          0.06174,
+          0.05756,
+          0.0036
+        ],
+        "center": [
+          0.115,
+          0.6685,
+          -0.57
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Lens_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.14587,
+          0.63972,
+          -0.5718
+        ],
+        "max": [
+          -0.08413,
+          0.69728,
+          -0.5682
+        ],
+        "size": [
+          0.06174,
+          0.05756,
+          0.0036
+        ],
+        "center": [
+          -0.115,
+          0.6685,
+          -0.57
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Wing_L_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.07811,
+          0.63374,
+          -0.56835
+        ],
+        "max": [
+          0.15147,
+          0.69984,
+          -0.5602
+        ],
+        "size": [
+          0.07337,
+          0.0661,
+          0.00814
+        ],
+        "center": [
+          0.11479,
+          0.66679,
+          -0.56428
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Wing_L_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          0.08304,
+          0.63852,
+          -0.56908
+        ],
+        "max": [
+          0.14726,
+          0.69578,
+          -0.56538
+        ],
+        "size": [
+          0.06422,
+          0.05726,
+          0.0037
+        ],
+        "center": [
+          0.11515,
+          0.66715,
+          -0.56723
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Wing_R_Bezel",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.15147,
+          0.63374,
+          -0.56835
+        ],
+        "max": [
+          -0.07811,
+          0.69984,
+          -0.5602
+        ],
+        "size": [
+          0.07337,
+          0.0661,
+          0.00814
+        ],
+        "center": [
+          -0.11479,
+          0.66679,
+          -0.56428
+        ]
+      }
+    },
+    {
+      "name": "Light_Taillight_Wing_R_Emitter",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 40,
+      "tris": 76,
+      "aabb_gltf": {
+        "min": [
+          -0.14726,
+          0.63852,
+          -0.56908
+        ],
+        "max": [
+          -0.08304,
+          0.69578,
+          -0.56538
+        ],
+        "size": [
+          0.06422,
+          0.05726,
+          0.0037
+        ],
+        "center": [
+          -0.11515,
+          0.66715,
+          -0.56723
+        ]
+      }
+    },
+    {
+      "name": "Stanchion_BayHingePedestal_L",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.186,
+          0.7245,
+          0.422
+        ],
+        "max": [
+          0.212,
+          0.7385,
+          0.458
+        ],
+        "size": [
+          0.026,
+          0.014,
+          0.036
+        ],
+        "center": [
+          0.199,
+          0.7315,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "Stanchion_BayHingePedestal_R",
+      "parent": "JNT_ARMOR_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.212,
+          0.7245,
+          0.422
+        ],
+        "max": [
+          -0.186,
+          0.7385,
+          0.458
+        ],
+        "size": [
+          0.026,
+          0.014,
+          0.036
+        ],
+        "center": [
+          -0.199,
+          0.7315,
+          0.44
+        ]
+      }
+    }
+  ]
+}

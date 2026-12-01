@@ -1,0 +1,10309 @@
+{
+  "part_id": "ergonomics",
+  "glb_file": "ergonomics.glb",
+  "glb_size_bytes": 1616916,
+  "object_count": 380,
+  "mesh_count": 83,
+  "unbatched_mesh_count": 362,
+  "total_verts": 43934,
+  "total_tris": 86324,
+  "aabb_gltf": {
+    "min": [
+      -0.45287,
+      0.2632,
+      -0.428
+    ],
+    "max": [
+      0.45287,
+      0.87236,
+      0.4075
+    ],
+    "size": [
+      0.90573,
+      0.60916,
+      0.8355
+    ],
+    "center": [
+      0.0,
+      0.56778,
+      -0.01025
+    ]
+  },
+  "joints": {
+    "JNT_ERGO_ATTACH": {
+      "world_pos_gltf": [
+        0.0,
+        0.46,
+        -0.0
+      ],
+      "parent": null,
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_CHASSIS_ROOT",
+        "type": "fixed_mount",
+        "axis": "[0.0, 0.0, 1.0]",
+        "world_pos_gltf": "[0.0, 0.46, 0.0]",
+        "min": 0.0,
+        "max": 0.0,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Root mount of ergonomics.glb attached to JNT_CHASSIS_ROOT."
+      }
+    },
+    "JNT_FOOTPEG_SLIDE_L": {
+      "world_pos_gltf": [
+        0.28,
+        0.31,
+        -0.22
+      ],
+      "parent": "JNT_ERGO_ATTACH",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_ERGO_ATTACH",
+        "type": "prismatic",
+        "axis": "[0.0, 0.316228, -0.948683]",
+        "world_pos_gltf": "[0.28, 0.31, -0.22]",
+        "min": 0.0,
+        "max": 0.08,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.08, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Left CNC rear-set footpeg linear rail shifting -75.9 mm rearward and +25.3 mm upward in Pursuit for prone leg tuck and cornering clearance."
+      }
+    },
+    "JNT_FOOTPEG_SLIDE_R": {
+      "world_pos_gltf": [
+        -0.28,
+        0.31,
+        -0.22
+      ],
+      "parent": "JNT_ERGO_ATTACH",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_ERGO_ATTACH",
+        "type": "prismatic",
+        "axis": "[0.0, 0.316228, -0.948683]",
+        "world_pos_gltf": "[-0.28, 0.31, -0.22]",
+        "min": 0.0,
+        "max": 0.08,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.08, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Right CNC rear-set footpeg linear rail shifting -75.9 mm rearward and +25.3 mm upward in Pursuit."
+      }
+    },
+    "JNT_HANDLEBAR_STEER_L": {
+      "world_pos_gltf": [
+        0.23,
+        0.8,
+        0.3
+      ],
+      "parent": "JNT_ERGO_ATTACH",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_ERGO_ATTACH",
+        "type": "revolute",
+        "axis": "[0.0, 0.913545, -0.406737]",
+        "world_pos_gltf": "[0.23, 0.8, 0.3]",
+        "min": -28.0,
+        "max": 28.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Left forearm-gauntlet steering column synchronized 1:1 with JNT_FRONT_STEER via splined telescoping tie-rod."
+      }
+    },
+    "JNT_HANDLEBAR_TUCK_L": {
+      "world_pos_gltf": [
+        0.23,
+        0.8,
+        0.3
+      ],
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_HANDLEBAR_STEER_L",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[0.23, 0.8, 0.3]",
+        "min": 0.0,
+        "max": 14.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 12.0, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Left clip-on forearm gauntlet pitch tuck (+12 deg in Pursuit to align wrists with +22 deg prone torso)."
+      }
+    },
+    "JNT_HANDLEBAR_STEER_R": {
+      "world_pos_gltf": [
+        -0.23,
+        0.8,
+        0.3
+      ],
+      "parent": "JNT_ERGO_ATTACH",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_ERGO_ATTACH",
+        "type": "revolute",
+        "axis": "[0.0, 0.913545, -0.406737]",
+        "world_pos_gltf": "[-0.23, 0.8, 0.3]",
+        "min": -28.0,
+        "max": 28.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Right forearm-gauntlet steering column synchronized 1:1 with JNT_FRONT_STEER via splined telescoping tie-rod."
+      }
+    },
+    "JNT_HANDLEBAR_TUCK_R": {
+      "world_pos_gltf": [
+        -0.23,
+        0.8,
+        0.3
+      ],
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_HANDLEBAR_STEER_R",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[-0.23, 0.8, 0.3]",
+        "min": 0.0,
+        "max": 14.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 12.0, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Right clip-on forearm gauntlet pitch tuck (+12 deg in Pursuit)."
+      }
+    },
+    "JNT_SADDLE_LINK_FRONT": {
+      "world_pos_gltf": [
+        0.0,
+        0.67,
+        0.06
+      ],
+      "parent": "JNT_ERGO_ATTACH",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_ERGO_ATTACH",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[0.0, 0.67, 0.06]",
+        "min": 0.0,
+        "max": 80.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 78.7486, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Driven front rocker (L1=0.130 m) of saddle 4-bar linkage; swings forward +78.7486 deg in Pursuit."
+      }
+    },
+    "JNT_SADDLE_CRADLE": {
+      "world_pos_gltf": [
+        0.0,
+        0.79803,
+        0.08257
+      ],
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_SADDLE_LINK_FRONT",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[0.0, 0.79803, 0.08257]",
+        "min": -58.0,
+        "max": 0.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": -56.7486, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "4-bar coupler carrying sculpted saddle + armored chest-support cradle (L2=0.44839 m); local -56.7486 deg combines with parent +78.7486 deg for exact +22.0000 deg world forward pitch."
+      }
+    },
+    "JNT_SADDLE_LINK_REAR": {
+      "world_pos_gltf": [
+        0.0,
+        0.64,
+        -0.26
+      ],
+      "parent": "JNT_ERGO_ATTACH",
+      "meta": {
+        "part": "ergonomics",
+        "parent": "JNT_ERGO_ATTACH",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "world_pos_gltf": "[0.0, 0.64, -0.26]",
+        "min": 0.0,
+        "max": 58.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 55.3456, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Follower rear rocker (L3=0.130 m) closing the 4-bar saddle loop at DATUM_SADDLE_CRADLE_REAR with 0.000 mm closure error."
+      }
+    }
+  },
+  "datums": {
+    "DATUM_FOOTPEG_L": [
+      0.28,
+      0.31,
+      -0.22
+    ],
+    "DATUM_FOOTPEG_R": [
+      -0.28,
+      0.31,
+      -0.22
+    ],
+    "DATUM_HANDLEBAR_BASE_L": [
+      0.23,
+      0.8,
+      0.3
+    ],
+    "DATUM_HANDLEBAR_BASE_R": [
+      -0.23,
+      0.8,
+      0.3
+    ],
+    "DATUM_SADDLE_PIVOT_FRONT": [
+      0.0,
+      0.67,
+      0.06
+    ],
+    "DATUM_SADDLE_PIVOT_REAR": [
+      0.0,
+      0.64,
+      -0.26
+    ],
+    "DATUM_SADDLE_CRADLE_FRONT": [
+      0.0,
+      0.79803,
+      0.08257
+    ],
+    "DATUM_SADDLE_CRADLE_REAR": [
+      0.0,
+      0.72356,
+      -0.35959
+    ]
+  },
+  "meshes": [
+    {
+      "name": "Ergo_Footpeg_BotShaft_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.27249,
+          0.27212,
+          -0.39253
+        ],
+        "max": [
+          0.28351,
+          0.3501,
+          -0.18692
+        ],
+        "size": [
+          0.01103,
+          0.07798,
+          0.20561
+        ],
+        "center": [
+          0.278,
+          0.31111,
+          -0.28973
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Footpeg_BotShaft_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.28351,
+          0.27212,
+          -0.39253
+        ],
+        "max": [
+          -0.27249,
+          0.3501,
+          -0.18692
+        ],
+        "size": [
+          0.01103,
+          0.07798,
+          0.20561
+        ],
+        "center": [
+          -0.278,
+          0.31111,
+          -0.28973
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Footpeg_LeadScrew_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.27327,
+          0.2928,
+          -0.38564
+        ],
+        "max": [
+          0.28273,
+          0.36926,
+          -0.18053
+        ],
+        "size": [
+          0.00945,
+          0.07646,
+          0.20511
+        ],
+        "center": [
+          0.278,
+          0.33103,
+          -0.28309
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Footpeg_LeadScrew_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.28273,
+          0.2928,
+          -0.38564
+        ],
+        "max": [
+          -0.27327,
+          0.36926,
+          -0.18053
+        ],
+        "size": [
+          0.00945,
+          0.07646,
+          0.20511
+        ],
+        "center": [
+          -0.278,
+          0.33103,
+          -0.28309
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Footpeg_TopShaft_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.27249,
+          0.31196,
+          -0.37925
+        ],
+        "max": [
+          0.28351,
+          0.38994,
+          -0.17364
+        ],
+        "size": [
+          0.01103,
+          0.07798,
+          0.20561
+        ],
+        "center": [
+          0.278,
+          0.35095,
+          -0.27645
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Footpeg_TopShaft_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.28351,
+          0.31196,
+          -0.37925
+        ],
+        "max": [
+          -0.27249,
+          0.38994,
+          -0.17364
+        ],
+        "size": [
+          0.01103,
+          0.07798,
+          0.20561
+        ],
+        "center": [
+          -0.278,
+          0.35095,
+          -0.27645
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegChassisPlate_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.238,
+          0.26794,
+          -0.36705
+        ],
+        "max": [
+          0.246,
+          0.38684,
+          -0.17731
+        ],
+        "size": [
+          0.008,
+          0.1189,
+          0.18974
+        ],
+        "center": [
+          0.242,
+          0.32739,
+          -0.27218
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegChassisPlate_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.246,
+          0.26794,
+          -0.36705
+        ],
+        "max": [
+          -0.238,
+          0.38684,
+          -0.17731
+        ],
+        "size": [
+          0.008,
+          0.1189,
+          0.18974
+        ],
+        "center": [
+          -0.242,
+          0.32739,
+          -0.27218
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegChassisStandoff_Fwd_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.244,
+          0.29268,
+          -0.21203
+        ],
+        "max": [
+          0.252,
+          0.31468,
+          -0.19003
+        ],
+        "size": [
+          0.008,
+          0.022,
+          0.022
+        ],
+        "center": [
+          0.248,
+          0.30368,
+          -0.20103
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegChassisStandoff_Fwd_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.252,
+          0.29268,
+          -0.21203
+        ],
+        "max": [
+          -0.244,
+          0.31468,
+          -0.19003
+        ],
+        "size": [
+          0.008,
+          0.022,
+          0.022
+        ],
+        "center": [
+          -0.248,
+          0.30368,
+          -0.20103
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegChassisStandoff_Rear_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.244,
+          0.34169,
+          -0.35907
+        ],
+        "max": [
+          0.252,
+          0.36369,
+          -0.33707
+        ],
+        "size": [
+          0.008,
+          0.022,
+          0.022
+        ],
+        "center": [
+          0.248,
+          0.35269,
+          -0.34807
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegChassisStandoff_Rear_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.252,
+          0.34169,
+          -0.35907
+        ],
+        "max": [
+          -0.244,
+          0.36369,
+          -0.33707
+        ],
+        "size": [
+          0.008,
+          0.022,
+          0.022
+        ],
+        "center": [
+          -0.248,
+          0.35269,
+          -0.34807
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Fwd_Bot_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.287,
+          0.27443,
+          -0.19261
+        ],
+        "max": [
+          0.2908,
+          0.28232,
+          -0.18415
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          0.2889,
+          0.27838,
+          -0.18838
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Fwd_Bot_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2908,
+          0.27443,
+          -0.19261
+        ],
+        "max": [
+          -0.287,
+          0.28232,
+          -0.18415
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          -0.2889,
+          0.27838,
+          -0.18838
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Fwd_Top_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.287,
+          0.31238,
+          -0.17996
+        ],
+        "max": [
+          0.2908,
+          0.32027,
+          -0.1715
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          0.2889,
+          0.31632,
+          -0.17573
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Fwd_Top_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2908,
+          0.31238,
+          -0.17996
+        ],
+        "max": [
+          -0.287,
+          0.32027,
+          -0.1715
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          -0.2889,
+          0.31632,
+          -0.17573
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Rear_Bot_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.287,
+          0.34179,
+          -0.39468
+        ],
+        "max": [
+          0.2908,
+          0.34968,
+          -0.38622
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          0.2889,
+          0.34573,
+          -0.39045
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Rear_Bot_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2908,
+          0.34179,
+          -0.39468
+        ],
+        "max": [
+          -0.287,
+          0.34968,
+          -0.38622
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          -0.2889,
+          0.34573,
+          -0.39045
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Rear_Top_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.287,
+          0.37974,
+          -0.38203
+        ],
+        "max": [
+          0.2908,
+          0.38762,
+          -0.37357
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          0.2889,
+          0.38368,
+          -0.3778
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndBolt_Rear_Top_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2908,
+          0.37974,
+          -0.38203
+        ],
+        "max": [
+          -0.287,
+          0.38762,
+          -0.37357
+        ],
+        "size": [
+          0.0038,
+          0.00789,
+          0.00846
+        ],
+        "center": [
+          -0.2889,
+          0.38368,
+          -0.3778
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegServo_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.2595,
+          0.26873,
+          -0.17936
+        ],
+        "max": [
+          0.2905,
+          0.30953,
+          -0.13541
+        ],
+        "size": [
+          0.031,
+          0.04079,
+          0.04396
+        ],
+        "center": [
+          0.275,
+          0.28913,
+          -0.15739
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegServo_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2905,
+          0.26873,
+          -0.17936
+        ],
+        "max": [
+          -0.2595,
+          0.30953,
+          -0.13541
+        ],
+        "size": [
+          0.031,
+          0.04079,
+          0.04396
+        ],
+        "center": [
+          -0.275,
+          0.28913,
+          -0.15739
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegServoCap_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.2622,
+          0.26889,
+          -0.14442
+        ],
+        "max": [
+          0.2878,
+          0.29577,
+          -0.12956
+        ],
+        "size": [
+          0.02561,
+          0.02688,
+          0.01486
+        ],
+        "center": [
+          0.275,
+          0.28233,
+          -0.13699
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegServoCap_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.2878,
+          0.26889,
+          -0.14442
+        ],
+        "max": [
+          -0.2622,
+          0.29577,
+          -0.12956
+        ],
+        "size": [
+          0.02561,
+          0.02688,
+          0.01486
+        ],
+        "center": [
+          -0.275,
+          0.28233,
+          -0.13699
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegTrackBackplate_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.25,
+          0.26415,
+          -0.40278
+        ],
+        "max": [
+          0.262,
+          0.39791,
+          -0.1634
+        ],
+        "size": [
+          0.012,
+          0.13376,
+          0.23938
+        ],
+        "center": [
+          0.256,
+          0.33103,
+          -0.28309
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegTrackBackplate_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.262,
+          0.26415,
+          -0.40278
+        ],
+        "max": [
+          -0.25,
+          0.39791,
+          -0.1634
+        ],
+        "size": [
+          0.012,
+          0.13376,
+          0.23938
+        ],
+        "center": [
+          -0.256,
+          0.33103,
+          -0.28309
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegTrackEndBlock_Fwd_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.262,
+          0.2632,
+          -0.20103
+        ],
+        "max": [
+          0.288,
+          0.3315,
+          -0.16308
+        ],
+        "size": [
+          0.026,
+          0.06831,
+          0.03795
+        ],
+        "center": [
+          0.275,
+          0.29735,
+          -0.18205
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegTrackEndBlock_Fwd_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.288,
+          0.2632,
+          -0.20103
+        ],
+        "max": [
+          -0.262,
+          0.3315,
+          -0.16308
+        ],
+        "size": [
+          0.026,
+          0.06831,
+          0.03795
+        ],
+        "center": [
+          -0.275,
+          0.29735,
+          -0.18205
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegTrackEndBlock_Rear_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.262,
+          0.33055,
+          -0.4031
+        ],
+        "max": [
+          0.288,
+          0.39886,
+          -0.36515
+        ],
+        "size": [
+          0.026,
+          0.06831,
+          0.03795
+        ],
+        "center": [
+          0.275,
+          0.36471,
+          -0.38412
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegTrackEndBlock_Rear_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.288,
+          0.33055,
+          -0.4031
+        ],
+        "max": [
+          -0.262,
+          0.39886,
+          -0.36515
+        ],
+        "size": [
+          0.026,
+          0.06831,
+          0.03795
+        ],
+        "center": [
+          -0.275,
+          0.36471,
+          -0.38412
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBColumn_LowerRace_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.70465,
+          0.30715
+        ],
+        "max": [
+          0.258,
+          0.73822,
+          0.36281
+        ],
+        "size": [
+          0.056,
+          0.03357,
+          0.05567
+        ],
+        "center": [
+          0.23,
+          0.72144,
+          0.33498
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBColumn_LowerRace_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          -0.258,
+          0.70465,
+          0.30715
+        ],
+        "max": [
+          -0.202,
+          0.73822,
+          0.36281
+        ],
+        "size": [
+          0.056,
+          0.03357,
+          0.05567
+        ],
+        "center": [
+          -0.23,
+          0.72144,
+          0.33498
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBColumn_UpperRace_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          0.2015,
+          0.75195,
+          0.28554
+        ],
+        "max": [
+          0.2585,
+          0.78593,
+          0.34212
+        ],
+        "size": [
+          0.057,
+          0.03398,
+          0.05657
+        ],
+        "center": [
+          0.23,
+          0.76894,
+          0.31383
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBColumn_UpperRace_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          -0.2585,
+          0.75195,
+          0.28554
+        ],
+        "max": [
+          -0.2015,
+          0.78593,
+          0.34212
+        ],
+        "size": [
+          0.057,
+          0.03398,
+          0.05657
+        ],
+        "center": [
+          -0.23,
+          0.76894,
+          0.31383
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBColumnHousing_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          0.2045,
+          0.70931,
+          0.28908
+        ],
+        "max": [
+          0.2555,
+          0.78289,
+          0.35892
+        ],
+        "size": [
+          0.051,
+          0.07358,
+          0.06984
+        ],
+        "center": [
+          0.23,
+          0.7461,
+          0.324
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBColumnHousing_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          -0.2555,
+          0.70931,
+          0.28908
+        ],
+        "max": [
+          -0.2045,
+          0.78289,
+          0.35892
+        ],
+        "size": [
+          0.051,
+          0.07358,
+          0.06984
+        ],
+        "center": [
+          -0.23,
+          0.7461,
+          0.324
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountBolt_L_0",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2145,
+          0.64555,
+          0.32922
+        ],
+        "max": [
+          0.2185,
+          0.65445,
+          0.33878
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.2165,
+          0.65,
+          0.334
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountBolt_L_1",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2145,
+          0.63355,
+          0.29522
+        ],
+        "max": [
+          0.2185,
+          0.64245,
+          0.30478
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.2165,
+          0.638,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountBolt_L_2",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2145,
+          0.62755,
+          0.32522
+        ],
+        "max": [
+          0.2185,
+          0.63645,
+          0.33478
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.2165,
+          0.632,
+          0.33
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountBolt_R_0",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2185,
+          0.64555,
+          0.32922
+        ],
+        "max": [
+          -0.2145,
+          0.65445,
+          0.33878
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.2165,
+          0.65,
+          0.334
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountBolt_R_1",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2185,
+          0.63355,
+          0.29522
+        ],
+        "max": [
+          -0.2145,
+          0.64245,
+          0.30478
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.2165,
+          0.638,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountBolt_R_2",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2185,
+          0.62755,
+          0.32522
+        ],
+        "max": [
+          -0.2145,
+          0.63645,
+          0.33478
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.2165,
+          0.632,
+          0.33
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountDiag_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.19995,
+          0.63192,
+          0.29392
+        ],
+        "max": [
+          0.24005,
+          0.76189,
+          0.32798
+        ],
+        "size": [
+          0.04011,
+          0.12997,
+          0.03406
+        ],
+        "center": [
+          0.22,
+          0.6969,
+          0.31095
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountDiag_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.24005,
+          0.63192,
+          0.29392
+        ],
+        "max": [
+          -0.19995,
+          0.76189,
+          0.32798
+        ],
+        "size": [
+          0.04011,
+          0.12997,
+          0.03406
+        ],
+        "center": [
+          -0.22,
+          0.6969,
+          0.31095
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountFlange_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.2035,
+          0.622,
+          0.288
+        ],
+        "max": [
+          0.2155,
+          0.664,
+          0.344
+        ],
+        "size": [
+          0.012,
+          0.042,
+          0.056
+        ],
+        "center": [
+          0.2095,
+          0.643,
+          0.316
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountFlange_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.2155,
+          0.622,
+          0.288
+        ],
+        "max": [
+          -0.2035,
+          0.664,
+          0.344
+        ],
+        "size": [
+          0.012,
+          0.042,
+          0.056
+        ],
+        "center": [
+          -0.2095,
+          0.643,
+          0.316
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountSparCap_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.1885,
+          0.656,
+          0.312
+        ],
+        "max": [
+          0.2155,
+          0.668,
+          0.344
+        ],
+        "size": [
+          0.027,
+          0.012,
+          0.032
+        ],
+        "center": [
+          0.202,
+          0.662,
+          0.328
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountSparCap_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.2155,
+          0.656,
+          0.312
+        ],
+        "max": [
+          -0.1885,
+          0.668,
+          0.344
+        ],
+        "size": [
+          0.027,
+          0.012,
+          0.032
+        ],
+        "center": [
+          -0.202,
+          0.662,
+          0.328
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountStrutDn_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.19682,
+          0.62927,
+          0.29134
+        ],
+        "max": [
+          0.24318,
+          0.73896,
+          0.34194
+        ],
+        "size": [
+          0.04637,
+          0.10969,
+          0.0506
+        ],
+        "center": [
+          0.22,
+          0.68411,
+          0.31664
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountStrutDn_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.24318,
+          0.62927,
+          0.29134
+        ],
+        "max": [
+          -0.19682,
+          0.73896,
+          0.34194
+        ],
+        "size": [
+          0.04637,
+          0.10969,
+          0.0506
+        ],
+        "center": [
+          -0.22,
+          0.68411,
+          0.31664
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountStrutUp_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.19403,
+          0.65295,
+          0.30168
+        ],
+        "max": [
+          0.24597,
+          0.76285,
+          0.34221
+        ],
+        "size": [
+          0.05194,
+          0.1099,
+          0.04053
+        ],
+        "center": [
+          0.22,
+          0.7079,
+          0.32195
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBMountStrutUp_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.24597,
+          0.65295,
+          0.30168
+        ],
+        "max": [
+          -0.19403,
+          0.76285,
+          0.34221
+        ],
+        "size": [
+          0.05194,
+          0.1099,
+          0.04053
+        ],
+        "center": [
+          -0.22,
+          0.7079,
+          0.32195
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotHousing_FrontA_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          0.066,
+          0.6545,
+          0.0445
+        ],
+        "max": [
+          0.08,
+          0.6855,
+          0.0755
+        ],
+        "size": [
+          0.014,
+          0.031,
+          0.031
+        ],
+        "center": [
+          0.073,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotHousing_FrontA_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          -0.08,
+          0.6545,
+          0.0445
+        ],
+        "max": [
+          -0.066,
+          0.6855,
+          0.0755
+        ],
+        "size": [
+          0.014,
+          0.031,
+          0.031
+        ],
+        "center": [
+          -0.073,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotHousing_RearD_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          0.066,
+          0.6235,
+          -0.2765
+        ],
+        "max": [
+          0.08,
+          0.6565,
+          -0.2435
+        ],
+        "size": [
+          0.014,
+          0.033,
+          0.033
+        ],
+        "center": [
+          0.073,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotHousing_RearD_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          -0.08,
+          0.6235,
+          -0.2765
+        ],
+        "max": [
+          -0.066,
+          0.6565,
+          -0.2435
+        ],
+        "size": [
+          0.014,
+          0.033,
+          0.033
+        ],
+        "center": [
+          -0.073,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPin_FrontA_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.038,
+          0.6614,
+          0.0514
+        ],
+        "max": [
+          0.086,
+          0.6786,
+          0.0686
+        ],
+        "size": [
+          0.048,
+          0.0172,
+          0.0172
+        ],
+        "center": [
+          0.062,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPin_FrontA_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.086,
+          0.6614,
+          0.0514
+        ],
+        "max": [
+          -0.038,
+          0.6786,
+          0.0686
+        ],
+        "size": [
+          0.048,
+          0.0172,
+          0.0172
+        ],
+        "center": [
+          -0.062,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPin_RearD_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.038,
+          0.6314,
+          -0.2686
+        ],
+        "max": [
+          0.086,
+          0.6486,
+          -0.2514
+        ],
+        "size": [
+          0.048,
+          0.0172,
+          0.0172
+        ],
+        "center": [
+          0.062,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPin_RearD_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.086,
+          0.6314,
+          -0.2686
+        ],
+        "max": [
+          -0.038,
+          0.6486,
+          -0.2514
+        ],
+        "size": [
+          0.048,
+          0.0172,
+          0.0172
+        ],
+        "center": [
+          -0.062,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPinCap_FrontA_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.085,
+          0.66401,
+          0.05358
+        ],
+        "max": [
+          0.0898,
+          0.67599,
+          0.06642
+        ],
+        "size": [
+          0.0048,
+          0.01198,
+          0.01285
+        ],
+        "center": [
+          0.0874,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPinCap_FrontA_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.0898,
+          0.66401,
+          0.05358
+        ],
+        "max": [
+          -0.085,
+          0.67599,
+          0.06642
+        ],
+        "size": [
+          0.0048,
+          0.01198,
+          0.01285
+        ],
+        "center": [
+          -0.0874,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPinCap_RearD_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.085,
+          0.63401,
+          -0.26642
+        ],
+        "max": [
+          0.0898,
+          0.64599,
+          -0.25358
+        ],
+        "size": [
+          0.0048,
+          0.01198,
+          0.01285
+        ],
+        "center": [
+          0.0874,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_PivotPinCap_RearD_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.0898,
+          0.63401,
+          -0.26642
+        ],
+        "max": [
+          -0.085,
+          0.64599,
+          -0.25358
+        ],
+        "size": [
+          0.0048,
+          0.01198,
+          0.01285
+        ],
+        "center": [
+          -0.0874,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicAnchor_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.03464,
+          0.62074,
+          -0.24562
+        ],
+        "max": [
+          0.04536,
+          0.64326,
+          -0.20338
+        ],
+        "size": [
+          0.01072,
+          0.02251,
+          0.04223
+        ],
+        "center": [
+          0.04,
+          0.632,
+          -0.2245
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicAnchor_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.04536,
+          0.62074,
+          -0.24562
+        ],
+        "max": [
+          -0.03464,
+          0.64326,
+          -0.20338
+        ],
+        "size": [
+          0.01072,
+          0.02251,
+          0.04223
+        ],
+        "center": [
+          -0.04,
+          0.632,
+          -0.2245
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicCoil_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          0.0365,
+          0.6175,
+          -0.28234
+        ],
+        "max": [
+          0.0435,
+          0.6625,
+          -0.23766
+        ],
+        "size": [
+          0.007,
+          0.045,
+          0.04467
+        ],
+        "center": [
+          0.04,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicCoil_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          -0.0435,
+          0.6175,
+          -0.28234
+        ],
+        "max": [
+          -0.0365,
+          0.6625,
+          -0.23766
+        ],
+        "size": [
+          0.007,
+          0.045,
+          0.04467
+        ],
+        "center": [
+          -0.04,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicDrum_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          0.033,
+          0.619,
+          -0.28085
+        ],
+        "max": [
+          0.0468,
+          0.661,
+          -0.23915
+        ],
+        "size": [
+          0.0138,
+          0.042,
+          0.04169
+        ],
+        "center": [
+          0.0399,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicDrum_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 312,
+      "tris": 624,
+      "aabb_gltf": {
+        "min": [
+          -0.0468,
+          0.619,
+          -0.28085
+        ],
+        "max": [
+          -0.033,
+          0.661,
+          -0.23915
+        ],
+        "size": [
+          0.0138,
+          0.042,
+          0.04169
+        ],
+        "center": [
+          -0.0399,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleManifoldPort_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.0175,
+          0.63896,
+          -0.168
+        ],
+        "max": [
+          0.0265,
+          0.64904,
+          -0.156
+        ],
+        "size": [
+          0.00901,
+          0.01009,
+          0.012
+        ],
+        "center": [
+          0.022,
+          0.644,
+          -0.162
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleManifoldPort_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.0265,
+          0.63896,
+          -0.168
+        ],
+        "max": [
+          -0.0175,
+          0.64904,
+          -0.156
+        ],
+        "size": [
+          0.00901,
+          0.01009,
+          0.012
+        ],
+        "center": [
+          -0.022,
+          0.644,
+          -0.162
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleServoBanjo_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.03493,
+          0.64932,
+          -0.25368
+        ],
+        "max": [
+          0.04507,
+          0.66468,
+          -0.23832
+        ],
+        "size": [
+          0.01014,
+          0.01535,
+          0.01535
+        ],
+        "center": [
+          0.04,
+          0.657,
+          -0.246
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleServoBanjo_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.04507,
+          0.64932,
+          -0.25368
+        ],
+        "max": [
+          -0.03493,
+          0.66468,
+          -0.23832
+        ],
+        "size": [
+          0.01014,
+          0.01535,
+          0.01535
+        ],
+        "center": [
+          -0.04,
+          0.657,
+          -0.246
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleServoFeed_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Ergo_SaddleServoFeed_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Ergo_SaddleServoManifold",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.034,
+          0.636,
+          -0.16
+        ],
+        "max": [
+          0.034,
+          0.652,
+          -0.13
+        ],
+        "size": [
+          0.068,
+          0.016,
+          0.03
+        ],
+        "center": [
+          0.0,
+          0.644,
+          -0.145
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeCross_FrontTie",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.072,
+          0.6355,
+          0.0075
+        ],
+        "max": [
+          0.072,
+          0.6485,
+          0.0205
+        ],
+        "size": [
+          0.144,
+          0.013,
+          0.013
+        ],
+        "center": [
+          0.0,
+          0.642,
+          0.014
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeCross_MidTie",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.072,
+          0.6265,
+          -0.1525
+        ],
+        "max": [
+          0.072,
+          0.6415,
+          -0.1375
+        ],
+        "size": [
+          0.144,
+          0.015,
+          0.015
+        ],
+        "center": [
+          0.0,
+          0.634,
+          -0.145
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeCross_RearTie",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.072,
+          0.6185,
+          -0.2125
+        ],
+        "max": [
+          0.072,
+          0.6335,
+          -0.1975
+        ],
+        "size": [
+          0.144,
+          0.015,
+          0.015
+        ],
+        "center": [
+          0.0,
+          0.626,
+          -0.205
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFoot_Front_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.069,
+          0.633,
+          0.066
+        ],
+        "max": [
+          0.091,
+          0.643,
+          0.102
+        ],
+        "size": [
+          0.022,
+          0.01,
+          0.036
+        ],
+        "center": [
+          0.08,
+          0.638,
+          0.084
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFoot_Front_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.091,
+          0.633,
+          0.066
+        ],
+        "max": [
+          -0.069,
+          0.643,
+          0.102
+        ],
+        "size": [
+          0.022,
+          0.01,
+          0.036
+        ],
+        "center": [
+          -0.08,
+          0.638,
+          0.084
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFoot_Rear_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.069,
+          0.605,
+          -0.278
+        ],
+        "max": [
+          0.091,
+          0.615,
+          -0.242
+        ],
+        "size": [
+          0.022,
+          0.01,
+          0.036
+        ],
+        "center": [
+          0.08,
+          0.61,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFoot_Rear_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.091,
+          0.605,
+          -0.278
+        ],
+        "max": [
+          -0.069,
+          0.615,
+          -0.242
+        ],
+        "size": [
+          0.022,
+          0.01,
+          0.036
+        ],
+        "center": [
+          -0.08,
+          0.61,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFootBolt_Front_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.07829,
+          0.642,
+          0.07895
+        ],
+        "max": [
+          0.08771,
+          0.6462,
+          0.08905
+        ],
+        "size": [
+          0.00942,
+          0.0042,
+          0.01011
+        ],
+        "center": [
+          0.083,
+          0.6441,
+          0.084
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFootBolt_Front_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.08771,
+          0.642,
+          0.07895
+        ],
+        "max": [
+          -0.07829,
+          0.6462,
+          0.08905
+        ],
+        "size": [
+          0.00942,
+          0.0042,
+          0.01011
+        ],
+        "center": [
+          -0.083,
+          0.6441,
+          0.084
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFootBolt_Rear_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.07829,
+          0.614,
+          -0.26505
+        ],
+        "max": [
+          0.08771,
+          0.6182,
+          -0.25495
+        ],
+        "size": [
+          0.00942,
+          0.0042,
+          0.01011
+        ],
+        "center": [
+          0.083,
+          0.6161,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframeFootBolt_Rear_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.08771,
+          0.614,
+          -0.26505
+        ],
+        "max": [
+          -0.07829,
+          0.6182,
+          -0.25495
+        ],
+        "size": [
+          0.00942,
+          0.0042,
+          0.01011
+        ],
+        "center": [
+          -0.083,
+          0.6161,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframePlate_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 142,
+      "tris": 280,
+      "aabb_gltf": {
+        "min": [
+          0.066,
+          0.59269,
+          -0.29
+        ],
+        "max": [
+          0.078,
+          0.6855,
+          0.10163
+        ],
+        "size": [
+          0.012,
+          0.09281,
+          0.39163
+        ],
+        "center": [
+          0.072,
+          0.63909,
+          -0.09419
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframePlate_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 142,
+      "tris": 280,
+      "aabb_gltf": {
+        "min": [
+          -0.078,
+          0.59269,
+          -0.29
+        ],
+        "max": [
+          -0.066,
+          0.6855,
+          0.10163
+        ],
+        "size": [
+          0.012,
+          0.09281,
+          0.39163
+        ],
+        "center": [
+          -0.072,
+          0.63909,
+          -0.09419
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframePocketRib_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0759,
+          0.61408,
+          -0.21471
+        ],
+        "max": [
+          0.0791,
+          0.64591,
+          -0.00533
+        ],
+        "size": [
+          0.0032,
+          0.03183,
+          0.20938
+        ],
+        "center": [
+          0.0775,
+          0.63,
+          -0.11002
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SubframePocketRib_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0791,
+          0.61408,
+          -0.21471
+        ],
+        "max": [
+          -0.0759,
+          0.64591,
+          -0.00533
+        ],
+        "size": [
+          0.0032,
+          0.03183,
+          0.20938
+        ],
+        "center": [
+          -0.0775,
+          0.63,
+          -0.11002
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ThrustWasher_FrontA_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.063,
+          0.6548,
+          0.0448
+        ],
+        "max": [
+          0.0655,
+          0.6852,
+          0.0752
+        ],
+        "size": [
+          0.0025,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          0.06425,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ThrustWasher_FrontA_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.0655,
+          0.6548,
+          0.0448
+        ],
+        "max": [
+          -0.063,
+          0.6852,
+          0.0752
+        ],
+        "size": [
+          0.0025,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          -0.06425,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ThrustWasher_RearD_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.063,
+          0.6248,
+          -0.2752
+        ],
+        "max": [
+          0.0655,
+          0.6552,
+          -0.2448
+        ],
+        "size": [
+          0.0025,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          0.06425,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ThrustWasher_RearD_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.0655,
+          0.6248,
+          -0.2752
+        ],
+        "max": [
+          -0.063,
+          0.6552,
+          -0.2448
+        ],
+        "size": [
+          0.0025,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          -0.06425,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TieRodCollar_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.1558,
+          0.68449,
+          0.3668
+        ],
+        "max": [
+          0.1792,
+          0.70951,
+          0.3902
+        ],
+        "size": [
+          0.0234,
+          0.02502,
+          0.0234
+        ],
+        "center": [
+          0.1675,
+          0.697,
+          0.3785
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TieRodCollar_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.1792,
+          0.68449,
+          0.3668
+        ],
+        "max": [
+          -0.1558,
+          0.70951,
+          0.3902
+        ],
+        "size": [
+          0.0234,
+          0.02502,
+          0.0234
+        ],
+        "center": [
+          -0.1675,
+          0.697,
+          0.3785
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TieRodGrommet_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.148,
+          0.65369,
+          0.3825
+        ],
+        "max": [
+          0.156,
+          0.67831,
+          0.4075
+        ],
+        "size": [
+          0.008,
+          0.02462,
+          0.025
+        ],
+        "center": [
+          0.152,
+          0.666,
+          0.395
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TieRodGrommet_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.65369,
+          0.3825
+        ],
+        "max": [
+          -0.148,
+          0.67831,
+          0.4075
+        ],
+        "size": [
+          0.008,
+          0.02462,
+          0.025
+        ],
+        "center": [
+          -0.152,
+          0.666,
+          0.395
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TieRodGuide_L",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.14636,
+          0.66045,
+          0.37068
+        ],
+        "max": [
+          0.17664,
+          0.70355,
+          0.40232
+        ],
+        "size": [
+          0.03028,
+          0.0431,
+          0.03164
+        ],
+        "center": [
+          0.1615,
+          0.682,
+          0.3865
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TieRodGuide_R",
+      "parent": "JNT_ERGO_ATTACH",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.17664,
+          0.66045,
+          0.37068
+        ],
+        "max": [
+          -0.14636,
+          0.70355,
+          0.40232
+        ],
+        "size": [
+          0.03028,
+          0.0431,
+          0.03164
+        ],
+        "center": [
+          -0.1615,
+          0.682,
+          0.3865
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_L_0",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.293,
+          0.32158,
+          -0.20299
+        ],
+        "max": [
+          0.2962,
+          0.32878,
+          -0.19527
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          0.2946,
+          0.32518,
+          -0.19913
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_L_1",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.293,
+          0.33107,
+          -0.23145
+        ],
+        "max": [
+          0.2962,
+          0.33826,
+          -0.22373
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          0.2946,
+          0.33467,
+          -0.22759
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_L_2",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.293,
+          0.28174,
+          -0.21627
+        ],
+        "max": [
+          0.2962,
+          0.28893,
+          -0.20855
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          0.2946,
+          0.28533,
+          -0.21241
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_L_3",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.293,
+          0.29122,
+          -0.24473
+        ],
+        "max": [
+          0.2962,
+          0.29842,
+          -0.23701
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          0.2946,
+          0.29482,
+          -0.24087
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Fwd_Bot_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2696,
+          0.2731,
+          -0.2089
+        ],
+        "max": [
+          0.2864,
+          0.29125,
+          -0.19695
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          0.278,
+          0.28217,
+          -0.20292
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Fwd_Top_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2696,
+          0.31294,
+          -0.19562
+        ],
+        "max": [
+          0.2864,
+          0.33109,
+          -0.18367
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          0.278,
+          0.32202,
+          -0.18964
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Rear_Bot_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2696,
+          0.28891,
+          -0.25633
+        ],
+        "max": [
+          0.2864,
+          0.30706,
+          -0.24438
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          0.278,
+          0.29798,
+          -0.25036
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Rear_Top_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2696,
+          0.32875,
+          -0.24305
+        ],
+        "max": [
+          0.2864,
+          0.3469,
+          -0.2311
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          0.278,
+          0.33783,
+          -0.23708
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegCarriage_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.266,
+          0.27205,
+          -0.25289
+        ],
+        "max": [
+          0.294,
+          0.34795,
+          -0.18711
+        ],
+        "size": [
+          0.028,
+          0.07589,
+          0.06578
+        ],
+        "center": [
+          0.28,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndSlider_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.389,
+          0.29705,
+          -0.23295
+        ],
+        "max": [
+          0.401,
+          0.32295,
+          -0.20705
+        ],
+        "size": [
+          0.012,
+          0.02589,
+          0.02589
+        ],
+        "center": [
+          0.395,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegKnurled_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 836,
+      "tris": 1668,
+      "aabb_gltf": {
+        "min": [
+          0.312,
+          0.29565,
+          -0.23421
+        ],
+        "max": [
+          0.39,
+          0.32435,
+          -0.20579
+        ],
+        "size": [
+          0.078,
+          0.0287,
+          0.02841
+        ],
+        "center": [
+          0.351,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegMountBoss_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.292,
+          0.2935,
+          -0.2365
+        ],
+        "max": [
+          0.314,
+          0.3265,
+          -0.2035
+        ],
+        "size": [
+          0.022,
+          0.033,
+          0.033
+        ],
+        "center": [
+          0.303,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardBolt_L_0",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3115,
+          0.33424,
+          -0.20604
+        ],
+        "max": [
+          0.3145,
+          0.34176,
+          -0.19796
+        ],
+        "size": [
+          0.003,
+          0.00753,
+          0.00808
+        ],
+        "center": [
+          0.313,
+          0.338,
+          -0.202
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardBolt_L_1",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3115,
+          0.33224,
+          -0.24604
+        ],
+        "max": [
+          0.3145,
+          0.33976,
+          -0.23796
+        ],
+        "size": [
+          0.003,
+          0.00753,
+          0.00808
+        ],
+        "center": [
+          0.313,
+          0.336,
+          -0.242
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardCarbon_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 70,
+      "tris": 136,
+      "aabb_gltf": {
+        "min": [
+          0.30575,
+          0.32808,
+          -0.27565
+        ],
+        "max": [
+          0.31225,
+          0.43563,
+          -0.18439
+        ],
+        "size": [
+          0.0065,
+          0.10755,
+          0.09126
+        ],
+        "center": [
+          0.309,
+          0.38186,
+          -0.23002
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardRib_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.3086,
+          0.34842,
+          -0.23901
+        ],
+        "max": [
+          0.3154,
+          0.41658,
+          -0.19899
+        ],
+        "size": [
+          0.0068,
+          0.06815,
+          0.04003
+        ],
+        "center": [
+          0.312,
+          0.3825,
+          -0.219
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardStandoff_L_0",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.293,
+          0.33196,
+          -0.2082
+        ],
+        "max": [
+          0.307,
+          0.34404,
+          -0.1958
+        ],
+        "size": [
+          0.014,
+          0.01209,
+          0.0124
+        ],
+        "center": [
+          0.3,
+          0.338,
+          -0.202
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardStandoff_L_1",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.293,
+          0.32996,
+          -0.2482
+        ],
+        "max": [
+          0.307,
+          0.34204,
+          -0.2358
+        ],
+        "size": [
+          0.014,
+          0.01209,
+          0.0124
+        ],
+        "center": [
+          0.3,
+          0.336,
+          -0.242
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftBellcrank_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.2986,
+          0.35292,
+          -0.13401
+        ],
+        "max": [
+          0.3224,
+          0.38308,
+          -0.10799
+        ],
+        "size": [
+          0.02379,
+          0.03015,
+          0.02602
+        ],
+        "center": [
+          0.3105,
+          0.368,
+          -0.121
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftDrumBrace_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.2824,
+          0.31894,
+          -0.20101
+        ],
+        "max": [
+          0.2976,
+          0.37306,
+          -0.12099
+        ],
+        "size": [
+          0.0152,
+          0.05412,
+          0.08002
+        ],
+        "center": [
+          0.29,
+          0.346,
+          -0.161
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftDrumBracket_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.277,
+          0.33127,
+          -0.20941
+        ],
+        "max": [
+          0.299,
+          0.38073,
+          -0.12859
+        ],
+        "size": [
+          0.02199,
+          0.04946,
+          0.08081
+        ],
+        "center": [
+          0.288,
+          0.356,
+          -0.169
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftDrumCap_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.304,
+          0.36667,
+          -0.1395
+        ],
+        "max": [
+          0.309,
+          0.38933,
+          -0.1165
+        ],
+        "size": [
+          0.005,
+          0.02265,
+          0.023
+        ],
+        "center": [
+          0.3065,
+          0.378,
+          -0.128
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftDrumHousing_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          0.284,
+          0.36315,
+          -0.143
+        ],
+        "max": [
+          0.304,
+          0.39285,
+          -0.113
+        ],
+        "size": [
+          0.02,
+          0.02969,
+          0.03
+        ],
+        "center": [
+          0.294,
+          0.378,
+          -0.128
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftHeim_Fwd_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.313,
+          0.3502,
+          -0.1218
+        ],
+        "max": [
+          0.325,
+          0.3658,
+          -0.1062
+        ],
+        "size": [
+          0.012,
+          0.0156,
+          0.0156
+        ],
+        "center": [
+          0.319,
+          0.358,
+          -0.114
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftHeim_Rear_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.313,
+          0.3292,
+          -0.1808
+        ],
+        "max": [
+          0.325,
+          0.3448,
+          -0.1652
+        ],
+        "size": [
+          0.012,
+          0.0156,
+          0.0156
+        ],
+        "center": [
+          0.319,
+          0.337,
+          -0.173
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftHeimBolt_Fwd_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3242,
+          0.35457,
+          -0.11768
+        ],
+        "max": [
+          0.3272,
+          0.36143,
+          -0.11032
+        ],
+        "size": [
+          0.003,
+          0.00685,
+          0.00735
+        ],
+        "center": [
+          0.3257,
+          0.358,
+          -0.114
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftHeimBolt_Rear_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3242,
+          0.33357,
+          -0.17668
+        ],
+        "max": [
+          0.3272,
+          0.34043,
+          -0.16932
+        ],
+        "size": [
+          0.003,
+          0.00685,
+          0.00735
+        ],
+        "center": [
+          0.3257,
+          0.337,
+          -0.173
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftLinkRod_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.31491,
+          0.33304,
+          -0.17441
+        ],
+        "max": [
+          0.32309,
+          0.36196,
+          -0.11259
+        ],
+        "size": [
+          0.00819,
+          0.02891,
+          0.06182
+        ],
+        "center": [
+          0.319,
+          0.3475,
+          -0.1435
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftQuickSensor_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.3118,
+          0.33736,
+          -0.15535
+        ],
+        "max": [
+          0.3262,
+          0.35764,
+          -0.13165
+        ],
+        "size": [
+          0.0144,
+          0.02029,
+          0.02371
+        ],
+        "center": [
+          0.319,
+          0.3475,
+          -0.1435
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ShiftToePeg_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 468,
+      "tris": 932,
+      "aabb_gltf": {
+        "min": [
+          0.321,
+          0.3066,
+          -0.12624
+        ],
+        "max": [
+          0.369,
+          0.3274,
+          -0.10576
+        ],
+        "size": [
+          0.048,
+          0.0208,
+          0.02048
+        ],
+        "center": [
+          0.345,
+          0.317,
+          -0.116
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ToeLeverArm_L",
+      "parent": "JNT_FOOTPEG_SLIDE_L",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          0.31475,
+          0.2991,
+          -0.234
+        ],
+        "max": [
+          0.32325,
+          0.344,
+          -0.10658
+        ],
+        "size": [
+          0.0085,
+          0.0449,
+          0.12742
+        ],
+        "center": [
+          0.319,
+          0.32155,
+          -0.17029
+        ]
+      }
+    },
+    {
+      "name": "Ergo_BrakeLeverClevisPin_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.318,
+          0.31893,
+          -0.2532
+        ],
+        "max": [
+          -0.293,
+          0.32907,
+          -0.2428
+        ],
+        "size": [
+          0.025,
+          0.01014,
+          0.0104
+        ],
+        "center": [
+          -0.3055,
+          0.324,
+          -0.248
+        ]
+      }
+    },
+    {
+      "name": "Ergo_BrakeToePad_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 540,
+      "tris": 1076,
+      "aabb_gltf": {
+        "min": [
+          -0.369,
+          0.30535,
+          -0.12747
+        ],
+        "max": [
+          -0.321,
+          0.32865,
+          -0.10453
+        ],
+        "size": [
+          0.048,
+          0.0233,
+          0.02294
+        ],
+        "center": [
+          -0.345,
+          0.317,
+          -0.116
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_R_0",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2962,
+          0.32158,
+          -0.20299
+        ],
+        "max": [
+          -0.293,
+          0.32878,
+          -0.19527
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          -0.2946,
+          0.32518,
+          -0.19913
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_R_1",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2962,
+          0.33107,
+          -0.23145
+        ],
+        "max": [
+          -0.293,
+          0.33826,
+          -0.22373
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          -0.2946,
+          0.33467,
+          -0.22759
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_R_2",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2962,
+          0.28174,
+          -0.21627
+        ],
+        "max": [
+          -0.293,
+          0.28893,
+          -0.20855
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          -0.2946,
+          0.28533,
+          -0.21241
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageBolt_R_3",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2962,
+          0.29122,
+          -0.24473
+        ],
+        "max": [
+          -0.293,
+          0.29842,
+          -0.23701
+        ],
+        "size": [
+          0.0032,
+          0.00719,
+          0.00772
+        ],
+        "center": [
+          -0.2946,
+          0.29482,
+          -0.24087
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Fwd_Bot_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2864,
+          0.2731,
+          -0.2089
+        ],
+        "max": [
+          -0.2696,
+          0.29125,
+          -0.19695
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          -0.278,
+          0.28217,
+          -0.20292
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Fwd_Top_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2864,
+          0.31294,
+          -0.19562
+        ],
+        "max": [
+          -0.2696,
+          0.33109,
+          -0.18367
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          -0.278,
+          0.32202,
+          -0.18964
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Rear_Bot_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2864,
+          0.28891,
+          -0.25633
+        ],
+        "max": [
+          -0.2696,
+          0.30706,
+          -0.24438
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          -0.278,
+          0.29798,
+          -0.25036
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CarriageWiper_Rear_Top_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2864,
+          0.32875,
+          -0.24305
+        ],
+        "max": [
+          -0.2696,
+          0.3469,
+          -0.2311
+        ],
+        "size": [
+          0.0168,
+          0.01815,
+          0.01195
+        ],
+        "center": [
+          -0.278,
+          0.33783,
+          -0.23708
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegCarriage_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.294,
+          0.27205,
+          -0.25289
+        ],
+        "max": [
+          -0.266,
+          0.34795,
+          -0.18711
+        ],
+        "size": [
+          0.028,
+          0.07589,
+          0.06578
+        ],
+        "center": [
+          -0.28,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegEndSlider_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.401,
+          0.29705,
+          -0.23295
+        ],
+        "max": [
+          -0.389,
+          0.32295,
+          -0.20705
+        ],
+        "size": [
+          0.012,
+          0.02589,
+          0.02589
+        ],
+        "center": [
+          -0.395,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegKnurled_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 836,
+      "tris": 1668,
+      "aabb_gltf": {
+        "min": [
+          -0.39,
+          0.29565,
+          -0.23421
+        ],
+        "max": [
+          -0.312,
+          0.32435,
+          -0.20579
+        ],
+        "size": [
+          0.078,
+          0.0287,
+          0.02841
+        ],
+        "center": [
+          -0.351,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FootpegMountBoss_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.2935,
+          -0.2365
+        ],
+        "max": [
+          -0.292,
+          0.3265,
+          -0.2035
+        ],
+        "size": [
+          0.022,
+          0.033,
+          0.033
+        ],
+        "center": [
+          -0.303,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardBolt_R_0",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3145,
+          0.33424,
+          -0.20604
+        ],
+        "max": [
+          -0.3115,
+          0.34176,
+          -0.19796
+        ],
+        "size": [
+          0.003,
+          0.00753,
+          0.00808
+        ],
+        "center": [
+          -0.313,
+          0.338,
+          -0.202
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardBolt_R_1",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3145,
+          0.33224,
+          -0.24604
+        ],
+        "max": [
+          -0.3115,
+          0.33976,
+          -0.23796
+        ],
+        "size": [
+          0.003,
+          0.00753,
+          0.00808
+        ],
+        "center": [
+          -0.313,
+          0.336,
+          -0.242
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardCarbon_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 70,
+      "tris": 136,
+      "aabb_gltf": {
+        "min": [
+          -0.31225,
+          0.32808,
+          -0.27565
+        ],
+        "max": [
+          -0.30575,
+          0.43563,
+          -0.18439
+        ],
+        "size": [
+          0.0065,
+          0.10755,
+          0.09126
+        ],
+        "center": [
+          -0.309,
+          0.38186,
+          -0.23002
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardRib_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.3154,
+          0.34842,
+          -0.23901
+        ],
+        "max": [
+          -0.3086,
+          0.41658,
+          -0.19899
+        ],
+        "size": [
+          0.0068,
+          0.06815,
+          0.04003
+        ],
+        "center": [
+          -0.312,
+          0.3825,
+          -0.219
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardStandoff_R_0",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.307,
+          0.33196,
+          -0.2082
+        ],
+        "max": [
+          -0.293,
+          0.34404,
+          -0.1958
+        ],
+        "size": [
+          0.014,
+          0.01209,
+          0.0124
+        ],
+        "center": [
+          -0.3,
+          0.338,
+          -0.202
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HeelGuardStandoff_R_1",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.307,
+          0.32996,
+          -0.2482
+        ],
+        "max": [
+          -0.293,
+          0.34204,
+          -0.2358
+        ],
+        "size": [
+          0.014,
+          0.01209,
+          0.0124
+        ],
+        "center": [
+          -0.3,
+          0.336,
+          -0.242
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearBrakeBanjo_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.298,
+          0.41257,
+          -0.25187
+        ],
+        "max": [
+          -0.282,
+          0.42643,
+          -0.23413
+        ],
+        "size": [
+          0.016,
+          0.01386,
+          0.01774
+        ],
+        "center": [
+          -0.29,
+          0.4195,
+          -0.243
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearBrakeBulkhead_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.288,
+          0.343,
+          -0.22
+        ],
+        "max": [
+          -0.272,
+          0.361,
+          -0.2
+        ],
+        "size": [
+          0.016,
+          0.018,
+          0.02
+        ],
+        "center": [
+          -0.28,
+          0.352,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearBrakeBulkheadFitting_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.2845,
+          0.36,
+          -0.21504
+        ],
+        "max": [
+          -0.2755,
+          0.368,
+          -0.20496
+        ],
+        "size": [
+          0.00901,
+          0.008,
+          0.01009
+        ],
+        "center": [
+          -0.28,
+          0.364,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearBrakeHose_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Ergo_RearBrakeMasterCyl_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.30083,
+          0.35607,
+          -0.25283
+        ],
+        "max": [
+          -0.27917,
+          0.41593,
+          -0.22117
+        ],
+        "size": [
+          0.02167,
+          0.05987,
+          0.03166
+        ],
+        "center": [
+          -0.29,
+          0.386,
+          -0.237
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearBrakeMCBracket_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.29666,
+          0.33572,
+          -0.24277
+        ],
+        "max": [
+          -0.27734,
+          0.38028,
+          -0.22123
+        ],
+        "size": [
+          0.01931,
+          0.04457,
+          0.02153
+        ],
+        "center": [
+          -0.287,
+          0.358,
+          -0.232
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearBrakePushrod_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.29714,
+          0.32212,
+          -0.25194
+        ],
+        "max": [
+          -0.28586,
+          0.36488,
+          -0.22806
+        ],
+        "size": [
+          0.01129,
+          0.04276,
+          0.02389
+        ],
+        "center": [
+          -0.2915,
+          0.3435,
+          -0.24
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ToeLeverArm_R",
+      "parent": "JNT_FOOTPEG_SLIDE_R",
+      "verts": 82,
+      "tris": 160,
+      "aabb_gltf": {
+        "min": [
+          -0.32325,
+          0.2991,
+          -0.254
+        ],
+        "max": [
+          -0.31475,
+          0.32978,
+          -0.10658
+        ],
+        "size": [
+          0.0085,
+          0.03067,
+          0.14742
+        ],
+        "center": [
+          -0.319,
+          0.31444,
+          -0.18029
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBHeimBolt_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.19155,
+          0.70979,
+          0.35952
+        ],
+        "max": [
+          0.20045,
+          0.71359,
+          0.36908
+        ],
+        "size": [
+          0.0089,
+          0.0038,
+          0.00955
+        ],
+        "center": [
+          0.196,
+          0.71169,
+          0.3643
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBHeimJoint_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.18566,
+          0.69549,
+          0.3538
+        ],
+        "max": [
+          0.20634,
+          0.71049,
+          0.3748
+        ],
+        "size": [
+          0.02068,
+          0.015,
+          0.021
+        ],
+        "center": [
+          0.196,
+          0.70299,
+          0.3643
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBKnuckleArm_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.18935,
+          0.69056,
+          0.33178
+        ],
+        "max": [
+          0.23665,
+          0.71742,
+          0.37482
+        ],
+        "size": [
+          0.0473,
+          0.02686,
+          0.04304
+        ],
+        "center": [
+          0.213,
+          0.70399,
+          0.3533
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBKnuckleBoss_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.209,
+          0.68914,
+          0.31986
+        ],
+        "max": [
+          0.251,
+          0.72084,
+          0.36474
+        ],
+        "size": [
+          0.042,
+          0.0317,
+          0.04488
+        ],
+        "center": [
+          0.23,
+          0.70499,
+          0.3423
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBSpindle_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.2145,
+          0.68955,
+          0.27852
+        ],
+        "max": [
+          0.2455,
+          0.82275,
+          0.36053
+        ],
+        "size": [
+          0.031,
+          0.1332,
+          0.08201
+        ],
+        "center": [
+          0.23,
+          0.75615,
+          0.31952
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTopStemNut_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.21978,
+          0.81016,
+          0.28104
+        ],
+        "max": [
+          0.24022,
+          0.82456,
+          0.3035
+        ],
+        "size": [
+          0.02044,
+          0.0144,
+          0.02246
+        ],
+        "center": [
+          0.23,
+          0.81736,
+          0.29227
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_L_EarBoss_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.248,
+          0.7845,
+          0.2845
+        ],
+        "max": [
+          0.2565,
+          0.8155,
+          0.3155
+        ],
+        "size": [
+          0.0085,
+          0.031,
+          0.031
+        ],
+        "center": [
+          0.25225,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_L_EarBoss_R",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.2035,
+          0.7845,
+          0.2845
+        ],
+        "max": [
+          0.212,
+          0.8155,
+          0.3155
+        ],
+        "size": [
+          0.0085,
+          0.031,
+          0.031
+        ],
+        "center": [
+          0.20775,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_L_EarWeb_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.2446,
+          0.7841,
+          0.29301
+        ],
+        "max": [
+          0.2599,
+          0.80311,
+          0.31268
+        ],
+        "size": [
+          0.0153,
+          0.01901,
+          0.01967
+        ],
+        "center": [
+          0.25225,
+          0.79361,
+          0.30285
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_L_EarWeb_R",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.2001,
+          0.7841,
+          0.29301
+        ],
+        "max": [
+          0.2154,
+          0.80311,
+          0.31268
+        ],
+        "size": [
+          0.0153,
+          0.01901,
+          0.01967
+        ],
+        "center": [
+          0.20775,
+          0.79361,
+          0.30285
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_L_PivotPin",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1975,
+          0.793,
+          0.293
+        ],
+        "max": [
+          0.2625,
+          0.807,
+          0.307
+        ],
+        "size": [
+          0.065,
+          0.014,
+          0.014
+        ],
+        "center": [
+          0.23,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckServo_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.182,
+          0.785,
+          0.285
+        ],
+        "max": [
+          0.203,
+          0.815,
+          0.315
+        ],
+        "size": [
+          0.021,
+          0.03,
+          0.03
+        ],
+        "center": [
+          0.1925,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBUpperClamp_L",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.205,
+          0.77704,
+          0.27065
+        ],
+        "max": [
+          0.255,
+          0.82479,
+          0.32853
+        ],
+        "size": [
+          0.05,
+          0.04774,
+          0.05788
+        ],
+        "center": [
+          0.23,
+          0.80091,
+          0.29959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ControlHydLine_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Ergo_ControlHydUnion_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.29,
+          0.771,
+          0.255
+        ],
+        "max": [
+          0.306,
+          0.785,
+          0.273
+        ],
+        "size": [
+          0.016,
+          0.014,
+          0.018
+        ],
+        "center": [
+          0.298,
+          0.778,
+          0.264
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ControlHydUnionMount_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.29063,
+          0.77656,
+          0.26152
+        ],
+        "max": [
+          0.30375,
+          0.79601,
+          0.28617
+        ],
+        "size": [
+          0.01311,
+          0.01945,
+          0.02465
+        ],
+        "center": [
+          0.29719,
+          0.78628,
+          0.27385
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirBody_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.26194,
+          0.82348,
+          0.28962
+        ],
+        "max": [
+          0.29137,
+          0.85422,
+          0.31708
+        ],
+        "size": [
+          0.02944,
+          0.03074,
+          0.02745
+        ],
+        "center": [
+          0.27666,
+          0.83885,
+          0.30335
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirCap_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.2632,
+          0.85123,
+          0.28802
+        ],
+        "max": [
+          0.29323,
+          0.86083,
+          0.31814
+        ],
+        "size": [
+          0.03003,
+          0.00961,
+          0.03012
+        ],
+        "center": [
+          0.27821,
+          0.85603,
+          0.30308
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirSight_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.2683,
+          0.83286,
+          0.28757
+        ],
+        "max": [
+          0.2804,
+          0.84484,
+          0.29253
+        ],
+        "size": [
+          0.01211,
+          0.01198,
+          0.00497
+        ],
+        "center": [
+          0.27435,
+          0.83885,
+          0.29005
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirStem_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.26908,
+          0.81166,
+          0.2968
+        ],
+        "max": [
+          0.28028,
+          0.82621,
+          0.30856
+        ],
+        "size": [
+          0.01119,
+          0.01456,
+          0.01176
+        ],
+        "center": [
+          0.27468,
+          0.81894,
+          0.30268
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ForearmGauntletShell_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 254,
+      "tris": 504,
+      "aabb_gltf": {
+        "min": [
+          0.28226,
+          0.7457,
+          0.02124
+        ],
+        "max": [
+          0.44624,
+          0.86664,
+          0.23835
+        ],
+        "size": [
+          0.16398,
+          0.12094,
+          0.21711
+        ],
+        "center": [
+          0.36425,
+          0.80617,
+          0.12979
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletArmorBolt_L_0",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.43342,
+          0.81411,
+          0.23077
+        ],
+        "max": [
+          0.43795,
+          0.8224,
+          0.23923
+        ],
+        "size": [
+          0.00453,
+          0.00829,
+          0.00845
+        ],
+        "center": [
+          0.43568,
+          0.81825,
+          0.235
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletArmorBolt_L_1",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.43142,
+          0.81011,
+          0.16077
+        ],
+        "max": [
+          0.43595,
+          0.8184,
+          0.16923
+        ],
+        "size": [
+          0.00453,
+          0.00829,
+          0.00845
+        ],
+        "center": [
+          0.43368,
+          0.81425,
+          0.165
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletArmorBolt_L_2",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.41742,
+          0.80211,
+          0.08777
+        ],
+        "max": [
+          0.42195,
+          0.8104,
+          0.09623
+        ],
+        "size": [
+          0.00453,
+          0.00829,
+          0.00845
+        ],
+        "center": [
+          0.41968,
+          0.80625,
+          0.092
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletBarEndTie_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.41837,
+          0.78281,
+          0.25543
+        ],
+        "max": [
+          0.44344,
+          0.80027,
+          0.26887
+        ],
+        "size": [
+          0.02507,
+          0.01746,
+          0.01343
+        ],
+        "center": [
+          0.43091,
+          0.79154,
+          0.26215
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletLeatherPad_L_0",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 140,
+      "tris": 276,
+      "aabb_gltf": {
+        "min": [
+          0.29927,
+          0.758,
+          0.17688
+        ],
+        "max": [
+          0.39995,
+          0.80429,
+          0.21912
+        ],
+        "size": [
+          0.10068,
+          0.04629,
+          0.04224
+        ],
+        "center": [
+          0.34961,
+          0.78114,
+          0.198
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletLeatherPad_L_1",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 140,
+      "tris": 276,
+      "aabb_gltf": {
+        "min": [
+          0.30334,
+          0.758,
+          0.11592
+        ],
+        "max": [
+          0.39972,
+          0.80427,
+          0.16008
+        ],
+        "size": [
+          0.09638,
+          0.04627,
+          0.04416
+        ],
+        "center": [
+          0.35153,
+          0.78114,
+          0.138
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletLeatherPad_L_2",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 150,
+      "tris": 296,
+      "aabb_gltf": {
+        "min": [
+          0.30954,
+          0.762,
+          0.05784
+        ],
+        "max": [
+          0.3931,
+          0.80827,
+          0.09816
+        ],
+        "size": [
+          0.08356,
+          0.04627,
+          0.04032
+        ],
+        "center": [
+          0.35132,
+          0.78514,
+          0.078
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletOuterBlade_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 142,
+      "tris": 280,
+      "aabb_gltf": {
+        "min": [
+          0.39666,
+          0.77516,
+          0.03351
+        ],
+        "max": [
+          0.45287,
+          0.87236,
+          0.31188
+        ],
+        "size": [
+          0.05621,
+          0.0972,
+          0.27837
+        ],
+        "center": [
+          0.42476,
+          0.82376,
+          0.17269
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletSpineFront_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.28297,
+          0.73509,
+          0.19278
+        ],
+        "max": [
+          0.35341,
+          0.80347,
+          0.29092
+        ],
+        "size": [
+          0.07043,
+          0.06839,
+          0.09814
+        ],
+        "center": [
+          0.31819,
+          0.76928,
+          0.24185
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletSpineRear_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.32976,
+          0.73775,
+          0.05445
+        ],
+        "max": [
+          0.35424,
+          0.76225,
+          0.20055
+        ],
+        "size": [
+          0.02448,
+          0.0245,
+          0.1461
+        ],
+        "center": [
+          0.342,
+          0.75,
+          0.1275
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBBarEnd_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          0.40433,
+          0.77129,
+          0.24406
+        ],
+        "max": [
+          0.42744,
+          0.80761,
+          0.2819
+        ],
+        "size": [
+          0.02311,
+          0.03631,
+          0.03783
+        ],
+        "center": [
+          0.41589,
+          0.78945,
+          0.26298
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBClipOnPivotEye_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.214,
+          0.786,
+          0.286
+        ],
+        "max": [
+          0.246,
+          0.814,
+          0.314
+        ],
+        "size": [
+          0.032,
+          0.028,
+          0.028
+        ],
+        "center": [
+          0.23,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBClipOnYoke_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.24031,
+          0.78516,
+          0.26832
+        ],
+        "max": [
+          0.29701,
+          0.81855,
+          0.30356
+        ],
+        "size": [
+          0.05671,
+          0.03339,
+          0.03524
+        ],
+        "center": [
+          0.26866,
+          0.80185,
+          0.28594
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBGrip_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 1008,
+      "tris": 2012,
+      "aabb_gltf": {
+        "min": [
+          0.29757,
+          0.76915,
+          0.24353
+        ],
+        "max": [
+          0.4096,
+          0.82139,
+          0.30403
+        ],
+        "size": [
+          0.11204,
+          0.05224,
+          0.0605
+        ],
+        "center": [
+          0.35358,
+          0.79527,
+          0.27378
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBGripCollar_In_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          0.29292,
+          0.77741,
+          0.25952
+        ],
+        "max": [
+          0.31122,
+          0.82274,
+          0.3059
+        ],
+        "size": [
+          0.0183,
+          0.04533,
+          0.04638
+        ],
+        "center": [
+          0.30207,
+          0.80007,
+          0.28271
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBGripCollar_Out_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          0.39594,
+          0.76779,
+          0.24166
+        ],
+        "max": [
+          0.41424,
+          0.81312,
+          0.28804
+        ],
+        "size": [
+          0.0183,
+          0.04533,
+          0.04638
+        ],
+        "center": [
+          0.40509,
+          0.79046,
+          0.26485
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTube_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.25696,
+          0.77561,
+          0.2496
+        ],
+        "max": [
+          0.41304,
+          0.81839,
+          0.3044
+        ],
+        "size": [
+          0.15609,
+          0.04278,
+          0.0548
+        ],
+        "center": [
+          0.335,
+          0.797,
+          0.277
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Lever_Base_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.27466,
+          0.79127,
+          0.30699
+        ],
+        "max": [
+          0.33649,
+          0.80925,
+          0.32217
+        ],
+        "size": [
+          0.06183,
+          0.01798,
+          0.01519
+        ],
+        "center": [
+          0.30557,
+          0.80026,
+          0.31458
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Lever_Blade_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.33411,
+          0.78456,
+          0.28906
+        ],
+        "max": [
+          0.40493,
+          0.80405,
+          0.31995
+        ],
+        "size": [
+          0.07083,
+          0.0195,
+          0.03089
+        ],
+        "center": [
+          0.36952,
+          0.7943,
+          0.30451
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverAdjusterDial_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.28337,
+          0.80505,
+          0.30697
+        ],
+        "max": [
+          0.29645,
+          0.81433,
+          0.3195
+        ],
+        "size": [
+          0.01308,
+          0.00928,
+          0.01253
+        ],
+        "center": [
+          0.28991,
+          0.80969,
+          0.31323
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverBallEnd_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.39594,
+          0.78341,
+          0.28869
+        ],
+        "max": [
+          0.41076,
+          0.79879,
+          0.30251
+        ],
+        "size": [
+          0.01482,
+          0.01538,
+          0.01383
+        ],
+        "center": [
+          0.40335,
+          0.7911,
+          0.2956
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardIn_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.27185,
+          0.7939,
+          0.28487
+        ],
+        "max": [
+          0.29619,
+          0.81026,
+          0.3274
+        ],
+        "size": [
+          0.02434,
+          0.01636,
+          0.04252
+        ],
+        "center": [
+          0.28402,
+          0.80208,
+          0.30613
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardSpanA_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.28742,
+          0.78727,
+          0.31481
+        ],
+        "max": [
+          0.36557,
+          0.80975,
+          0.33348
+        ],
+        "size": [
+          0.07815,
+          0.02247,
+          0.01868
+        ],
+        "center": [
+          0.3265,
+          0.79851,
+          0.32415
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardSpanB_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.36189,
+          0.78636,
+          0.30156
+        ],
+        "max": [
+          0.43068,
+          0.81468,
+          0.33106
+        ],
+        "size": [
+          0.06879,
+          0.02832,
+          0.02951
+        ],
+        "center": [
+          0.39629,
+          0.80052,
+          0.31631
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardTip_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.41309,
+          0.78278,
+          0.25935
+        ],
+        "max": [
+          0.43473,
+          0.8123,
+          0.31295
+        ],
+        "size": [
+          0.02164,
+          0.02951,
+          0.05359
+        ],
+        "center": [
+          0.42391,
+          0.79754,
+          0.28615
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverPivotPin_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.26928,
+          0.7915,
+          0.31036
+        ],
+        "max": [
+          0.28163,
+          0.81451,
+          0.32111
+        ],
+        "size": [
+          0.01235,
+          0.02301,
+          0.01075
+        ],
+        "center": [
+          0.27546,
+          0.803,
+          0.31574
+        ]
+      }
+    },
+    {
+      "name": "Ergo_MasterCylinder_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.25414,
+          0.78778,
+          0.27668
+        ],
+        "max": [
+          0.29131,
+          0.81823,
+          0.32326
+        ],
+        "size": [
+          0.03717,
+          0.03045,
+          0.04658
+        ],
+        "center": [
+          0.27272,
+          0.803,
+          0.29997
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchLED_Amber_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.28062,
+          0.81523,
+          0.26096
+        ],
+        "max": [
+          0.28777,
+          0.8217,
+          0.2665
+        ],
+        "size": [
+          0.00715,
+          0.00647,
+          0.00554
+        ],
+        "center": [
+          0.28419,
+          0.81847,
+          0.26373
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchLED_Cyan1_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.27597,
+          0.80763,
+          0.26177
+        ],
+        "max": [
+          0.28312,
+          0.8141,
+          0.26731
+        ],
+        "size": [
+          0.00715,
+          0.00647,
+          0.00554
+        ],
+        "center": [
+          0.27955,
+          0.81087,
+          0.26454
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchLED_Cyan2_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.28382,
+          0.8069,
+          0.26041
+        ],
+        "max": [
+          0.29097,
+          0.81337,
+          0.26595
+        ],
+        "size": [
+          0.00715,
+          0.00647,
+          0.00554
+        ],
+        "center": [
+          0.28739,
+          0.81013,
+          0.26318
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchPaddle_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.27398,
+          0.78895,
+          0.25862
+        ],
+        "max": [
+          0.29051,
+          0.80218,
+          0.27104
+        ],
+        "size": [
+          0.01653,
+          0.01323,
+          0.01242
+        ],
+        "center": [
+          0.28224,
+          0.79556,
+          0.26483
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchPod_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.26805,
+          0.77844,
+          0.26218
+        ],
+        "max": [
+          0.30367,
+          0.82464,
+          0.30276
+        ],
+        "size": [
+          0.03563,
+          0.0462,
+          0.04058
+        ],
+        "center": [
+          0.28586,
+          0.80154,
+          0.28247
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchTriggerGuard_L",
+      "parent": "JNT_HANDLEBAR_TUCK_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.2778,
+          0.81864,
+          0.27558
+        ],
+        "max": [
+          0.29773,
+          0.83025,
+          0.28668
+        ],
+        "size": [
+          0.01993,
+          0.01161,
+          0.0111
+        ],
+        "center": [
+          0.28776,
+          0.82444,
+          0.28113
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBHeimBolt_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.20045,
+          0.70979,
+          0.35952
+        ],
+        "max": [
+          -0.19155,
+          0.71359,
+          0.36908
+        ],
+        "size": [
+          0.0089,
+          0.0038,
+          0.00955
+        ],
+        "center": [
+          -0.196,
+          0.71169,
+          0.3643
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBHeimJoint_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.20634,
+          0.69549,
+          0.3538
+        ],
+        "max": [
+          -0.18566,
+          0.71049,
+          0.3748
+        ],
+        "size": [
+          0.02068,
+          0.015,
+          0.021
+        ],
+        "center": [
+          -0.196,
+          0.70299,
+          0.3643
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBKnuckleArm_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.23665,
+          0.69056,
+          0.33178
+        ],
+        "max": [
+          -0.18935,
+          0.71742,
+          0.37482
+        ],
+        "size": [
+          0.0473,
+          0.02686,
+          0.04304
+        ],
+        "center": [
+          -0.213,
+          0.70399,
+          0.3533
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBKnuckleBoss_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.251,
+          0.68914,
+          0.31986
+        ],
+        "max": [
+          -0.209,
+          0.72084,
+          0.36474
+        ],
+        "size": [
+          0.042,
+          0.0317,
+          0.04488
+        ],
+        "center": [
+          -0.23,
+          0.70499,
+          0.3423
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBSpindle_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.2455,
+          0.68955,
+          0.27852
+        ],
+        "max": [
+          -0.2145,
+          0.82275,
+          0.36053
+        ],
+        "size": [
+          0.031,
+          0.1332,
+          0.08201
+        ],
+        "center": [
+          -0.23,
+          0.75615,
+          0.31952
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTopStemNut_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.24022,
+          0.81016,
+          0.28104
+        ],
+        "max": [
+          -0.21978,
+          0.82456,
+          0.3035
+        ],
+        "size": [
+          0.02044,
+          0.0144,
+          0.02246
+        ],
+        "center": [
+          -0.23,
+          0.81736,
+          0.29227
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_R_EarBoss_L",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.212,
+          0.7845,
+          0.2845
+        ],
+        "max": [
+          -0.2035,
+          0.8155,
+          0.3155
+        ],
+        "size": [
+          0.0085,
+          0.031,
+          0.031
+        ],
+        "center": [
+          -0.20775,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_R_EarBoss_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2565,
+          0.7845,
+          0.2845
+        ],
+        "max": [
+          -0.248,
+          0.8155,
+          0.3155
+        ],
+        "size": [
+          0.0085,
+          0.031,
+          0.031
+        ],
+        "center": [
+          -0.25225,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_R_EarWeb_L",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.2154,
+          0.7841,
+          0.29301
+        ],
+        "max": [
+          -0.2001,
+          0.80311,
+          0.31268
+        ],
+        "size": [
+          0.0153,
+          0.01901,
+          0.01967
+        ],
+        "center": [
+          -0.20775,
+          0.79361,
+          0.30285
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_R_EarWeb_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.2599,
+          0.7841,
+          0.29301
+        ],
+        "max": [
+          -0.2446,
+          0.80311,
+          0.31268
+        ],
+        "size": [
+          0.0153,
+          0.01901,
+          0.01967
+        ],
+        "center": [
+          -0.25225,
+          0.79361,
+          0.30285
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckClevis_R_PivotPin",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2625,
+          0.793,
+          0.293
+        ],
+        "max": [
+          -0.1975,
+          0.807,
+          0.307
+        ],
+        "size": [
+          0.065,
+          0.014,
+          0.014
+        ],
+        "center": [
+          -0.23,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTuckServo_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.203,
+          0.785,
+          0.285
+        ],
+        "max": [
+          -0.182,
+          0.815,
+          0.315
+        ],
+        "size": [
+          0.021,
+          0.03,
+          0.03
+        ],
+        "center": [
+          -0.1925,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBUpperClamp_R",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.255,
+          0.77704,
+          0.27065
+        ],
+        "max": [
+          -0.205,
+          0.82479,
+          0.32853
+        ],
+        "size": [
+          0.05,
+          0.04774,
+          0.05788
+        ],
+        "center": [
+          -0.23,
+          0.80091,
+          0.29959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ControlHydLine_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Ergo_ControlHydUnion_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.306,
+          0.771,
+          0.255
+        ],
+        "max": [
+          -0.29,
+          0.785,
+          0.273
+        ],
+        "size": [
+          0.016,
+          0.014,
+          0.018
+        ],
+        "center": [
+          -0.298,
+          0.778,
+          0.264
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ControlHydUnionMount_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.30375,
+          0.77656,
+          0.26152
+        ],
+        "max": [
+          -0.29063,
+          0.79601,
+          0.28617
+        ],
+        "size": [
+          0.01311,
+          0.01945,
+          0.02465
+        ],
+        "center": [
+          -0.29719,
+          0.78628,
+          0.27385
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirBody_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.29137,
+          0.82348,
+          0.28962
+        ],
+        "max": [
+          -0.26194,
+          0.85422,
+          0.31708
+        ],
+        "size": [
+          0.02944,
+          0.03074,
+          0.02745
+        ],
+        "center": [
+          -0.27666,
+          0.83885,
+          0.30335
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirCap_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.29323,
+          0.85123,
+          0.28802
+        ],
+        "max": [
+          -0.2632,
+          0.86083,
+          0.31814
+        ],
+        "size": [
+          0.03003,
+          0.00961,
+          0.03012
+        ],
+        "center": [
+          -0.27821,
+          0.85603,
+          0.30308
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirSight_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.2804,
+          0.83286,
+          0.28757
+        ],
+        "max": [
+          -0.2683,
+          0.84484,
+          0.29253
+        ],
+        "size": [
+          0.01211,
+          0.01198,
+          0.00497
+        ],
+        "center": [
+          -0.27435,
+          0.83885,
+          0.29005
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FluidReservoirStem_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.28028,
+          0.81166,
+          0.2968
+        ],
+        "max": [
+          -0.26908,
+          0.82621,
+          0.30856
+        ],
+        "size": [
+          0.01119,
+          0.01456,
+          0.01176
+        ],
+        "center": [
+          -0.27468,
+          0.81894,
+          0.30268
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ForearmGauntletShell_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 254,
+      "tris": 504,
+      "aabb_gltf": {
+        "min": [
+          -0.44624,
+          0.7457,
+          0.02124
+        ],
+        "max": [
+          -0.28226,
+          0.86664,
+          0.23835
+        ],
+        "size": [
+          0.16398,
+          0.12094,
+          0.21711
+        ],
+        "center": [
+          -0.36425,
+          0.80617,
+          0.12979
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletArmorBolt_R_0",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.43795,
+          0.81411,
+          0.23077
+        ],
+        "max": [
+          -0.43342,
+          0.8224,
+          0.23923
+        ],
+        "size": [
+          0.00453,
+          0.00829,
+          0.00845
+        ],
+        "center": [
+          -0.43568,
+          0.81825,
+          0.235
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletArmorBolt_R_1",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.43595,
+          0.81011,
+          0.16077
+        ],
+        "max": [
+          -0.43142,
+          0.8184,
+          0.16923
+        ],
+        "size": [
+          0.00453,
+          0.00829,
+          0.00845
+        ],
+        "center": [
+          -0.43368,
+          0.81425,
+          0.165
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletArmorBolt_R_2",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.42195,
+          0.80211,
+          0.08777
+        ],
+        "max": [
+          -0.41742,
+          0.8104,
+          0.09623
+        ],
+        "size": [
+          0.00453,
+          0.00829,
+          0.00845
+        ],
+        "center": [
+          -0.41968,
+          0.80625,
+          0.092
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletBarEndTie_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.44344,
+          0.78281,
+          0.25543
+        ],
+        "max": [
+          -0.41837,
+          0.80027,
+          0.26887
+        ],
+        "size": [
+          0.02507,
+          0.01746,
+          0.01343
+        ],
+        "center": [
+          -0.43091,
+          0.79154,
+          0.26215
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletLeatherPad_R_0",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 140,
+      "tris": 276,
+      "aabb_gltf": {
+        "min": [
+          -0.39995,
+          0.758,
+          0.17688
+        ],
+        "max": [
+          -0.29927,
+          0.80429,
+          0.21912
+        ],
+        "size": [
+          0.10068,
+          0.04629,
+          0.04224
+        ],
+        "center": [
+          -0.34961,
+          0.78114,
+          0.198
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletLeatherPad_R_1",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 140,
+      "tris": 276,
+      "aabb_gltf": {
+        "min": [
+          -0.39972,
+          0.758,
+          0.11592
+        ],
+        "max": [
+          -0.30334,
+          0.80427,
+          0.16008
+        ],
+        "size": [
+          0.09638,
+          0.04627,
+          0.04416
+        ],
+        "center": [
+          -0.35153,
+          0.78114,
+          0.138
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletLeatherPad_R_2",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 150,
+      "tris": 296,
+      "aabb_gltf": {
+        "min": [
+          -0.3931,
+          0.762,
+          0.05784
+        ],
+        "max": [
+          -0.30954,
+          0.80827,
+          0.09816
+        ],
+        "size": [
+          0.08356,
+          0.04627,
+          0.04032
+        ],
+        "center": [
+          -0.35132,
+          0.78514,
+          0.078
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletOuterBlade_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 142,
+      "tris": 280,
+      "aabb_gltf": {
+        "min": [
+          -0.45287,
+          0.77516,
+          0.03351
+        ],
+        "max": [
+          -0.39666,
+          0.87236,
+          0.31188
+        ],
+        "size": [
+          0.05621,
+          0.0972,
+          0.27837
+        ],
+        "center": [
+          -0.42476,
+          0.82376,
+          0.17269
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletSpineFront_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.35341,
+          0.73509,
+          0.19278
+        ],
+        "max": [
+          -0.28297,
+          0.80347,
+          0.29092
+        ],
+        "size": [
+          0.07043,
+          0.06839,
+          0.09814
+        ],
+        "center": [
+          -0.31819,
+          0.76928,
+          0.24185
+        ]
+      }
+    },
+    {
+      "name": "Ergo_GauntletSpineRear_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.35424,
+          0.73775,
+          0.05445
+        ],
+        "max": [
+          -0.32976,
+          0.76225,
+          0.20055
+        ],
+        "size": [
+          0.02448,
+          0.0245,
+          0.1461
+        ],
+        "center": [
+          -0.342,
+          0.75,
+          0.1275
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBBarEnd_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          -0.42744,
+          0.77129,
+          0.24406
+        ],
+        "max": [
+          -0.40433,
+          0.80761,
+          0.2819
+        ],
+        "size": [
+          0.02311,
+          0.03631,
+          0.03783
+        ],
+        "center": [
+          -0.41589,
+          0.78945,
+          0.26298
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBClipOnPivotEye_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.246,
+          0.786,
+          0.286
+        ],
+        "max": [
+          -0.214,
+          0.814,
+          0.314
+        ],
+        "size": [
+          0.032,
+          0.028,
+          0.028
+        ],
+        "center": [
+          -0.23,
+          0.8,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBClipOnYoke_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.29701,
+          0.78516,
+          0.26832
+        ],
+        "max": [
+          -0.24031,
+          0.81855,
+          0.30356
+        ],
+        "size": [
+          0.05671,
+          0.03339,
+          0.03524
+        ],
+        "center": [
+          -0.26866,
+          0.80185,
+          0.28594
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBGrip_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 1008,
+      "tris": 2012,
+      "aabb_gltf": {
+        "min": [
+          -0.4096,
+          0.76915,
+          0.24353
+        ],
+        "max": [
+          -0.29757,
+          0.82139,
+          0.30403
+        ],
+        "size": [
+          0.11204,
+          0.05224,
+          0.0605
+        ],
+        "center": [
+          -0.35358,
+          0.79527,
+          0.27378
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBGripCollar_In_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          -0.31122,
+          0.77741,
+          0.25952
+        ],
+        "max": [
+          -0.29292,
+          0.82274,
+          0.3059
+        ],
+        "size": [
+          0.0183,
+          0.04533,
+          0.04638
+        ],
+        "center": [
+          -0.30207,
+          0.80007,
+          0.28271
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBGripCollar_Out_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          -0.41424,
+          0.76779,
+          0.24166
+        ],
+        "max": [
+          -0.39594,
+          0.81312,
+          0.28804
+        ],
+        "size": [
+          0.0183,
+          0.04533,
+          0.04638
+        ],
+        "center": [
+          -0.40509,
+          0.79046,
+          0.26485
+        ]
+      }
+    },
+    {
+      "name": "Ergo_HBTube_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.41304,
+          0.77561,
+          0.2496
+        ],
+        "max": [
+          -0.25696,
+          0.81839,
+          0.3044
+        ],
+        "size": [
+          0.15609,
+          0.04278,
+          0.0548
+        ],
+        "center": [
+          -0.335,
+          0.797,
+          0.277
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Lever_Base_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.33649,
+          0.79127,
+          0.30699
+        ],
+        "max": [
+          -0.27466,
+          0.80925,
+          0.32217
+        ],
+        "size": [
+          0.06183,
+          0.01798,
+          0.01519
+        ],
+        "center": [
+          -0.30557,
+          0.80026,
+          0.31458
+        ]
+      }
+    },
+    {
+      "name": "Ergo_Lever_Blade_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.40493,
+          0.78456,
+          0.28906
+        ],
+        "max": [
+          -0.33411,
+          0.80405,
+          0.31995
+        ],
+        "size": [
+          0.07083,
+          0.0195,
+          0.03089
+        ],
+        "center": [
+          -0.36952,
+          0.7943,
+          0.30451
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverAdjusterDial_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.29645,
+          0.80505,
+          0.30697
+        ],
+        "max": [
+          -0.28337,
+          0.81433,
+          0.3195
+        ],
+        "size": [
+          0.01308,
+          0.00928,
+          0.01253
+        ],
+        "center": [
+          -0.28991,
+          0.80969,
+          0.31323
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverBallEnd_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.41076,
+          0.78341,
+          0.28869
+        ],
+        "max": [
+          -0.39594,
+          0.79879,
+          0.30251
+        ],
+        "size": [
+          0.01482,
+          0.01538,
+          0.01383
+        ],
+        "center": [
+          -0.40335,
+          0.7911,
+          0.2956
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardIn_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.29619,
+          0.7939,
+          0.28487
+        ],
+        "max": [
+          -0.27185,
+          0.81026,
+          0.3274
+        ],
+        "size": [
+          0.02434,
+          0.01636,
+          0.04252
+        ],
+        "center": [
+          -0.28402,
+          0.80208,
+          0.30613
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardSpanA_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.36557,
+          0.78727,
+          0.31481
+        ],
+        "max": [
+          -0.28742,
+          0.80975,
+          0.33348
+        ],
+        "size": [
+          0.07815,
+          0.02247,
+          0.01868
+        ],
+        "center": [
+          -0.3265,
+          0.79851,
+          0.32415
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardSpanB_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.43068,
+          0.78636,
+          0.30156
+        ],
+        "max": [
+          -0.36189,
+          0.81468,
+          0.33106
+        ],
+        "size": [
+          0.06879,
+          0.02832,
+          0.02951
+        ],
+        "center": [
+          -0.39629,
+          0.80052,
+          0.31631
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverGuardTip_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.43473,
+          0.78278,
+          0.25935
+        ],
+        "max": [
+          -0.41309,
+          0.8123,
+          0.31295
+        ],
+        "size": [
+          0.02164,
+          0.02951,
+          0.05359
+        ],
+        "center": [
+          -0.42391,
+          0.79754,
+          0.28615
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LeverPivotPin_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.28163,
+          0.7915,
+          0.31036
+        ],
+        "max": [
+          -0.26928,
+          0.81451,
+          0.32111
+        ],
+        "size": [
+          0.01235,
+          0.02301,
+          0.01075
+        ],
+        "center": [
+          -0.27546,
+          0.803,
+          0.31574
+        ]
+      }
+    },
+    {
+      "name": "Ergo_MasterCylinder_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.29131,
+          0.78778,
+          0.27668
+        ],
+        "max": [
+          -0.25414,
+          0.81823,
+          0.32326
+        ],
+        "size": [
+          0.03717,
+          0.03045,
+          0.04658
+        ],
+        "center": [
+          -0.27272,
+          0.803,
+          0.29997
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchLED_Amber_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.28777,
+          0.81523,
+          0.26096
+        ],
+        "max": [
+          -0.28062,
+          0.8217,
+          0.2665
+        ],
+        "size": [
+          0.00715,
+          0.00647,
+          0.00554
+        ],
+        "center": [
+          -0.28419,
+          0.81847,
+          0.26373
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchLED_Cyan1_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.29097,
+          0.8069,
+          0.26041
+        ],
+        "max": [
+          -0.28382,
+          0.81337,
+          0.26595
+        ],
+        "size": [
+          0.00715,
+          0.00647,
+          0.00554
+        ],
+        "center": [
+          -0.28739,
+          0.81013,
+          0.26318
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchLED_Cyan2_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.28312,
+          0.80763,
+          0.26177
+        ],
+        "max": [
+          -0.27597,
+          0.8141,
+          0.26731
+        ],
+        "size": [
+          0.00715,
+          0.00647,
+          0.00554
+        ],
+        "center": [
+          -0.27955,
+          0.81087,
+          0.26454
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchPaddle_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.29051,
+          0.78895,
+          0.25862
+        ],
+        "max": [
+          -0.27398,
+          0.80218,
+          0.27104
+        ],
+        "size": [
+          0.01653,
+          0.01323,
+          0.01242
+        ],
+        "center": [
+          -0.28224,
+          0.79556,
+          0.26483
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchPod_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.30367,
+          0.77844,
+          0.26218
+        ],
+        "max": [
+          -0.26805,
+          0.82464,
+          0.30276
+        ],
+        "size": [
+          0.03563,
+          0.0462,
+          0.04058
+        ],
+        "center": [
+          -0.28586,
+          0.80154,
+          0.28247
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SwitchTriggerGuard_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.29773,
+          0.81864,
+          0.27558
+        ],
+        "max": [
+          -0.2778,
+          0.83025,
+          0.28668
+        ],
+        "size": [
+          0.01993,
+          0.01161,
+          0.0111
+        ],
+        "center": [
+          -0.28776,
+          0.82444,
+          0.28113
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ThrottleCamHousing_R",
+      "parent": "JNT_HANDLEBAR_TUCK_R",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          -0.30569,
+          0.77401,
+          0.2566
+        ],
+        "max": [
+          -0.28275,
+          0.8276,
+          0.31154
+        ],
+        "size": [
+          0.02294,
+          0.0536,
+          0.05494
+        ],
+        "center": [
+          -0.29422,
+          0.80081,
+          0.28407
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CouplerPin_B0",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.07,
+          0.78943,
+          0.07397
+        ],
+        "max": [
+          0.07,
+          0.80663,
+          0.09117
+        ],
+        "size": [
+          0.14,
+          0.0172,
+          0.0172
+        ],
+        "center": [
+          0.0,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CouplerPinCap_B0_L",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.069,
+          0.79205,
+          0.07615
+        ],
+        "max": [
+          0.0736,
+          0.80401,
+          0.08899
+        ],
+        "size": [
+          0.0046,
+          0.01197,
+          0.01284
+        ],
+        "center": [
+          0.0713,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CouplerPinCap_B0_R",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.0736,
+          0.79205,
+          0.07615
+        ],
+        "max": [
+          -0.069,
+          0.80401,
+          0.08899
+        ],
+        "size": [
+          0.0046,
+          0.01197,
+          0.01284
+        ],
+        "center": [
+          -0.0713,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontCouplerWasher_L",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.045,
+          0.78283,
+          0.06737
+        ],
+        "max": [
+          0.049,
+          0.81323,
+          0.09777
+        ],
+        "size": [
+          0.004,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          0.047,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontCouplerWasher_R",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.049,
+          0.78283,
+          0.06737
+        ],
+        "max": [
+          -0.045,
+          0.81323,
+          0.09777
+        ],
+        "size": [
+          0.004,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          -0.047,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_L_Arm",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          0.05,
+          0.6525,
+          0.0425
+        ],
+        "max": [
+          0.062,
+          0.81553,
+          0.10007
+        ],
+        "size": [
+          0.012,
+          0.16302,
+          0.05757
+        ],
+        "center": [
+          0.056,
+          0.73402,
+          0.07129
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_L_Pin1_Boss",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          0.0496,
+          0.6539,
+          0.04406
+        ],
+        "max": [
+          0.0624,
+          0.6861,
+          0.07594
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          0.056,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_L_Pin2_Boss",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          0.0496,
+          0.78193,
+          0.06663
+        ],
+        "max": [
+          0.0624,
+          0.81413,
+          0.09851
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          0.056,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_L_PocketAccent",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.05968,
+          0.6909,
+          0.05781
+        ],
+        "max": [
+          0.06288,
+          0.77713,
+          0.08476
+        ],
+        "size": [
+          0.0032,
+          0.08622,
+          0.02696
+        ],
+        "center": [
+          0.06128,
+          0.73401,
+          0.07129
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_R_Arm",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          -0.062,
+          0.6525,
+          0.0425
+        ],
+        "max": [
+          -0.05,
+          0.81553,
+          0.10007
+        ],
+        "size": [
+          0.012,
+          0.16302,
+          0.05757
+        ],
+        "center": [
+          -0.056,
+          0.73402,
+          0.07129
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_R_Pin1_Boss",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          -0.0624,
+          0.6539,
+          0.04406
+        ],
+        "max": [
+          -0.0496,
+          0.6861,
+          0.07594
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          -0.056,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_R_Pin2_Boss",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          -0.0624,
+          0.78193,
+          0.06663
+        ],
+        "max": [
+          -0.0496,
+          0.81413,
+          0.09851
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          -0.056,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRocker_R_PocketAccent",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.06288,
+          0.6909,
+          0.05781
+        ],
+        "max": [
+          -0.05968,
+          0.77713,
+          0.08476
+        ],
+        "size": [
+          0.0032,
+          0.08622,
+          0.02696
+        ],
+        "center": [
+          -0.06128,
+          0.73401,
+          0.07129
+        ]
+      }
+    },
+    {
+      "name": "Ergo_FrontRockerCrossbar",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.0495,
+          0.71038,
+          0.06133
+        ],
+        "max": [
+          0.0495,
+          0.72416,
+          0.07533
+        ],
+        "size": [
+          0.099,
+          0.01379,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.71727,
+          0.06833
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestArmorPadRib_0",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          -0.08751,
+          0.81504,
+          0.05
+        ],
+        "max": [
+          0.08751,
+          0.828,
+          0.074
+        ],
+        "size": [
+          0.17502,
+          0.01296,
+          0.024
+        ],
+        "center": [
+          0.0,
+          0.82152,
+          0.062
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestArmorPadRib_1",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          -0.10515,
+          0.82507,
+          0.092
+        ],
+        "max": [
+          0.10515,
+          0.839,
+          0.116
+        ],
+        "size": [
+          0.2103,
+          0.01393,
+          0.024
+        ],
+        "center": [
+          0.0,
+          0.83203,
+          0.104
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestArmorPadRib_2",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          -0.11144,
+          0.83304,
+          0.134
+        ],
+        "max": [
+          0.11144,
+          0.846,
+          0.158
+        ],
+        "size": [
+          0.22288,
+          0.01296,
+          0.024
+        ],
+        "center": [
+          0.0,
+          0.83952,
+          0.146
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestArmorPadRib_3",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 104,
+      "tris": 204,
+      "aabb_gltf": {
+        "min": [
+          -0.09993,
+          0.83701,
+          0.172
+        ],
+        "max": [
+          0.09993,
+          0.848,
+          0.196
+        ],
+        "size": [
+          0.19986,
+          0.01099,
+          0.024
+        ],
+        "center": [
+          0.0,
+          0.8425,
+          0.184
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestCradleCarbonShell",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 136,
+      "tris": 268,
+      "aabb_gltf": {
+        "min": [
+          -0.12539,
+          0.79215,
+          0.025
+        ],
+        "max": [
+          0.12539,
+          0.84285,
+          0.214
+        ],
+        "size": [
+          0.25079,
+          0.0507,
+          0.189
+        ],
+        "center": [
+          0.0,
+          0.8175,
+          0.1195
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestExoRibBolt_0_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.11463,
+          0.81451,
+          0.07414
+        ],
+        "max": [
+          0.11928,
+          0.82221,
+          0.08186
+        ],
+        "size": [
+          0.00465,
+          0.0077,
+          0.00771
+        ],
+        "center": [
+          0.11696,
+          0.81836,
+          0.078
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestExoRibBolt_0_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.11928,
+          0.81451,
+          0.07414
+        ],
+        "max": [
+          -0.11463,
+          0.82221,
+          0.08186
+        ],
+        "size": [
+          0.00465,
+          0.0077,
+          0.00771
+        ],
+        "center": [
+          -0.11696,
+          0.81836,
+          0.078
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestExoRibBolt_1_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.12863,
+          0.82651,
+          0.13114
+        ],
+        "max": [
+          0.13328,
+          0.83421,
+          0.13886
+        ],
+        "size": [
+          0.00465,
+          0.0077,
+          0.00771
+        ],
+        "center": [
+          0.13096,
+          0.83036,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestExoRibBolt_1_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.13328,
+          0.82651,
+          0.13114
+        ],
+        "max": [
+          -0.12863,
+          0.83421,
+          0.13886
+        ],
+        "size": [
+          0.00465,
+          0.0077,
+          0.00771
+        ],
+        "center": [
+          -0.13096,
+          0.83036,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestExoRibBolt_2_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.12063,
+          0.83251,
+          0.18014
+        ],
+        "max": [
+          0.12528,
+          0.84021,
+          0.18786
+        ],
+        "size": [
+          0.00465,
+          0.0077,
+          0.00771
+        ],
+        "center": [
+          0.12296,
+          0.83636,
+          0.184
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestExoRibBolt_2_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.12528,
+          0.83251,
+          0.18014
+        ],
+        "max": [
+          -0.12063,
+          0.84021,
+          0.18786
+        ],
+        "size": [
+          0.00465,
+          0.0077,
+          0.00771
+        ],
+        "center": [
+          -0.12296,
+          0.83636,
+          0.184
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestLeatherPad",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 136,
+      "tris": 268,
+      "aabb_gltf": {
+        "min": [
+          -0.11748,
+          0.80214,
+          0.03
+        ],
+        "max": [
+          0.11748,
+          0.847,
+          0.204
+        ],
+        "size": [
+          0.23495,
+          0.04486,
+          0.174
+        ],
+        "center": [
+          0.0,
+          0.82457,
+          0.117
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestTitaniumExoRib_0",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 148,
+      "tris": 292,
+      "aabb_gltf": {
+        "min": [
+          -0.11626,
+          0.7935,
+          0.072
+        ],
+        "max": [
+          0.11626,
+          0.8246,
+          0.084
+        ],
+        "size": [
+          0.23252,
+          0.0311,
+          0.012
+        ],
+        "center": [
+          0.0,
+          0.80905,
+          0.078
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestTitaniumExoRib_1",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 148,
+      "tris": 292,
+      "aabb_gltf": {
+        "min": [
+          -0.13016,
+          0.8065,
+          0.129
+        ],
+        "max": [
+          0.13016,
+          0.83675,
+          0.141
+        ],
+        "size": [
+          0.26031,
+          0.03025,
+          0.012
+        ],
+        "center": [
+          0.0,
+          0.82163,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Ergo_ChestTitaniumExoRib_2",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 148,
+      "tris": 292,
+      "aabb_gltf": {
+        "min": [
+          -0.12177,
+          0.8195,
+          0.178
+        ],
+        "max": [
+          0.12177,
+          0.8433,
+          0.19
+        ],
+        "size": [
+          0.24353,
+          0.0238,
+          0.012
+        ],
+        "center": [
+          0.0,
+          0.8314,
+          0.184
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CradleBoss_B0_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          0.0285,
+          0.78153,
+          0.06624
+        ],
+        "max": [
+          0.0442,
+          0.81453,
+          0.0989
+        ],
+        "size": [
+          0.0157,
+          0.033,
+          0.03266
+        ],
+        "center": [
+          0.03635,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CradleBoss_B0_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          -0.0442,
+          0.78153,
+          0.06624
+        ],
+        "max": [
+          -0.0285,
+          0.81453,
+          0.0989
+        ],
+        "size": [
+          0.0157,
+          0.033,
+          0.03266
+        ],
+        "center": [
+          -0.03635,
+          0.79803,
+          0.08257
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CradleBoss_C0_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          0.0285,
+          0.70706,
+          -0.37592
+        ],
+        "max": [
+          0.0442,
+          0.74006,
+          -0.34326
+        ],
+        "size": [
+          0.0157,
+          0.033,
+          0.03266
+        ],
+        "center": [
+          0.03635,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CradleBoss_C0_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          -0.0442,
+          0.70706,
+          -0.37592
+        ],
+        "max": [
+          -0.0285,
+          0.74006,
+          -0.34326
+        ],
+        "size": [
+          0.0157,
+          0.033,
+          0.03266
+        ],
+        "center": [
+          -0.03635,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_LumbarBolsterPad",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 138,
+      "tris": 272,
+      "aabb_gltf": {
+        "min": [
+          -0.11843,
+          0.76855,
+          -0.402
+        ],
+        "max": [
+          0.11843,
+          0.83681,
+          -0.322
+        ],
+        "size": [
+          0.23687,
+          0.06826,
+          0.08
+        ],
+        "center": [
+          0.0,
+          0.80268,
+          -0.362
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleArmorSkirt_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 124,
+      "tris": 244,
+      "aabb_gltf": {
+        "min": [
+          0.08931,
+          0.73229,
+          -0.38773
+        ],
+        "max": [
+          0.15749,
+          0.81767,
+          -0.05395
+        ],
+        "size": [
+          0.06818,
+          0.08538,
+          0.33378
+        ],
+        "center": [
+          0.1234,
+          0.77498,
+          -0.22084
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleArmorSkirt_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 124,
+      "tris": 244,
+      "aabb_gltf": {
+        "min": [
+          -0.15749,
+          0.73229,
+          -0.38773
+        ],
+        "max": [
+          -0.08931,
+          0.81767,
+          -0.05395
+        ],
+        "size": [
+          0.06818,
+          0.08538,
+          0.33378
+        ],
+        "center": [
+          -0.1234,
+          0.77498,
+          -0.22084
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleCarbonPan",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 206,
+      "tris": 408,
+      "aabb_gltf": {
+        "min": [
+          -0.15005,
+          0.734,
+          -0.422
+        ],
+        "max": [
+          0.15005,
+          0.82328,
+          0.055
+        ],
+        "size": [
+          0.30011,
+          0.08928,
+          0.477
+        ],
+        "center": [
+          0.0,
+          0.77864,
+          -0.1835
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleLeatherCushion",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 152,
+      "tris": 300,
+      "aabb_gltf": {
+        "min": [
+          -0.13889,
+          0.746,
+          -0.335
+        ],
+        "max": [
+          0.13889,
+          0.80361,
+          0.015
+        ],
+        "size": [
+          0.27778,
+          0.05761,
+          0.35
+        ],
+        "center": [
+          0.0,
+          0.77481,
+          -0.16
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSeatRib_0",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          -0.11638,
+          0.76016,
+          -0.306
+        ],
+        "max": [
+          0.11638,
+          0.782,
+          -0.284
+        ],
+        "size": [
+          0.23276,
+          0.02184,
+          0.022
+        ],
+        "center": [
+          0.0,
+          0.77108,
+          -0.295
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSeatRib_1",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          -0.12439,
+          0.75215,
+          -0.254
+        ],
+        "max": [
+          0.12439,
+          0.774,
+          -0.23
+        ],
+        "size": [
+          0.24878,
+          0.02185,
+          0.024
+        ],
+        "center": [
+          0.0,
+          0.76307,
+          -0.242
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSeatRib_2",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          -0.1224,
+          0.75215,
+          -0.2
+        ],
+        "max": [
+          0.1224,
+          0.774,
+          -0.176
+        ],
+        "size": [
+          0.2448,
+          0.02185,
+          0.024
+        ],
+        "center": [
+          0.0,
+          0.76307,
+          -0.188
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSeatRib_3",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 118,
+      "tris": 232,
+      "aabb_gltf": {
+        "min": [
+          -0.11036,
+          0.76016,
+          -0.145
+        ],
+        "max": [
+          0.11036,
+          0.78,
+          -0.123
+        ],
+        "size": [
+          0.22073,
+          0.01984,
+          0.022
+        ],
+        "center": [
+          0.0,
+          0.77008,
+          -0.134
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSeatRib_4",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 122,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          -0.09435,
+          0.77218,
+          -0.09
+        ],
+        "max": [
+          0.09435,
+          0.78974,
+          -0.07
+        ],
+        "size": [
+          0.1887,
+          0.01756,
+          0.02
+        ],
+        "center": [
+          0.0,
+          0.78096,
+          -0.08
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSkirtBolt_L_0",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.1464,
+          0.75022,
+          -0.2764
+        ],
+        "max": [
+          0.15255,
+          0.75903,
+          -0.2676
+        ],
+        "size": [
+          0.00615,
+          0.00881,
+          0.00881
+        ],
+        "center": [
+          0.14947,
+          0.75462,
+          -0.272
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSkirtBolt_L_1",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.1404,
+          0.75222,
+          -0.1764
+        ],
+        "max": [
+          0.14655,
+          0.76103,
+          -0.1676
+        ],
+        "size": [
+          0.00615,
+          0.00881,
+          0.00881
+        ],
+        "center": [
+          0.14347,
+          0.75662,
+          -0.172
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSkirtBolt_L_2",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.1144,
+          0.77822,
+          -0.0924
+        ],
+        "max": [
+          0.12055,
+          0.78703,
+          -0.0836
+        ],
+        "size": [
+          0.00615,
+          0.00881,
+          0.00881
+        ],
+        "center": [
+          0.11747,
+          0.78262,
+          -0.088
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSkirtBolt_R_0",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.15255,
+          0.75022,
+          -0.2764
+        ],
+        "max": [
+          -0.1464,
+          0.75903,
+          -0.2676
+        ],
+        "size": [
+          0.00615,
+          0.00881,
+          0.00881
+        ],
+        "center": [
+          -0.14947,
+          0.75462,
+          -0.272
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSkirtBolt_R_1",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.14655,
+          0.75222,
+          -0.1764
+        ],
+        "max": [
+          -0.1404,
+          0.76103,
+          -0.1676
+        ],
+        "size": [
+          0.00615,
+          0.00881,
+          0.00881
+        ],
+        "center": [
+          -0.14347,
+          0.75662,
+          -0.172
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleSkirtBolt_R_2",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.12055,
+          0.77822,
+          -0.0924
+        ],
+        "max": [
+          -0.1144,
+          0.78703,
+          -0.0836
+        ],
+        "size": [
+          0.00615,
+          0.00881,
+          0.00881
+        ],
+        "center": [
+          -0.11747,
+          0.78262,
+          -0.088
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleTrussCross_ChestFwd",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.036,
+          0.8235,
+          0.1855
+        ],
+        "max": [
+          0.036,
+          0.8365,
+          0.1985
+        ],
+        "size": [
+          0.072,
+          0.013,
+          0.013
+        ],
+        "center": [
+          0.0,
+          0.83,
+          0.192
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleTrussCross_ChestMid",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.036,
+          0.809,
+          0.133
+        ],
+        "max": [
+          0.036,
+          0.823,
+          0.147
+        ],
+        "size": [
+          0.072,
+          0.014,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.816,
+          0.14
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleTrussCross_SeatMid",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.036,
+          0.7535,
+          -0.1235
+        ],
+        "max": [
+          0.036,
+          0.7705,
+          -0.1065
+        ],
+        "size": [
+          0.072,
+          0.017,
+          0.017
+        ],
+        "center": [
+          0.0,
+          0.762,
+          -0.115
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleTrussCross_SeatRear",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.036,
+          0.7295,
+          -0.2585
+        ],
+        "max": [
+          0.036,
+          0.7465,
+          -0.2415
+        ],
+        "size": [
+          0.072,
+          0.017,
+          0.017
+        ],
+        "center": [
+          0.0,
+          0.738,
+          -0.25
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleTrussCross_Tail",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.036,
+          0.752,
+          -0.39
+        ],
+        "max": [
+          0.036,
+          0.768,
+          -0.374
+        ],
+        "size": [
+          0.072,
+          0.016,
+          0.016
+        ],
+        "center": [
+          0.0,
+          0.76,
+          -0.382
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleTrussRail_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 128,
+      "tris": 252,
+      "aabb_gltf": {
+        "min": [
+          0.0295,
+          0.70756,
+          -0.39784
+        ],
+        "max": [
+          0.0425,
+          0.83563,
+          0.20408
+        ],
+        "size": [
+          0.013,
+          0.12807,
+          0.60193
+        ],
+        "center": [
+          0.036,
+          0.77159,
+          -0.09688
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleTrussRail_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 128,
+      "tris": 252,
+      "aabb_gltf": {
+        "min": [
+          -0.0425,
+          0.70756,
+          -0.39784
+        ],
+        "max": [
+          -0.0295,
+          0.83563,
+          0.20408
+        ],
+        "size": [
+          0.013,
+          0.12807,
+          0.60193
+        ],
+        "center": [
+          -0.036,
+          0.77159,
+          -0.09688
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TailStopArmorCap",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 142,
+      "tris": 280,
+      "aabb_gltf": {
+        "min": [
+          -0.11008,
+          0.76496,
+          -0.428
+        ],
+        "max": [
+          0.11008,
+          0.84158,
+          -0.382
+        ],
+        "size": [
+          0.22015,
+          0.07663,
+          0.046
+        ],
+        "center": [
+          0.0,
+          0.80327,
+          -0.405
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TailStopTitaniumFin",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.008,
+          0.80462,
+          -0.42718
+        ],
+        "max": [
+          0.008,
+          0.8415,
+          -0.3768
+        ],
+        "size": [
+          0.016,
+          0.03688,
+          0.05038
+        ],
+        "center": [
+          0.0,
+          0.82306,
+          -0.40199
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryBar_Cyan_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.04,
+          0.83949,
+          0.20222
+        ],
+        "max": [
+          0.064,
+          0.84394,
+          0.20859
+        ],
+        "size": [
+          0.024,
+          0.00445,
+          0.00638
+        ],
+        "center": [
+          0.052,
+          0.84171,
+          0.20541
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryBar_Cyan_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.064,
+          0.83949,
+          0.20222
+        ],
+        "max": [
+          -0.04,
+          0.84394,
+          0.20859
+        ],
+        "size": [
+          0.024,
+          0.00445,
+          0.00638
+        ],
+        "center": [
+          -0.052,
+          0.84171,
+          0.20541
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryGlareHood",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.081,
+          0.83899,
+          0.20965
+        ],
+        "max": [
+          0.081,
+          0.84854,
+          0.22122
+        ],
+        "size": [
+          0.162,
+          0.00955,
+          0.01158
+        ],
+        "center": [
+          0.0,
+          0.84377,
+          0.21544
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryHousing",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.079,
+          0.82142,
+          0.18986
+        ],
+        "max": [
+          0.079,
+          0.84458,
+          0.22214
+        ],
+        "size": [
+          0.158,
+          0.02316,
+          0.03229
+        ],
+        "center": [
+          0.0,
+          0.833,
+          0.206
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryOpticGlass",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.07,
+          0.83355,
+          0.19266
+        ],
+        "max": [
+          0.07,
+          0.84487,
+          0.21381
+        ],
+        "size": [
+          0.14,
+          0.01132,
+          0.02116
+        ],
+        "center": [
+          0.0,
+          0.83921,
+          0.20323
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryPip_Amber_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.047,
+          0.83654,
+          0.19559
+        ],
+        "max": [
+          0.061,
+          0.84038,
+          0.2006
+        ],
+        "size": [
+          0.014,
+          0.00384,
+          0.00501
+        ],
+        "center": [
+          0.054,
+          0.83846,
+          0.1981
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryPip_Amber_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.061,
+          0.83654,
+          0.19559
+        ],
+        "max": [
+          -0.047,
+          0.84038,
+          0.2006
+        ],
+        "size": [
+          0.014,
+          0.00384,
+          0.00501
+        ],
+        "center": [
+          -0.054,
+          0.83846,
+          0.1981
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryStrip_MainCyan",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.036,
+          0.83847,
+          0.19993
+        ],
+        "max": [
+          0.036,
+          0.84414,
+          0.20905
+        ],
+        "size": [
+          0.072,
+          0.00567,
+          0.00912
+        ],
+        "center": [
+          0.0,
+          0.8413,
+          0.20449
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TelemetryTitaniumBezel",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.075,
+          0.83114,
+          0.19118
+        ],
+        "max": [
+          0.075,
+          0.84491,
+          0.21635
+        ],
+        "size": [
+          0.15,
+          0.01377,
+          0.02518
+        ],
+        "center": [
+          0.0,
+          0.83802,
+          0.20376
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TrussStrut_FwdDiag_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0352,
+          0.78835,
+          0.01868
+        ],
+        "max": [
+          0.0468,
+          0.82765,
+          0.14132
+        ],
+        "size": [
+          0.0116,
+          0.0393,
+          0.12264
+        ],
+        "center": [
+          0.041,
+          0.808,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TrussStrut_FwdDiag_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0468,
+          0.78835,
+          0.01868
+        ],
+        "max": [
+          -0.0352,
+          0.82765,
+          0.14132
+        ],
+        "size": [
+          0.0116,
+          0.0393,
+          0.12264
+        ],
+        "center": [
+          -0.041,
+          0.808,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TrussStrut_MidDiag_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0352,
+          0.73048,
+          -0.20677
+        ],
+        "max": [
+          0.0468,
+          0.78952,
+          -0.05323
+        ],
+        "size": [
+          0.0116,
+          0.05905,
+          0.15354
+        ],
+        "center": [
+          0.041,
+          0.76,
+          -0.13
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TrussStrut_MidDiag_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0468,
+          0.73048,
+          -0.20677
+        ],
+        "max": [
+          -0.0352,
+          0.78952,
+          -0.05323
+        ],
+        "size": [
+          0.0116,
+          0.05905,
+          0.15354
+        ],
+        "center": [
+          -0.041,
+          0.76,
+          -0.13
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TrussStrut_RearDiag_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0352,
+          0.72823,
+          -0.33063
+        ],
+        "max": [
+          0.0468,
+          0.75177,
+          -0.21937
+        ],
+        "size": [
+          0.0116,
+          0.02353,
+          0.11126
+        ],
+        "center": [
+          0.041,
+          0.74,
+          -0.275
+        ]
+      }
+    },
+    {
+      "name": "Ergo_TrussStrut_RearDiag_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0468,
+          0.72823,
+          -0.33063
+        ],
+        "max": [
+          -0.0352,
+          0.75177,
+          -0.21937
+        ],
+        "size": [
+          0.0116,
+          0.02353,
+          0.11126
+        ],
+        "center": [
+          -0.041,
+          0.74,
+          -0.275
+        ]
+      }
+    },
+    {
+      "name": "Ergo_WaistCenterSpineStrap",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.013,
+          0.78838,
+          -0.02439
+        ],
+        "max": [
+          0.013,
+          0.81562,
+          0.05733
+        ],
+        "size": [
+          0.026,
+          0.02724,
+          0.08172
+        ],
+        "center": [
+          0.0,
+          0.802,
+          0.01647
+        ]
+      }
+    },
+    {
+      "name": "Ergo_WaistTransitionFin_L",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0825,
+          0.77833,
+          -0.0443
+        ],
+        "max": [
+          0.0935,
+          0.81563,
+          0.07428
+        ],
+        "size": [
+          0.011,
+          0.0373,
+          0.11858
+        ],
+        "center": [
+          0.088,
+          0.79698,
+          0.01499
+        ]
+      }
+    },
+    {
+      "name": "Ergo_WaistTransitionFin_R",
+      "parent": "JNT_SADDLE_CRADLE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0935,
+          0.77833,
+          -0.0443
+        ],
+        "max": [
+          -0.0825,
+          0.81563,
+          0.07428
+        ],
+        "size": [
+          0.011,
+          0.0373,
+          0.11858
+        ],
+        "center": [
+          -0.088,
+          0.79698,
+          0.01499
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CouplerPin_C0",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.07,
+          0.71496,
+          -0.36819
+        ],
+        "max": [
+          0.07,
+          0.73216,
+          -0.35099
+        ],
+        "size": [
+          0.14,
+          0.0172,
+          0.0172
+        ],
+        "center": [
+          0.0,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CouplerPinCap_C0_L",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.069,
+          0.71758,
+          -0.36601
+        ],
+        "max": [
+          0.0736,
+          0.72954,
+          -0.35317
+        ],
+        "size": [
+          0.0046,
+          0.01197,
+          0.01284
+        ],
+        "center": [
+          0.0713,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_CouplerPinCap_C0_R",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.0736,
+          0.71758,
+          -0.36601
+        ],
+        "max": [
+          -0.069,
+          0.72954,
+          -0.35317
+        ],
+        "size": [
+          0.0046,
+          0.01197,
+          0.01284
+        ],
+        "center": [
+          -0.0713,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearCouplerWasher_L",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.045,
+          0.70836,
+          -0.37479
+        ],
+        "max": [
+          0.049,
+          0.73876,
+          -0.34439
+        ],
+        "size": [
+          0.004,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          0.047,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearCouplerWasher_R",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.049,
+          0.70836,
+          -0.37479
+        ],
+        "max": [
+          -0.045,
+          0.73876,
+          -0.34439
+        ],
+        "size": [
+          0.004,
+          0.0304,
+          0.0304
+        ],
+        "center": [
+          -0.047,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_L_Arm",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          0.05,
+          0.62262,
+          -0.37699
+        ],
+        "max": [
+          0.062,
+          0.74094,
+          -0.2426
+        ],
+        "size": [
+          0.012,
+          0.11832,
+          0.1344
+        ],
+        "center": [
+          0.056,
+          0.68178,
+          -0.30979
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_L_Pin1_Boss",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          0.0496,
+          0.6239,
+          -0.27594
+        ],
+        "max": [
+          0.0624,
+          0.6561,
+          -0.24406
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          0.056,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_L_Pin2_Boss",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          0.0496,
+          0.70746,
+          -0.37553
+        ],
+        "max": [
+          0.0624,
+          0.73966,
+          -0.34365
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          0.056,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_L_PocketAccent",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.05968,
+          0.64962,
+          -0.34646
+        ],
+        "max": [
+          0.06288,
+          0.71394,
+          -0.27313
+        ],
+        "size": [
+          0.0032,
+          0.06431,
+          0.07332
+        ],
+        "center": [
+          0.06128,
+          0.68178,
+          -0.30979
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_R_Arm",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 132,
+      "tris": 260,
+      "aabb_gltf": {
+        "min": [
+          -0.062,
+          0.62262,
+          -0.37699
+        ],
+        "max": [
+          -0.05,
+          0.74094,
+          -0.2426
+        ],
+        "size": [
+          0.012,
+          0.11832,
+          0.1344
+        ],
+        "center": [
+          -0.056,
+          0.68178,
+          -0.30979
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_R_Pin1_Boss",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          -0.0624,
+          0.6239,
+          -0.27594
+        ],
+        "max": [
+          -0.0496,
+          0.6561,
+          -0.24406
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          -0.056,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_R_Pin2_Boss",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          -0.0624,
+          0.70746,
+          -0.37553
+        ],
+        "max": [
+          -0.0496,
+          0.73966,
+          -0.34365
+        ],
+        "size": [
+          0.0128,
+          0.0322,
+          0.03187
+        ],
+        "center": [
+          -0.056,
+          0.72356,
+          -0.35959
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRocker_R_PocketAccent",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.06288,
+          0.64962,
+          -0.34646
+        ],
+        "max": [
+          -0.05968,
+          0.71394,
+          -0.27313
+        ],
+        "size": [
+          0.0032,
+          0.06431,
+          0.07332
+        ],
+        "center": [
+          -0.06128,
+          0.68178,
+          -0.30979
+        ]
+      }
+    },
+    {
+      "name": "Ergo_RearRockerCrossbar",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.0495,
+          0.67378,
+          -0.31779
+        ],
+        "max": [
+          0.0495,
+          0.68978,
+          -0.30179
+        ],
+        "size": [
+          0.099,
+          0.016,
+          0.016
+        ],
+        "center": [
+          0.0,
+          0.68178,
+          -0.30979
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicRotor_L",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          0.0474,
+          0.6235,
+          -0.2765
+        ],
+        "max": [
+          0.0491,
+          0.6565,
+          -0.2435
+        ],
+        "size": [
+          0.0017,
+          0.033,
+          0.033
+        ],
+        "center": [
+          0.04825,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Ergo_SaddleHarmonicRotor_R",
+      "parent": "JNT_SADDLE_LINK_REAR",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          -0.0491,
+          0.6235,
+          -0.2765
+        ],
+        "max": [
+          -0.0474,
+          0.6565,
+          -0.2435
+        ],
+        "size": [
+          0.0017,
+          0.033,
+          0.033
+        ],
+        "center": [
+          -0.04825,
+          0.64,
+          -0.26
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4802 @@
+{
+  "schema_version": "1.1.0",
+  "locked_by": "Phase1_Contract_Lock_T1_T2_T3",
+  "modes": {
+    "cruise": {
+      "id": "cruise",
+      "label": "Cruise / Street",
+      "description": "Nominal street stance with 2.150 m wheelbase, 0.190 m ground clearance, upright saddle (0 deg), weapons stowed behind flush bay doors, radiator louvers partially open (18 deg), thruster petals closed.",
+      "wheelbase_spine_m": 2.15,
+      "wheelbase_effective_m": 2.15,
+      "ride_height_drop_m": 0.0,
+      "ground_clearance_m": 0.19,
+      "steering_allowed": true,
+      "max_steer_deg": 28.0,
+      "hub_pivot_locked_deg": 0.0,
+      "weapons_armed": false,
+      "drive_kinematics": "ackermann_motorcycle"
+    },
+    "pursuit": {
+      "id": "pursuit",
+      "label": "Pursuit / High-Speed Aero",
+      "description": "Low-drag high-speed tuck: front spine +0.14 m, rear spine -0.08 m (nominal wheelbase 2.370 m; effective 2.3912 m including +21.18 mm swingarm arc); chassis drops -0.055 m with exact front (-6.7746 deg) and rear (+4.9519 deg) swingarm compensation keeping both tires planted at y=0.0000 m; saddle & chest cradle pitch +22.000 deg forward on 4-bar linkage; nose cowl lowers +14 deg; rear aero flaps flatten -10 deg; louvers seal 0 deg; 6 rear thruster petals open +24 deg.",
+      "wheelbase_spine_m": 2.38,
+      "wheelbase_effective_m": 2.40118,
+      "ride_height_drop_m": -0.055,
+      "ground_clearance_m": 0.135,
+      "steering_allowed": true,
+      "max_steer_deg": 18.0,
+      "hub_pivot_locked_deg": 0.0,
+      "weapons_armed": false,
+      "drive_kinematics": "ackermann_motorcycle"
+    },
+    "combat": {
+      "id": "combat",
+      "label": "Combat / Weapons-Deployed",
+      "description": "Weapons-deployed tactical stance: front spine +0.04 m brace (wheelbase 2.190 m) for recoil stability & tire clearance; side weapon bay doors hinge open +72 deg; twin 40mm autocannon rails extend +0.22 m forward and unlock pitch/yaw gimbals; upper spine hatch opens +95 deg; micro-grapple & LiDAR pod elevates +0.085 m and unfolds lateral targeting shrouds +45 deg; rear aero flaps flare +15 deg and radiator louvers open +32 deg.",
+      "wheelbase_spine_m": 2.19,
+      "wheelbase_effective_m": 2.19,
+      "ride_height_drop_m": 0.0,
+      "ground_clearance_m": 0.19,
+      "steering_allowed": true,
+      "max_steer_deg": 15.0,
+      "hub_pivot_locked_deg": 0.0,
+      "weapons_armed": true,
+      "drive_kinematics": "ackermann_motorcycle"
+    },
+    "crab_strafe": {
+      "id": "crab_strafe",
+      "label": "Crab-Strafe / 90-Deg Hub-Pivot",
+      "description": "Batpod signature lateral mode: front spine extends +0.10 m and rear spine extends -0.10 m (wheelbase 2.350 m) guaranteeing >132 mm clearance between the 0.78x0.42 m tire swept diagonal (0.4429 m) and fixed chassis/lower cowl core; steering centers and locks at 0 deg; slew-ring lock pins retract; BOTH front and rear overhead portal wheel carrier yokes pivot +90 deg around vertical +Y trunnions and re-lock, enabling pure lateral strafing (same spin) or zero-radius spin-in-place (opposing spin).",
+      "wheelbase_spine_m": 2.35,
+      "wheelbase_effective_m": 2.35,
+      "ride_height_drop_m": 0.0,
+      "ground_clearance_m": 0.19,
+      "steering_allowed": false,
+      "max_steer_deg": 0.0,
+      "hub_pivot_locked_deg": 90.0,
+      "weapons_armed": false,
+      "drive_kinematics": "lateral_crab_and_zero_turn"
+    }
+  },
+  "ride_height_compensation": {
+    "description": "Exact closed-form swingarm pitch compensation keeping both tire contact patches strictly at y = 0.000000 m for any chassis vertical heave delta_y_chassis (negative = drop).",
+    "tire_radius_m": 0.39,
+    "nominal_axle_y_m": 0.39,
+    "front_swingarm": {
+      "pivot_yz_m": [
+        0.58,
+        0.62
+      ],
+      "axle_yz_m": [
+        0.39,
+        1.075
+      ],
+      "dy0_m": -0.19,
+      "dz0_m": 0.455,
+      "arm_length_m": 0.493077,
+      "alpha0_rad": -0.395572,
+      "alpha0_deg": -22.6646,
+      "formula_theta_x_rad": "-(asin((dy0 - delta_y_chassis) / L_f) - alpha0_rad)",
+      "pursuit_drop_m": -0.055,
+      "pursuit_alpha1_rad": -0.277333,
+      "pursuit_alpha1_deg": -15.89,
+      "pursuit_theta_x_rad": -0.118239,
+      "pursuit_theta_x_deg": -6.7746,
+      "pursuit_delta_z_m": 0.019236,
+      "pursuit_axle_y_world_m": 0.39,
+      "pursuit_contact_error_mm": 0.0,
+      "full_bump_drop_m": -0.11,
+      "full_bump_theta_x_rad": -0.232604,
+      "full_bump_theta_x_deg": -13.3272,
+      "full_bump_delta_z_m": 0.031544,
+      "full_rebound_lift_m": 0.03,
+      "full_rebound_theta_x_rad": 0.066919,
+      "full_rebound_theta_x_deg": 3.8342,
+      "full_rebound_delta_z_m": -0.013723
+    },
+    "rear_swingarm": {
+      "pivot_yz_m": [
+        0.44,
+        -0.44
+      ],
+      "axle_yz_m": [
+        0.39,
+        -1.075
+      ],
+      "dy0_m": -0.05,
+      "dz0_m": -0.635,
+      "arm_length_m": 0.636965,
+      "alpha0_rad": -0.078578,
+      "alpha0_deg": -4.5022,
+      "formula_theta_x_rad": "+(asin((dy0 - delta_y_chassis) / L_r) - alpha0_rad)",
+      "pursuit_drop_m": -0.055,
+      "pursuit_alpha1_rad": 0.00785,
+      "pursuit_alpha1_deg": 0.4498,
+      "pursuit_theta_x_rad": 0.086428,
+      "pursuit_theta_x_deg": 4.9519,
+      "pursuit_delta_z_m": -0.001946,
+      "pursuit_axle_y_world_m": 0.39,
+      "pursuit_contact_error_mm": 0.0,
+      "full_bump_drop_m": -0.11,
+      "full_bump_theta_x_rad": 0.172915,
+      "full_bump_theta_x_deg": 9.9073,
+      "full_bump_delta_z_m": 0.000867,
+      "full_rebound_lift_m": 0.03,
+      "full_rebound_theta_x_rad": -0.04735,
+      "full_rebound_theta_x_deg": -2.713,
+      "full_rebound_delta_z_m": 0.003078
+    },
+    "wheelbase_arc_deltas": {
+      "pursuit_delta_wb_m": 0.021182,
+      "pursuit_delta_wb_mm": 21.182,
+      "pursuit_effective_wheelbase_m": 2.391182,
+      "full_bump_delta_wb_m": 0.030677,
+      "full_rebound_delta_wb_m": -0.016802
+    }
+  },
+  "four_bar_saddle": {
+    "description": "Planar YZ four-bar rocker-rocker linkage (A-B-C-D) pitching the saddle & armored chest-support cradle forward by exact +22.0000 deg in Pursuit with zero dead-center singularities.",
+    "ground_front_A_gltf": [
+      0.0,
+      0.67,
+      0.06
+    ],
+    "ground_rear_D_gltf": [
+      0.0,
+      0.64,
+      -0.26
+    ],
+    "coupler_front_B0_gltf": [
+      0.0,
+      0.79803,
+      0.08257
+    ],
+    "coupler_rear_C0_gltf": [
+      0.0,
+      0.72356,
+      -0.35959
+    ],
+    "coupler_front_B1_pursuit_gltf": [
+      0.0,
+      0.67284,
+      0.18997
+    ],
+    "coupler_rear_C1_pursuit_gltf": [
+      0.0,
+      0.76943,
+      -0.24789
+    ],
+    "link_lengths_m": {
+      "L1_front_rocker_AB": 0.13,
+      "L2_coupler_BC": 0.44839,
+      "L3_rear_rocker_DC": 0.13,
+      "L0_ground_AD": 0.321403
+    },
+    "angles_deg": {
+      "theta1_zy_cruise": 80.0,
+      "theta1_zy_pursuit": 1.2514,
+      "theta3_zy_cruise": 140.0,
+      "theta3_zy_pursuit": 84.6544,
+      "coupler_phi_zy_cruise": 9.5593,
+      "coupler_phi_zy_pursuit": -12.4407,
+      "net_forward_pitch_x": 22.0,
+      "transmission_angle_min_deg": 49.6,
+      "transmission_angle_max_deg": 83.0
+    },
+    "max_loop_closure_error_mm": 0.0
+  },
+  "steering_geometry": {
+    "rake_deg": 24.0,
+    "axis_gltf": [
+      0.0,
+      0.913545,
+      -0.406737
+    ],
+    "head_top_gltf": [
+      0.0,
+      0.76,
+      0.5
+    ],
+    "head_bot_gltf": [
+      0.0,
+      0.54,
+      0.59795
+    ],
+    "pivot_mid_gltf": [
+      0.0,
+      0.65,
+      0.54897
+    ],
+    "bearing_span_m": 0.240819,
+    "max_steer_deg": 28.0,
+    "head_tube_outer_radius_m": 0.036,
+    "min_clearance_to_90deg_tire_mm": 24.3,
+    "handlebar_sync_ratio": 1.0,
+    "tie_rod_mechanism": "splined_telescoping_push_pull_rods"
+  },
+  "hydraulic_actuators": {
+    "front_coilover_L": {
+      "upper_anchor_joint": "JNT_FRONT_SHOCK_UPPER_L",
+      "lower_anchor_joint": "JNT_FRONT_SHOCK_LOWER_L",
+      "length_cruise_m": 0.294109,
+      "length_pursuit_m": 0.273103,
+      "length_full_bump_m": 0.252641,
+      "length_full_rebound_m": 0.305944,
+      "barrel_length_m": 0.15,
+      "max_stroke_m": 0.053303,
+      "motion_ratio": 2.65
+    },
+    "front_coilover_R": {
+      "upper_anchor_joint": "JNT_FRONT_SHOCK_UPPER_R",
+      "lower_anchor_joint": "JNT_FRONT_SHOCK_LOWER_R",
+      "length_cruise_m": 0.294109,
+      "length_pursuit_m": 0.273103,
+      "length_full_bump_m": 0.252641,
+      "length_full_rebound_m": 0.305944,
+      "barrel_length_m": 0.15,
+      "max_stroke_m": 0.053303,
+      "motion_ratio": 2.65
+    },
+    "rear_monoshock": {
+      "upper_anchor_joint": "JNT_REAR_SHOCK_UPPER",
+      "lower_anchor_joint": "JNT_REAR_SHOCK_LOWER",
+      "length_cruise_m": 0.360555,
+      "length_pursuit_m": 0.339359,
+      "length_full_bump_m": 0.318619,
+      "length_full_rebound_m": 0.372185,
+      "barrel_length_m": 0.185,
+      "max_stroke_m": 0.053566,
+      "motion_ratio": 2.62
+    }
+  },
+  "joints": {
+    "JNT_CHASSIS_ROOT": {
+      "part": "chassis",
+      "parent": null,
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": -0.11,
+      "max": 0.03,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": -0.055,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Main chassis vertical ride-height / suspension heave frame at ground origin; drops -0.055 m in Pursuit while front/rear swingarms compensate to keep tires at y=0.000 m."
+    },
+    "JNT_SPINE_FRONT_EXTEND": {
+      "part": "chassis",
+      "parent": "JNT_CHASSIS_ROOT",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.56,
+        0.36
+      ],
+      "min": 0.0,
+      "max": 0.14,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.14,
+        "combat": 0.04,
+        "crab_strafe": 0.1
+      },
+      "notes": "Forward telescoping titanium-carbon inner spine rail (340 mm nested length -> 200 mm structural engagement at +0.14 m max extension)."
+    },
+    "JNT_SPINE_REAR_EXTEND": {
+      "part": "chassis",
+      "parent": "JNT_CHASSIS_ROOT",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.48,
+        -0.36
+      ],
+      "min": -0.1,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": -0.09,
+        "combat": 0.0,
+        "crab_strafe": -0.1
+      },
+      "notes": "Rearward telescoping inner spine rail (300 mm nested length -> 200 mm structural engagement at -0.10 m max extension); carries rear suspension bogie while powertrain & thruster stay fixed on chassis core."
+    },
+    "JNT_FRONT_SPINE_ATTACH": {
+      "part": "front_assembly",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.56,
+        0.36
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Root bolted interface of front_assembly.glb; follows JNT_SPINE_FRONT_EXTEND in BatbikeRig.tsx."
+    },
+    "JNT_FRONT_STEER": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_SPINE_ATTACH",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.913545,
+        -0.406737
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.65,
+        0.54897
+      ],
+      "min": -28.0,
+      "max": 28.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "24.000 deg raked steering head pivot; positive turns front wheel toward rider's left (+X); locked at 0 deg during Crab-Strafe."
+    },
+    "JNT_FRONT_SWINGARM": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_STEER",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.58,
+        0.62
+      ],
+      "min": -13.3272,
+      "max": 3.8342,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": -6.7746,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Dual-sided swan-neck overhead portal front swingarm pitch pivot; negative lifts front axle relative to chassis (Pursuit -6.7746 deg = exact +0.055 m rise)."
+    },
+    "JNT_FRONT_SHOCK_UPPER_L": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_STEER",
+      "type": "two_point_track",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.15,
+        0.74,
+        0.54
+      ],
+      "min": -25.0,
+      "max": 25.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "track_target": "JNT_FRONT_SHOCK_LOWER_L",
+      "notes": "Left front coil-over shock barrel upper clevis; tracks JNT_FRONT_SHOCK_LOWER_L via 2-point hydraulic solver."
+    },
+    "JNT_FRONT_SHOCK_UPPER_R": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_STEER",
+      "type": "two_point_track",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.15,
+        0.74,
+        0.54
+      ],
+      "min": -25.0,
+      "max": 25.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "track_target": "JNT_FRONT_SHOCK_LOWER_R",
+      "notes": "Right front coil-over shock barrel upper clevis; tracks JNT_FRONT_SHOCK_LOWER_R via 2-point hydraulic solver."
+    },
+    "JNT_FRONT_SHOCK_LOWER_L": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_SWINGARM",
+      "type": "two_point_track",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.15,
+        0.83,
+        0.82
+      ],
+      "min": -25.0,
+      "max": 25.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "track_target": "JNT_FRONT_SHOCK_UPPER_L",
+      "notes": "Left front coil-over damper rod lower clevis on upper swingarm arch (50 mm above tire crown); tracks JNT_FRONT_SHOCK_UPPER_L."
+    },
+    "JNT_FRONT_SHOCK_LOWER_R": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_SWINGARM",
+      "type": "two_point_track",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.15,
+        0.83,
+        0.82
+      ],
+      "min": -25.0,
+      "max": 25.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "track_target": "JNT_FRONT_SHOCK_UPPER_R",
+      "notes": "Right front coil-over damper rod lower clevis on upper swingarm arch (50 mm above tire crown); tracks JNT_FRONT_SHOCK_UPPER_R."
+    },
+    "JNT_FRONT_PORTAL": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_SWINGARM",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.835,
+        1.075
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Overhead portal trunnion crown housing 55 mm above front tire crown (y=0.780 m); houses cross-roller slew bearing."
+    },
+    "JNT_FRONT_HUB_LOCK": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_PORTAL",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.855,
+        0.995
+      ],
+      "min": 0.0,
+      "max": 0.018,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Hardened titanium slew-ring lock pin engaged (0.000 m) at 0 deg and +90 deg detent holes; retracts to +0.018 m mid-transition while hub pivots."
+    },
+    "JNT_FRONT_HUB_PIVOT": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_PORTAL",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.835,
+        1.075
+      ],
+      "min": -90.0,
+      "max": 90.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 90.0
+      },
+      "notes": "Vertical Y-axis rotary trunnion carrying inverted U-yoke, twin rotors, calipers, rim-drive stator, and front wheel for 90 deg Crab-Strafe."
+    },
+    "JNT_FRONT_WHEEL_SPIN": {
+      "part": "front_assembly",
+      "parent": "JNT_FRONT_HUB_PIVOT",
+      "type": "continuous_revolute",
+      "continuous": true,
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.39,
+        1.075
+      ],
+      "min": -360.0,
+      "max": 360.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Front wheel rolling axle (R=0.39 m, omega = v / R); positive rolls tire along local +Z (+Z world forward in normal modes; +X world rider's left at +90 deg Crab-Strafe)."
+    },
+    "JNT_POWERTRAIN_ATTACH": {
+      "part": "rear_powertrain",
+      "parent": "JNT_CHASSIS_ROOT",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.38,
+        -0.14
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Fixed chassis mount for axial-flux electric motor stator, micro-turbine core, and exhaust plenum inside rear_powertrain.glb."
+    },
+    "JNT_THRUSTER_ROOT": {
+      "part": "rear_powertrain",
+      "parent": "JNT_POWERTRAIN_ATTACH",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.52,
+        -0.64
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Variable-aperture rear micro-turbine nozzle ring (R=0.085 m) carrying 6 radially articulated exhaust petals."
+    },
+    "JNT_THRUSTER_PETAL_0": {
+      "part": "rear_powertrain",
+      "parent": "JNT_THRUSTER_ROOT",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.605,
+        -0.58
+      ],
+      "min": 0.0,
+      "max": 26.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 24.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Top thruster nozzle petal (psi=+90 deg); positive opens trailing edge radially outward (+Y) (hinged at z=-0.580 m, trailing tip at z=-0.640 m flaring radially outward)."
+    },
+    "JNT_THRUSTER_PETAL_1": {
+      "part": "rear_powertrain",
+      "parent": "JNT_THRUSTER_ROOT",
+      "type": "revolute",
+      "axis": [
+        0.5,
+        -0.866025,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.07361,
+        0.5625,
+        -0.58
+      ],
+      "min": 0.0,
+      "max": 26.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 24.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Upper-left thruster nozzle petal (psi=+30 deg); positive opens radially outward (hinged at z=-0.580 m, trailing tip at z=-0.640 m flaring radially outward)."
+    },
+    "JNT_THRUSTER_PETAL_2": {
+      "part": "rear_powertrain",
+      "parent": "JNT_THRUSTER_ROOT",
+      "type": "revolute",
+      "axis": [
+        -0.5,
+        -0.866025,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.07361,
+        0.4775,
+        -0.58
+      ],
+      "min": 0.0,
+      "max": 26.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 24.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Lower-left thruster nozzle petal (psi=-30 deg); positive opens radially outward (hinged at z=-0.580 m, trailing tip at z=-0.640 m flaring radially outward)."
+    },
+    "JNT_THRUSTER_PETAL_3": {
+      "part": "rear_powertrain",
+      "parent": "JNT_THRUSTER_ROOT",
+      "type": "revolute",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.435,
+        -0.58
+      ],
+      "min": 0.0,
+      "max": 26.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 24.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Bottom thruster nozzle petal (psi=-90 deg); positive opens radially outward (-Y) (hinged at z=-0.580 m, trailing tip at z=-0.640 m flaring radially outward)."
+    },
+    "JNT_THRUSTER_PETAL_4": {
+      "part": "rear_powertrain",
+      "parent": "JNT_THRUSTER_ROOT",
+      "type": "revolute",
+      "axis": [
+        -0.5,
+        0.866025,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.07361,
+        0.4775,
+        -0.58
+      ],
+      "min": 0.0,
+      "max": 26.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 24.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Lower-right thruster nozzle petal (psi=-150 deg); positive opens radially outward (hinged at z=-0.580 m, trailing tip at z=-0.640 m flaring radially outward)."
+    },
+    "JNT_THRUSTER_PETAL_5": {
+      "part": "rear_powertrain",
+      "parent": "JNT_THRUSTER_ROOT",
+      "type": "revolute",
+      "axis": [
+        0.5,
+        0.866025,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.07361,
+        0.5625,
+        -0.58
+      ],
+      "min": 0.0,
+      "max": 26.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 24.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Upper-right thruster nozzle petal (psi=+150 deg); positive opens radially outward (hinged at z=-0.580 m, trailing tip at z=-0.640 m flaring radially outward)."
+    },
+    "JNT_REAR_SPINE_ATTACH": {
+      "part": "rear_powertrain",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.48,
+        -0.36
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Telescoping rear suspension bogie subframe interface; follows JNT_SPINE_REAR_EXTEND in BatbikeRig.tsx so rear shock experiences zero parasitic stretch."
+    },
+    "JNT_REAR_SWINGARM": {
+      "part": "rear_powertrain",
+      "parent": "JNT_REAR_SPINE_ATTACH",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.44,
+        -0.44
+      ],
+      "min": -2.713,
+      "max": 9.9073,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 4.9519,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Dual-beam swan-neck overhead portal rear swingarm pitch pivot; positive lifts rear axle relative to chassis (Pursuit +4.9519 deg = exact +0.055 m rise)."
+    },
+    "JNT_REAR_SHOCK_UPPER": {
+      "part": "rear_powertrain",
+      "parent": "JNT_REAR_SPINE_ATTACH",
+      "type": "two_point_track",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.68,
+        -0.38
+      ],
+      "min": -25.0,
+      "max": 25.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "track_target": "JNT_REAR_SHOCK_LOWER",
+      "notes": "Cantilevered rear monoshock barrel upper clevis on telescoping rear subframe; tracks JNT_REAR_SHOCK_LOWER."
+    },
+    "JNT_REAR_SHOCK_LOWER": {
+      "part": "rear_powertrain",
+      "parent": "JNT_REAR_SWINGARM",
+      "type": "two_point_track",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.8,
+        -0.72
+      ],
+      "min": -25.0,
+      "max": 25.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "track_target": "JNT_REAR_SHOCK_UPPER",
+      "notes": "Rear monoshock rod lower clevis on upper swingarm arch crown (20 mm above tire top, +171.3 mm clear of 90 deg tire sweep); tracks JNT_REAR_SHOCK_UPPER."
+    },
+    "JNT_REAR_PORTAL": {
+      "part": "rear_powertrain",
+      "parent": "JNT_REAR_SWINGARM",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.835,
+        -1.075
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Rear overhead portal trunnion crown 55 mm above rear tire crown (y=0.780 m)."
+    },
+    "JNT_REAR_HUB_LOCK": {
+      "part": "rear_powertrain",
+      "parent": "JNT_REAR_PORTAL",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.855,
+        -0.995
+      ],
+      "min": 0.0,
+      "max": 0.018,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Rear slew-ring titanium lock pin engaged (0.000 m) at 0 deg and +90 deg detents; retracts to +0.018 m mid-transition."
+    },
+    "JNT_REAR_HUB_PIVOT": {
+      "part": "rear_powertrain",
+      "parent": "JNT_REAR_PORTAL",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.835,
+        -1.075
+      ],
+      "min": -90.0,
+      "max": 90.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 90.0
+      },
+      "notes": "Vertical Y-axis rear hub trunnion synchronized with JNT_FRONT_HUB_PIVOT for +90 deg lateral Crab-Strafe."
+    },
+    "JNT_REAR_WHEEL_SPIN": {
+      "part": "rear_powertrain",
+      "parent": "JNT_REAR_HUB_PIVOT",
+      "type": "continuous_revolute",
+      "continuous": true,
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.39,
+        -1.075
+      ],
+      "min": -360.0,
+      "max": 360.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Rear wheel rolling axle (R=0.39 m, omega = v / R); opposing front/rear spin at +90 deg Crab-Strafe produces zero-radius yaw spin."
+    },
+    "JNT_ERGO_ATTACH": {
+      "part": "ergonomics",
+      "parent": "JNT_CHASSIS_ROOT",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Root mount of ergonomics.glb attached to JNT_CHASSIS_ROOT."
+    },
+    "JNT_SADDLE_LINK_FRONT": {
+      "part": "ergonomics",
+      "parent": "JNT_ERGO_ATTACH",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.67,
+        0.06
+      ],
+      "min": 0.0,
+      "max": 80.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 78.7486,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Driven front rocker (L1=0.130 m) of saddle 4-bar linkage; swings forward +78.7486 deg in Pursuit."
+    },
+    "JNT_SADDLE_CRADLE": {
+      "part": "ergonomics",
+      "parent": "JNT_SADDLE_LINK_FRONT",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.79803,
+        0.08257
+      ],
+      "min": -58.0,
+      "max": 0.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": -56.7486,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "4-bar coupler carrying sculpted saddle + armored chest-support cradle (L2=0.44839 m); local -56.7486 deg combines with parent +78.7486 deg for exact +22.0000 deg world forward pitch."
+    },
+    "JNT_SADDLE_LINK_REAR": {
+      "part": "ergonomics",
+      "parent": "JNT_ERGO_ATTACH",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.64,
+        -0.26
+      ],
+      "min": 0.0,
+      "max": 58.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 55.3456,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Follower rear rocker (L3=0.130 m) closing the 4-bar saddle loop at DATUM_SADDLE_CRADLE_REAR with 0.000 mm closure error."
+    },
+    "JNT_HANDLEBAR_STEER_L": {
+      "part": "ergonomics",
+      "parent": "JNT_ERGO_ATTACH",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.913545,
+        -0.406737
+      ],
+      "world_pos_gltf": [
+        0.23,
+        0.8,
+        0.3
+      ],
+      "min": -28.0,
+      "max": 28.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left forearm-gauntlet steering column synchronized 1:1 with JNT_FRONT_STEER via splined telescoping tie-rod."
+    },
+    "JNT_HANDLEBAR_STEER_R": {
+      "part": "ergonomics",
+      "parent": "JNT_ERGO_ATTACH",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.913545,
+        -0.406737
+      ],
+      "world_pos_gltf": [
+        -0.23,
+        0.8,
+        0.3
+      ],
+      "min": -28.0,
+      "max": 28.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right forearm-gauntlet steering column synchronized 1:1 with JNT_FRONT_STEER via splined telescoping tie-rod."
+    },
+    "JNT_HANDLEBAR_TUCK_L": {
+      "part": "ergonomics",
+      "parent": "JNT_HANDLEBAR_STEER_L",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.23,
+        0.8,
+        0.3
+      ],
+      "min": 0.0,
+      "max": 14.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 12.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left clip-on forearm gauntlet pitch tuck (+12 deg in Pursuit to align wrists with +22 deg prone torso)."
+    },
+    "JNT_HANDLEBAR_TUCK_R": {
+      "part": "ergonomics",
+      "parent": "JNT_HANDLEBAR_STEER_R",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.23,
+        0.8,
+        0.3
+      ],
+      "min": 0.0,
+      "max": 14.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 12.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right clip-on forearm gauntlet pitch tuck (+12 deg in Pursuit)."
+    },
+    "JNT_FOOTPEG_SLIDE_L": {
+      "part": "ergonomics",
+      "parent": "JNT_ERGO_ATTACH",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.316228,
+        -0.948683
+      ],
+      "world_pos_gltf": [
+        0.28,
+        0.31,
+        -0.22
+      ],
+      "min": 0.0,
+      "max": 0.08,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.08,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left CNC rear-set footpeg linear rail shifting -75.9 mm rearward and +25.3 mm upward in Pursuit for prone leg tuck and cornering clearance."
+    },
+    "JNT_FOOTPEG_SLIDE_R": {
+      "part": "ergonomics",
+      "parent": "JNT_ERGO_ATTACH",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.316228,
+        -0.948683
+      ],
+      "world_pos_gltf": [
+        -0.28,
+        0.31,
+        -0.22
+      ],
+      "min": 0.0,
+      "max": 0.08,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.08,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right CNC rear-set footpeg linear rail shifting -75.9 mm rearward and +25.3 mm upward in Pursuit."
+    },
+    "JNT_ARMOR_ATTACH": {
+      "part": "armor_aero",
+      "parent": "JNT_CHASSIS_ROOT",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Root mount of armor_aero.glb attached to JNT_CHASSIS_ROOT."
+    },
+    "JNT_COWL_NOSE": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.82,
+        0.52
+      ],
+      "min": -6.0,
+      "max": 16.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 14.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Forward stealth armor nose cowl; positive lowers forward lip into Pursuit low-drag aero tuck (+86.5 mm clear of Pursuit front tire)."
+    },
+    "JNT_BAY_DOOR_L": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.2,
+        0.74,
+        0.44
+      ],
+      "min": 0.0,
+      "max": 75.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 72.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left gullwing weapon-bay armor door; +72 deg lifts door upward & outward (+129.6 mm clear of deployed left 40mm cannon)."
+    },
+    "JNT_BAY_DOOR_R": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "world_pos_gltf": [
+        -0.2,
+        0.74,
+        0.44
+      ],
+      "min": 0.0,
+      "max": 75.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 72.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right gullwing weapon-bay armor door (mirrored -Z axis so +72 deg lifts door symmetrically upward & outward)."
+    },
+    "JNT_AERO_FLAP_L": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.24,
+        0.66,
+        -0.18
+      ],
+      "min": -12.0,
+      "max": 42.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": -10.0,
+        "combat": 15.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left active rear aero / braking flap; -10 deg flattens flush in Pursuit, +15 deg flares in Combat, up to +42 deg under hard braking."
+    },
+    "JNT_AERO_FLAP_R": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.24,
+        0.66,
+        -0.18
+      ],
+      "min": -12.0,
+      "max": 42.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": -10.0,
+        "combat": 15.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right active rear aero / braking flap synchronized with JNT_AERO_FLAP_L."
+    },
+    "JNT_RADIATOR_LOUVER_L": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.29,
+        0.46,
+        0.08
+      ],
+      "min": 0.0,
+      "max": 35.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 18.0,
+        "pursuit": 0.0,
+        "combat": 32.0,
+        "crab_strafe": 22.0
+      },
+      "notes": "Left side radiator cooling louver bank; positive angle swings trailing edge outward (+X) to vent thermal load; seals 0 deg in Pursuit."
+    },
+    "JNT_RADIATOR_LOUVER_R": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.29,
+        0.46,
+        0.08
+      ],
+      "min": 0.0,
+      "max": 35.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 18.0,
+        "pursuit": 0.0,
+        "combat": 32.0,
+        "crab_strafe": 22.0
+      },
+      "notes": "Right side radiator cooling louver bank; positive angle swings trailing edge outward (-X)."
+    },
+    "JNT_GRAPPLE_HATCH": {
+      "part": "armor_aero",
+      "parent": "JNT_ARMOR_ATTACH",
+      "type": "revolute",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.83,
+        0.34
+      ],
+      "min": 0.0,
+      "max": 95.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 95.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Flush upper-spine armor hatch covering stowed grapple/LiDAR pod; opens +95 deg rearward-upward (+37.2 mm behind pod) before pod elevates."
+    },
+    "JNT_WEAPONS_ATTACH": {
+      "part": "weapons",
+      "parent": "JNT_CHASSIS_ROOT",
+      "type": "fixed_mount",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Root mount of weapons.glb attached to JNT_CHASSIS_ROOT."
+    },
+    "JNT_CANNON_RAIL_L": {
+      "part": "weapons",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.46
+      ],
+      "min": 0.0,
+      "max": 0.22,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.22,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left 40mm autocannon linear ball-screw deployment rail; extends +0.22 m forward once JNT_BAY_DOOR_L >= 85% open."
+    },
+    "JNT_CANNON_RAIL_R": {
+      "part": "weapons",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.46
+      ],
+      "min": 0.0,
+      "max": 0.22,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.22,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right 40mm autocannon linear ball-screw deployment rail; extends +0.22 m forward once JNT_BAY_DOOR_R >= 85% open."
+    },
+    "JNT_CANNON_YAW_L": {
+      "part": "weapons",
+      "parent": "JNT_CANNON_RAIL_L",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.46
+      ],
+      "min": -6.0,
+      "max": 15.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left cannon azimuth gimbal; asymmetric mechanical inward stop at -6.0 deg guarantees >=17.5 mm clearance to front tire even at max +12 deg downward pitch."
+    },
+    "JNT_CANNON_YAW_R": {
+      "part": "weapons",
+      "parent": "JNT_CANNON_RAIL_R",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.46
+      ],
+      "min": -15.0,
+      "max": 6.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right cannon azimuth gimbal; mirrored inward stop at +6.0 deg guarantees >=17.5 mm clearance to front tire."
+    },
+    "JNT_CANNON_PITCH_L": {
+      "part": "weapons",
+      "parent": "JNT_CANNON_YAW_L",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.46
+      ],
+      "min": -12.0,
+      "max": 12.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left cannon elevation gimbal (-12 deg up, +12 deg down); unlocked only when Combat mode armed."
+    },
+    "JNT_CANNON_PITCH_R": {
+      "part": "weapons",
+      "parent": "JNT_CANNON_YAW_R",
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.46
+      ],
+      "min": -12.0,
+      "max": 12.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right cannon elevation gimbal (-12 deg up, +12 deg down)."
+    },
+    "JNT_CANNON_RECOIL_L": {
+      "part": "weapons",
+      "parent": "JNT_CANNON_PITCH_L",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.54
+      ],
+      "min": -0.055,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left hydro-pneumatic reciprocating recoil barrel sleeve (-55 mm rearward stroke when firing)."
+    },
+    "JNT_CANNON_RECOIL_R": {
+      "part": "weapons",
+      "parent": "JNT_CANNON_PITCH_R",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.54
+      ],
+      "min": -0.055,
+      "max": 0.0,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right hydro-pneumatic reciprocating recoil barrel sleeve (-55 mm rearward stroke when firing)."
+    },
+    "JNT_GRAPPLE_ELEVATE": {
+      "part": "weapons",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.79,
+        0.42
+      ],
+      "min": 0.0,
+      "max": 0.085,
+      "units": "m",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.085,
+        "crab_strafe": 0.0
+      },
+      "notes": "Vertical scissor/lead-screw lift raising micro-grapple & LiDAR optics pod +0.085 m above upper spine deck (y=0.790 -> 0.875 m) once JNT_GRAPPLE_HATCH >= 85% open."
+    },
+    "JNT_OPTICS_SHROUD_L": {
+      "part": "weapons",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "world_pos_gltf": [
+        0.055,
+        0.79,
+        0.42
+      ],
+      "min": 0.0,
+      "max": 48.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 45.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Left armored LiDAR targeting shroud unfolding +45 deg outward (+X) once grapple pod elevation >= 80%."
+    },
+    "JNT_OPTICS_SHROUD_R": {
+      "part": "weapons",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world_pos_gltf": [
+        -0.055,
+        0.79,
+        0.42
+      ],
+      "min": 0.0,
+      "max": 48.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 45.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Right armored LiDAR targeting shroud unfolding +45 deg outward (-X)."
+    },
+    "JNT_OPTICS_TURRET_YAW": {
+      "part": "weapons",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos_gltf": [
+        0.0,
+        0.815,
+        0.42
+      ],
+      "min": -45.0,
+      "max": 45.0,
+      "units": "deg",
+      "targets": {
+        "cruise": 0.0,
+        "pursuit": 0.0,
+        "combat": 0.0,
+        "crab_strafe": 0.0
+      },
+      "notes": "Rotating LiDAR/targeting optical head inside unfolded shrouds; active target-tracking scan sweep in Combat mode."
+    }
+  },
+  "state_machine": {
+    "architecture": "canonical_4_stage_interlock_guarded_fsm",
+    "stages": [
+      {
+        "id": "STAGE_A_STOW",
+        "order": 1,
+        "label": "Stow & Lock Active Conflicting Payloads",
+        "actions": [
+          "Release active mode JNT_LOCK_PINS (1.0 -> 0.0)",
+          "Zero & lock JNT_CANNON_GIMBAL_L/R -> (0, 0) before retracting rails",
+          "Close JNT_THRUSTER_PETALS -> 0 before spine retraction or hub rotation",
+          "Retract JNT_CANNON_RAIL_L/R -> 0 and JNT_GRAPPLE_ELEVATE -> 0 while bay doors >= 85% and cowl >= 80%",
+          "Close JNT_BAY_DOOR_L/R -> 0 and JNT_COWL_NOSE -> 0 once weapons == 0%",
+          "Rotate JNT_FRONT_HUB_PIVOT & JNT_REAR_HUB_PIVOT -> 0 deg while spine holds +-0.10 m",
+          "Return JNT_SADDLE_TILT -> 0 deg and JNT_SUSP_PRELOAD -> 0.0 m"
+        ]
+      },
+      {
+        "id": "STAGE_B_REPOSITION",
+        "order": 2,
+        "label": "Reposition Structural Spine, Steering & Ride Height",
+        "actions": [
+          "Auto-center JNT_FRONT_STEER -> 0 deg +- 1 deg when targeting crab_strafe",
+          "Translate JNT_SPINE_FRONT_EXTEND & JNT_SPINE_REAR_EXTEND directly to target mode span",
+          "Apply JNT_SUSP_PRELOAD (-0.055 m for pursuit, 0.0 m otherwise) only after spine >= 67% extended"
+        ]
+      },
+      {
+        "id": "STAGE_C_OPEN",
+        "order": 3,
+        "label": "Open Target Clearance Envelopes",
+        "actions": [
+          "combat: open JNT_BAY_DOOR_L/R (0 -> 1.0 / 88 deg) and JNT_COWL_NOSE (0 -> 75 deg)",
+          "pursuit: pitch JNT_SADDLE_TILT (0 -> 22 deg) and tuck JNT_AERO_FLAP_L/R (0 -> -5 deg)",
+          "crab_strafe: verify ILK_HUB_PIVOT_CLEARANCE and unlock vertical trunnion pins",
+          "cruise: skip (zero duration)"
+        ]
+      },
+      {
+        "id": "STAGE_D_DEPLOY",
+        "order": 4,
+        "label": "Deploy Target Mechanisms & Engage Mechanical Lock Pins",
+        "actions": [
+          "combat: extend JNT_CANNON_RAIL_L/R (0 -> 0.22 m) & JNT_GRAPPLE_ELEVATE (0 -> 0.07 m); unlock & arm JNT_CANNON_GIMBAL_L/R once rails >= 95%",
+          "pursuit: flare JNT_THRUSTER_PETALS (0 -> 1.0 / 25 deg) under ILK_THRUSTER_CLEARANCE",
+          "crab_strafe: synchronously pivot JNT_FRONT_HUB_PIVOT & JNT_REAR_HUB_PIVOT (0 -> +90 deg, |theta_F - theta_R| <= 2 deg)",
+          "Engage JNT_LOCK_PINS (0.0 -> 1.0)"
+        ]
+      }
+    ],
+    "reversal_policy": {
+      "same_pair_scrubber_reversal": "exact_time_mirror_1_minus_t_curve_invariant",
+      "arbitrary_mid_transition_redirect": "snapshot_q_now_then_enter_STAGE_A_STOW_for_all_active_conflicts_before_STAGE_B_C_D",
+      "forbidden": "direct_linear_joint_interpolation_from_arbitrary_mid_transition_state",
+      "runtime_plc_guard": "enforceInterlocks(q_prev, q_cmd) runs every frame and hard-clamps any violating channel"
+    }
+  },
+  "interlocks": [
+    {
+      "id": "ILK_WEAPONS_BAY",
+      "description": "Weapon bay doors MUST reach >= 85% open before 40mm cannon rails leave stowed (> 0%), and cannons MUST be fully stowed (0%) and gimbals centered before bay doors close below 85%.",
+      "gated_joints": [
+        "JNT_CANNON_RAIL_L",
+        "JNT_CANNON_RAIL_R",
+        "JNT_BAY_DOOR_L",
+        "JNT_BAY_DOOR_R"
+      ],
+      "forward_preconditions": [
+        {
+          "joint": "JNT_BAY_DOOR_L",
+          "op": ">=",
+          "value": 0.85,
+          "units": "normalized_0_to_1",
+          "angle_deg": 74.8
+        },
+        {
+          "joint": "JNT_BAY_DOOR_R",
+          "op": ">=",
+          "value": 0.85,
+          "units": "normalized_0_to_1",
+          "angle_deg": 74.8
+        }
+      ],
+      "reverse_guards": [
+        {
+          "joint": "JNT_CANNON_RAIL_L",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_R",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_CANNON_GIMBAL_L",
+          "op": "abs<=",
+          "value": 0.005,
+          "units": "normalized_or_0.2deg"
+        },
+        {
+          "joint": "JNT_CANNON_GIMBAL_R",
+          "op": "abs<=",
+          "value": 0.005,
+          "units": "normalized_or_0.2deg"
+        }
+      ],
+      "clamp_behavior": {
+        "on_deploy_violation": "clamp JNT_CANNON_RAIL_L/R = 0.0",
+        "on_stow_violation": "clamp JNT_BAY_DOOR_L/R >= 0.85"
+      },
+      "verified_clearance_mm": {
+        "stowed_front_bezel": 15.0,
+        "at_85_pct_vertical": 46.4,
+        "at_85_pct_2d_euclidean": 67.6,
+        "at_100_pct_vertical": 88.7
+      }
+    },
+    {
+      "id": "ILK_CANNON_GIMBAL",
+      "description": "Cannon gimbals MUST remain locked at (0 deg, 0 deg) until cannon rails reach >= 95% extended (>= 0.209 m), and MUST re-center to (0 deg, 0 deg) before rails retract below 95%.",
+      "gated_joints": [
+        "JNT_CANNON_GIMBAL_L",
+        "JNT_CANNON_GIMBAL_R",
+        "JNT_CANNON_RAIL_L",
+        "JNT_CANNON_RAIL_R"
+      ],
+      "forward_preconditions": [
+        {
+          "joint": "JNT_CANNON_RAIL_L",
+          "op": ">=",
+          "value": 0.209,
+          "units": "meters",
+          "normalized_pct": 0.95
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_R",
+          "op": ">=",
+          "value": 0.209,
+          "units": "meters",
+          "normalized_pct": 0.95
+        }
+      ],
+      "reverse_guards": [
+        {
+          "joint": "JNT_CANNON_GIMBAL_L",
+          "op": "abs<=",
+          "value": 0.005,
+          "units": "normalized_or_0.2deg"
+        },
+        {
+          "joint": "JNT_CANNON_GIMBAL_R",
+          "op": "abs<=",
+          "value": 0.005,
+          "units": "normalized_or_0.2deg"
+        }
+      ],
+      "clamp_behavior": {
+        "on_deploy_violation": "lock JNT_CANNON_GIMBAL_L/R = (0, 0)",
+        "on_stow_violation": "clamp JNT_CANNON_RAIL_L/R >= 0.209"
+      },
+      "verified_clearance_mm": {
+        "combat_0deg_steer_worst_gimbal": 51.3,
+        "combat_15deg_steer_worst_gimbal_x0305": 13.6,
+        "combat_15deg_steer_worst_gimbal_x0320": 34.4
+      }
+    },
+    {
+      "id": "ILK_HUB_PIVOT_CLEARANCE",
+      "description": "Telescoping front/rear spine rails MUST reach 100% Crab-Strafe extension (+0.10 m front, -0.10 m rear), front steering MUST center to 0 deg +- 1 deg, and all conflicting payloads (cannons, bay doors, thruster petals) MUST be 0% before wheel carrier yokes unlock from 0 deg.",
+      "gated_joints": [
+        "JNT_FRONT_HUB_PIVOT",
+        "JNT_REAR_HUB_PIVOT",
+        "JNT_SPINE_FRONT_EXTEND",
+        "JNT_SPINE_REAR_EXTEND",
+        "JNT_FRONT_STEER"
+      ],
+      "forward_preconditions": [
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "op": ">=",
+          "value": 0.099,
+          "units": "meters",
+          "nominal": 0.1
+        },
+        {
+          "joint": "JNT_SPINE_REAR_EXTEND",
+          "op": "<=",
+          "value": -0.099,
+          "units": "meters",
+          "nominal": -0.1
+        },
+        {
+          "joint": "JNT_FRONT_STEER",
+          "op": "abs<=",
+          "value": 1.0,
+          "units": "degrees"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_L",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_R",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_L",
+          "op": "<=",
+          "value": 0.01,
+          "units": "normalized_0_to_1"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_R",
+          "op": "<=",
+          "value": 0.01,
+          "units": "normalized_0_to_1"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETALS",
+          "op": "<=",
+          "value": 0.01,
+          "units": "normalized_0_to_1"
+        }
+      ],
+      "reverse_guards": [
+        {
+          "joint": "JNT_FRONT_HUB_PIVOT",
+          "op": "abs<=",
+          "value": 0.5,
+          "units": "degrees"
+        },
+        {
+          "joint": "JNT_REAR_HUB_PIVOT",
+          "op": "abs<=",
+          "value": 0.5,
+          "units": "degrees"
+        }
+      ],
+      "synchronization_guard": {
+        "expression": "abs(JNT_FRONT_HUB_PIVOT - JNT_REAR_HUB_PIVOT) <= 2.0",
+        "spin_turn_alternative": "abs(JNT_FRONT_HUB_PIVOT + JNT_REAR_HUB_PIVOT) <= 2.0",
+        "units": "degrees"
+      },
+      "clamp_behavior": {
+        "on_deploy_violation": "lock JNT_FRONT_HUB_PIVOT = 0.0 and JNT_REAR_HUB_PIVOT = 0.0",
+        "on_stow_violation": "hold JNT_SPINE_FRONT_EXTEND >= 0.10, JNT_SPINE_REAR_EXTEND <= -0.10, JNT_FRONT_STEER = 0.0"
+      },
+      "verified_clearance_mm": {
+        "front_tire_vs_raw_chassis_aabb_z068_at_y039": 52.1,
+        "front_tire_vs_steering_head_datum_y050": 65.9,
+        "front_tire_vs_steering_head_tube_r25_y050": 40.9,
+        "front_tire_vs_tapered_keel_z056": 172.1,
+        "rear_tire_vs_chassis_rear_z_neg058": 152.1,
+        "rear_tire_vs_rear_shock_lower_clevis_surface": 52.6
+      }
+    },
+    {
+      "id": "ILK_PURSUIT_SADDLE",
+      "description": "Saddle 22 deg forward pitch and -0.055 m ride-height drop require weapons/grapple stowed, dorsal cowl closed (<= 6 deg), and spine extended >= 67% (+-0.06 m).",
+      "gated_joints": [
+        "JNT_SADDLE_TILT",
+        "JNT_SUSP_PRELOAD"
+      ],
+      "forward_preconditions": [
+        {
+          "joint": "JNT_CANNON_RAIL_L",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_R",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_GRAPPLE_ELEVATE",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_L",
+          "op": "<=",
+          "value": 0.01,
+          "units": "normalized_0_to_1"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_R",
+          "op": "<=",
+          "value": 0.01,
+          "units": "normalized_0_to_1"
+        },
+        {
+          "joint": "JNT_COWL_NOSE",
+          "op": "<=",
+          "value": 6.0,
+          "units": "degrees"
+        },
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "op": ">=",
+          "value": 0.06,
+          "units": "meters"
+        },
+        {
+          "joint": "JNT_SPINE_REAR_EXTEND",
+          "op": "<=",
+          "value": -0.06,
+          "units": "meters"
+        }
+      ],
+      "reverse_guards": [
+        {
+          "joint": "JNT_SADDLE_TILT",
+          "op": "<=",
+          "value": 0.5,
+          "units": "degrees"
+        },
+        {
+          "joint": "JNT_SUSP_PRELOAD",
+          "op": ">=",
+          "value": -0.001,
+          "units": "meters"
+        }
+      ],
+      "clamp_behavior": {
+        "on_deploy_violation": "hold JNT_SADDLE_TILT = 0.0 and JNT_SUSP_PRELOAD = 0.0",
+        "on_stow_violation": "hold spine >= +-0.06 m and weapons stowed until saddle == 0 and preload == 0"
+      },
+      "verified_clearance_mm": {
+        "chest_pad_to_cowl_hinge": 133.0,
+        "chest_pad_to_grapple_mount": 93.0,
+        "chest_pad_to_handlebar_plane": 53.0,
+        "belly_pan_ground_at_pursuit_static": 135.0,
+        "belly_pan_ground_at_011m_bump_stop": 80.0,
+        "belly_pan_ground_at_0165m_overload": 25.0
+      }
+    },
+    {
+      "id": "ILK_THRUSTER_CLEARANCE",
+      "description": "Rear turbine thruster petals may ONLY open when rear hub-pivot is locked at 0 deg (+-0.5 deg) and rear spine is extended to <= -0.085 m.",
+      "gated_joints": [
+        "JNT_THRUSTER_PETALS",
+        "JNT_REAR_HUB_PIVOT",
+        "JNT_SPINE_REAR_EXTEND"
+      ],
+      "forward_preconditions": [
+        {
+          "joint": "JNT_REAR_HUB_PIVOT",
+          "op": "abs<=",
+          "value": 0.5,
+          "units": "degrees"
+        },
+        {
+          "joint": "JNT_SPINE_REAR_EXTEND",
+          "op": "<=",
+          "value": -0.085,
+          "units": "meters"
+        }
+      ],
+      "reverse_guards": [
+        {
+          "joint": "JNT_THRUSTER_PETALS",
+          "op": "<=",
+          "value": 0.01,
+          "units": "normalized_0_to_1"
+        }
+      ],
+      "clamp_behavior": {
+        "on_deploy_violation": "force JNT_THRUSTER_PETALS = 0.0",
+        "on_stow_violation": "hold JNT_SPINE_REAR_EXTEND <= -0.085 and JNT_REAR_HUB_PIVOT = 0.0"
+      },
+      "verified_clearance_mm": {
+        "cruise_closed_static": 50.0,
+        "cruise_closed_full_bump": 47.1,
+        "pursuit_open_25deg_static": 143.0,
+        "pursuit_open_25deg_full_bump": 146.7,
+        "crab_strafe_closed_90deg_sweep": 96.4
+      }
+    },
+    {
+      "id": "ILK_GRAPPLE_COWL",
+      "description": "Dorsal nose cowl hatch MUST reach >= 80% open (>= 60 deg of 75 deg) before grapple pod elevates above 0.0 m, and grapple MUST stow to 0.0 m before hatch closes below 80%.",
+      "gated_joints": [
+        "JNT_GRAPPLE_ELEVATE",
+        "JNT_COWL_NOSE"
+      ],
+      "forward_preconditions": [
+        {
+          "joint": "JNT_COWL_NOSE",
+          "op": ">=",
+          "value": 60.0,
+          "units": "degrees",
+          "normalized_pct": 0.8
+        }
+      ],
+      "reverse_guards": [
+        {
+          "joint": "JNT_GRAPPLE_ELEVATE",
+          "op": "<=",
+          "value": 0.001,
+          "units": "meters"
+        }
+      ],
+      "clamp_behavior": {
+        "on_deploy_violation": "clamp JNT_GRAPPLE_ELEVATE = 0.0",
+        "on_stow_violation": "clamp JNT_COWL_NOSE >= 60.0"
+      },
+      "verified_clearance_mm": {
+        "stowed_under_hatch": 15.0,
+        "at_80_pct_open": 40.5,
+        "at_100_pct_open": 43.2
+      }
+    },
+    {
+      "id": "ILK_OPERATIONAL_ENVELOPE_GUARD",
+      "description": "Live simulator operational limits preventing combined steer + bump + gimbal interference.",
+      "gated_joints": [
+        "JNT_FRONT_STEER",
+        "JNT_FRONT_SWINGARM",
+        "JNT_REAR_SWINGARM",
+        "JNT_CANNON_GIMBAL_L",
+        "JNT_CANNON_GIMBAL_R"
+      ],
+      "rules": {
+        "mode_steer_max_deg": {
+          "cruise": 28.0,
+          "pursuit": 18.0,
+          "combat": 15.0,
+          "crab_strafe": 0.0
+        },
+        "max_total_suspension_compression_m": 0.11,
+        "combat_gimbal_pitch_deg": [
+          -12.0,
+          12.0
+        ],
+        "combat_gimbal_yaw_left_deg": [
+          -5.0,
+          15.0
+        ],
+        "combat_gimbal_yaw_right_deg": [
+          -15.0,
+          5.0
+        ]
+      },
+      "clamp_behavior": {
+        "on_violation": "soft_clamp_live_input_to_mode_envelope"
+      }
+    }
+  ],
+  "transitions": {
+    "cruise_to_pursuit": {
+      "from": "cruise",
+      "to": "pursuit",
+      "duration_s": 2.2,
+      "channels": [
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.0,
+          "t_end": 0.05,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.0,
+          "t_end": 0.05,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.06,
+          "t_end": 0.44,
+          "from_val": 0.0,
+          "to_val": 0.14,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SPINE_REAR_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.06,
+          "t_end": 0.44,
+          "from_val": 0.0,
+          "to_val": -0.09,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_CHASSIS_ROOT",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.46,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": -0.055,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_FRONT_SWINGARM",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.46,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": -6.7746,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_REAR_SWINGARM",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.46,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": 4.9519,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SADDLE_LINK_FRONT",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.46,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": 78.7486,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SADDLE_CRADLE",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.46,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": -56.7486,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SADDLE_LINK_REAR",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.46,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": 55.3456,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_HANDLEBAR_TUCK_L",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.48,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": 12.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_HANDLEBAR_TUCK_R",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.48,
+          "t_end": 0.76,
+          "from_val": 0.0,
+          "to_val": 12.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_FOOTPEG_SLIDE_L",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.46,
+          "t_end": 0.74,
+          "from_val": 0.0,
+          "to_val": 0.08,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_FOOTPEG_SLIDE_R",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.46,
+          "t_end": 0.74,
+          "from_val": 0.0,
+          "to_val": 0.08,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_COWL_NOSE",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.48,
+          "t_end": 0.74,
+          "from_val": 0.0,
+          "to_val": 14.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_L",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.48,
+          "t_end": 0.74,
+          "from_val": 0.0,
+          "to_val": -10.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_R",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.48,
+          "t_end": 0.74,
+          "from_val": 0.0,
+          "to_val": -10.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_L",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.5,
+          "t_end": 0.74,
+          "from_val": 18.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_R",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.5,
+          "t_end": 0.74,
+          "from_val": 18.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_0",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.78,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 24.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_1",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.78,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 24.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_2",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.78,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 24.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_3",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.78,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 24.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_4",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.78,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 24.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_5",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.78,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 24.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.95,
+          "t_end": 1.0,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.95,
+          "t_end": 1.0,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        }
+      ]
+    },
+    "pursuit_to_cruise": {
+      "from": "pursuit",
+      "to": "cruise",
+      "duration_s": 2.2,
+      "channels": [
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.0,
+          "t_end": 0.05,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.0,
+          "t_end": 0.05,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_5",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.22,
+          "from_val": 24.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_4",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.22,
+          "from_val": 24.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_3",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.22,
+          "from_val": 24.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_2",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.22,
+          "from_val": 24.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_1",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.22,
+          "from_val": 24.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_THRUSTER_PETAL_0",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.22,
+          "from_val": 24.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.5,
+          "from_val": 0.0,
+          "to_val": 18.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.5,
+          "from_val": 0.0,
+          "to_val": 18.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.52,
+          "from_val": -10.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.52,
+          "from_val": -10.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_COWL_NOSE",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.52,
+          "from_val": 14.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_FOOTPEG_SLIDE_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.54,
+          "from_val": 0.08,
+          "to_val": 0.0,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_FOOTPEG_SLIDE_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.54,
+          "from_val": 0.08,
+          "to_val": 0.0,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_HANDLEBAR_TUCK_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.24,
+          "t_end": 0.52,
+          "from_val": 12.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_HANDLEBAR_TUCK_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.24,
+          "t_end": 0.52,
+          "from_val": 12.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_SADDLE_LINK_REAR",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.24,
+          "t_end": 0.54,
+          "from_val": 55.3456,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SADDLE_CRADLE",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.24,
+          "t_end": 0.54,
+          "from_val": -56.7486,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SADDLE_LINK_FRONT",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.24,
+          "t_end": 0.54,
+          "from_val": 78.7486,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_REAR_SWINGARM",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.24,
+          "t_end": 0.54,
+          "from_val": 4.9519,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_FRONT_SWINGARM",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.24,
+          "t_end": 0.54,
+          "from_val": -6.7746,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_CHASSIS_ROOT",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.24,
+          "t_end": 0.54,
+          "from_val": -0.055,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SPINE_REAR_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.56,
+          "t_end": 0.94,
+          "from_val": -0.09,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.56,
+          "t_end": 0.94,
+          "from_val": 0.14,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.95,
+          "t_end": 1.0,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.95,
+          "t_end": 1.0,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        }
+      ]
+    },
+    "cruise_to_combat": {
+      "from": "cruise",
+      "to": "combat",
+      "duration_s": 2.4,
+      "channels": [
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.0,
+          "t_end": 0.2,
+          "from_val": 0.0,
+          "to_val": 0.04,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_L",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.06,
+          "t_end": 0.36,
+          "from_val": 0.0,
+          "to_val": 72.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_R",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.06,
+          "t_end": 0.36,
+          "from_val": 0.0,
+          "to_val": 72.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_GRAPPLE_HATCH",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.06,
+          "t_end": 0.34,
+          "from_val": 0.0,
+          "to_val": 95.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_L",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.14,
+          "t_end": 0.38,
+          "from_val": 0.0,
+          "to_val": 15.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_R",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.14,
+          "t_end": 0.38,
+          "from_val": 0.0,
+          "to_val": 15.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_L",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.14,
+          "t_end": 0.38,
+          "from_val": 18.0,
+          "to_val": 32.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_R",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.14,
+          "t_end": 0.38,
+          "from_val": 18.0,
+          "to_val": 32.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_L",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.38,
+          "t_end": 0.74,
+          "from_val": 0.0,
+          "to_val": 0.22,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_R",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.38,
+          "t_end": 0.74,
+          "from_val": 0.0,
+          "to_val": 0.22,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_GRAPPLE_ELEVATE",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.38,
+          "t_end": 0.7,
+          "from_val": 0.0,
+          "to_val": 0.085,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_OPTICS_SHROUD_L",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.72,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 45.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_OPTICS_SHROUD_R",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.72,
+          "t_end": 0.94,
+          "from_val": 0.0,
+          "to_val": 45.0,
+          "easing": "servo_snappy"
+        }
+      ]
+    },
+    "combat_to_cruise": {
+      "from": "combat",
+      "to": "cruise",
+      "duration_s": 2.4,
+      "channels": [
+        {
+          "joint": "JNT_OPTICS_SHROUD_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.28,
+          "from_val": 45.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_OPTICS_SHROUD_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.06,
+          "t_end": 0.28,
+          "from_val": 45.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_GRAPPLE_ELEVATE",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.3,
+          "t_end": 0.62,
+          "from_val": 0.085,
+          "to_val": 0.0,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.62,
+          "from_val": 0.22,
+          "to_val": 0.0,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_CANNON_RAIL_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.26,
+          "t_end": 0.62,
+          "from_val": 0.22,
+          "to_val": 0.0,
+          "easing": "lead_screw_linear"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.62,
+          "t_end": 0.86,
+          "from_val": 32.0,
+          "to_val": 18.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.62,
+          "t_end": 0.86,
+          "from_val": 32.0,
+          "to_val": 18.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.62,
+          "t_end": 0.86,
+          "from_val": 15.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_AERO_FLAP_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.62,
+          "t_end": 0.86,
+          "from_val": 15.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_GRAPPLE_HATCH",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.66,
+          "t_end": 0.94,
+          "from_val": 95.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_R",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.64,
+          "t_end": 0.94,
+          "from_val": 72.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_BAY_DOOR_L",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.64,
+          "t_end": 0.94,
+          "from_val": 72.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.8,
+          "t_end": 1.0,
+          "from_val": 0.04,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        }
+      ]
+    },
+    "cruise_to_crab_strafe": {
+      "from": "cruise",
+      "to": "crab_strafe",
+      "duration_s": 2.8,
+      "channels": [
+        {
+          "joint": "JNT_FRONT_STEER",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.0,
+          "t_end": 0.2,
+          "from_val": 0.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.04,
+          "t_end": 0.4,
+          "from_val": 0.0,
+          "to_val": 0.1,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SPINE_REAR_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.04,
+          "t_end": 0.4,
+          "from_val": 0.0,
+          "to_val": -0.1,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_L",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.1,
+          "t_end": 0.35,
+          "from_val": 18.0,
+          "to_val": 22.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_R",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.1,
+          "t_end": 0.35,
+          "from_val": 18.0,
+          "to_val": 22.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.42,
+          "t_end": 0.46,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_C_OPEN",
+          "t_start": 0.42,
+          "t_end": 0.46,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_PIVOT",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.48,
+          "t_end": 0.92,
+          "from_val": 0.0,
+          "to_val": 90.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_REAR_HUB_PIVOT",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.48,
+          "t_end": 0.92,
+          "from_val": 0.0,
+          "to_val": 90.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.94,
+          "t_end": 1.0,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_D_DEPLOY",
+          "t_start": 0.94,
+          "t_end": 1.0,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        }
+      ]
+    },
+    "crab_strafe_to_cruise": {
+      "from": "crab_strafe",
+      "to": "cruise",
+      "duration_s": 2.8,
+      "channels": [
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.0,
+          "t_end": 0.06,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.0,
+          "t_end": 0.06,
+          "from_val": 0.0,
+          "to_val": 0.018,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_REAR_HUB_PIVOT",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.08,
+          "t_end": 0.52,
+          "from_val": 90.0,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_PIVOT",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.08,
+          "t_end": 0.52,
+          "from_val": 90.0,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_REAR_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.54,
+          "t_end": 0.58,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_FRONT_HUB_LOCK",
+          "stage": "STAGE_A_STOW",
+          "t_start": 0.54,
+          "t_end": 0.58,
+          "from_val": 0.018,
+          "to_val": 0.0,
+          "easing": "lock_pin_snap"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_R",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.65,
+          "t_end": 0.9,
+          "from_val": 22.0,
+          "to_val": 18.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_RADIATOR_LOUVER_L",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.65,
+          "t_end": 0.9,
+          "from_val": 22.0,
+          "to_val": 18.0,
+          "easing": "servo_snappy"
+        },
+        {
+          "joint": "JNT_SPINE_REAR_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.6,
+          "t_end": 0.96,
+          "from_val": -0.1,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_SPINE_FRONT_EXTEND",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.6,
+          "t_end": 0.96,
+          "from_val": 0.1,
+          "to_val": 0.0,
+          "easing": "hydraulic_heavy"
+        },
+        {
+          "joint": "JNT_FRONT_STEER",
+          "stage": "STAGE_B_REPOSITION",
+          "t_start": 0.8,
+          "t_end": 1.0,
+          "from_val": 0.0,
+          "to_val": 0.0,
+          "easing": "servo_snappy"
+        }
+      ]
+    }
+  },
+  "swept_clearance_budgets": {
+    "rotating_tires_crab_strafe": {
+      "tire_radius_m": 0.39,
+      "tire_half_width_m": 0.21,
+      "max_diagonal_sweep_radius_m": 0.44294,
+      "critical_rotation_angle_deg": 28.3,
+      "sweep_radius_formula": "sqrt(0.39^2 - (y - 0.39)^2 + 0.21^2)",
+      "front_axle_extended_z_m": 1.175,
+      "rear_axle_extended_z_m": -1.175,
+      "front_swept_aabb_m": {
+        "min": [
+          -0.443,
+          0.0,
+          0.7321
+        ],
+        "max": [
+          0.443,
+          0.78,
+          1.6179
+        ]
+      },
+      "rear_swept_aabb_m": {
+        "min": [
+          -0.443,
+          0.0,
+          -1.6179
+        ],
+        "max": [
+          0.443,
+          0.78,
+          -0.7321
+        ]
+      },
+      "margins_mm": {
+        "front_vs_raw_chassis_aabb_z068_at_y039": 52.1,
+        "front_vs_steering_head_datum_y050": 65.9,
+        "front_vs_steering_head_tube_r25_y050": 40.9,
+        "front_vs_tapered_keel_z056": 172.1,
+        "front_extension_needed_for_60mm_raw_slab_m": 0.108,
+        "rear_vs_chassis_bulkhead_z_neg058": 152.1,
+        "rear_vs_rear_shock_lower_datum_y046": 77.6,
+        "rear_vs_rear_shock_lower_clevis_r25": 52.6,
+        "rear_vs_closed_thruster_exit_z_neg064": 96.4
+      },
+      "mandatory_kinematic_law": "Telescoping rails MUST move front & rear wheel portal carriages outward (+0.10 m front, -0.10 m rear) relative to fixed steering-head bulkhead (z=0.680) and fixed rear shock lower (z=-0.660); moving DATUM_STEERING_HEAD_BOT or DATUM_REAR_SHOCK_LOWER rigidly with wheels violates Euclidean clearance (-34.1 mm and -22.4 mm)."
+    },
+    "overhead_portal_and_swingarms": {
+      "trunnion_height_m": 0.835,
+      "tire_crown_m": 0.78,
+      "bump_invariant_bridge_margin_mm": 55.0,
+      "bump_invariant_u_yoke_crown_margin_mm": 25.0,
+      "u_yoke_side_arm_margin_mm": 20.0,
+      "front_high_arch_knee_gltf": [
+        0.16,
+        0.835,
+        0.78
+      ],
+      "front_high_arch_beam_surface_margin_mm": 55.1,
+      "front_high_arch_full_bump_knee_gltf": [
+        0.16,
+        0.865,
+        0.717
+      ],
+      "front_knee_to_nose_cowl_notch_margin_mm": 37.0,
+      "rear_high_arch_knee_gltf": [
+        0.17,
+        0.835,
+        -0.68
+      ],
+      "rear_high_arch_beam_surface_margin_mm": 148.8,
+      "rear_high_arch_full_bump_knee_gltf": [
+        0.17,
+        0.87,
+        -0.609
+      ],
+      "rear_knee_to_tail_armor_margin_mm": 38.5
+    },
+    "weapons_bay_and_grapple": {
+      "stowed_cannon_aabb_left_m": {
+        "min": [
+          0.275,
+          0.575,
+          0.24
+        ],
+        "max": [
+          0.335,
+          0.685,
+          0.645
+        ]
+      },
+      "deployed_cannon_muzzle_z_m": 0.865,
+      "closed_bay_door_aabb_left_m": {
+        "min": [
+          0.28,
+          0.55,
+          0.24
+        ],
+        "max": [
+          0.375,
+          0.745,
+          0.67
+        ]
+      },
+      "bay_door_open_angle_deg": 88.0,
+      "stowed_grapple_aabb_m": {
+        "min": [
+          -0.065,
+          0.75,
+          0.38
+        ],
+        "max": [
+          0.065,
+          0.82,
+          0.49
+        ]
+      },
+      "elevated_grapple_aabb_m": {
+        "min": [
+          -0.065,
+          0.82,
+          0.38
+        ],
+        "max": [
+          0.065,
+          0.89,
+          0.49
+        ]
+      },
+      "dorsal_hatch_open_angle_deg": 75.0,
+      "margins_mm": {
+        "stowed_cannon_to_front_bezel": 15.0,
+        "stowed_cannon_to_outer_wall": 20.0,
+        "stowed_cannon_to_door_at_85pct_vertical": 46.4,
+        "stowed_cannon_to_door_at_85pct_2d": 67.6,
+        "stowed_cannon_to_door_at_100pct_vertical": 88.7,
+        "stowed_grapple_to_closed_hatch": 15.0,
+        "elevated_grapple_to_hatch_at_80pct": 40.5,
+        "deployed_cannon_to_tire_combat_15deg_steer_worst_gimbal": 13.6
+      }
+    },
+    "steered_front_tire_max_lock_and_bump": {
+      "max_steer_deg": 28.0,
+      "max_bump_m": 0.11,
+      "rake_datum_deg": 23.2,
+      "steering_axis_unit": [
+        0.0,
+        0.9191,
+        -0.3939
+      ],
+      "swept_aabb_cruise_m": {
+        "min": [
+          -0.5525,
+          0.0,
+          0.5984
+        ],
+        "max": [
+          0.5525,
+          0.9037,
+          1.515
+        ]
+      },
+      "margins_mm": {
+        "vs_tapered_chassis_keel_z056": 38.3,
+        "vs_upper_nose_cowl_x012_z074": 59.4,
+        "vs_closed_bay_door_x028_z067": 10.6,
+        "vs_stowed_cannon_x0275_z0645": 22.9
+      }
+    },
+    "pursuit_ergonomics_and_ground": {
+      "saddle_tilt_deg": 22.0,
+      "ride_height_drop_m": -0.055,
+      "chest_pad_pursuit_front_top_gltf": [
+        0.0,
+        0.732,
+        0.387
+      ],
+      "margins_mm": {
+        "chest_pad_to_cowl_hinge": 133.0,
+        "chest_pad_to_grapple_mount": 93.0,
+        "chest_pad_to_handlebar_plane": 53.0,
+        "chest_pad_to_handlebars_lateral": 80.0,
+        "belly_pan_static_ground": 135.0,
+        "belly_pan_full_bump_stop_ground": 80.0,
+        "belly_pan_overload_ground": 25.0
+      }
+    },
+    "builder_mandatory_constraints": {
+      "B1_chassis": {
+        "lower_keel_max_z_below_y048": 0.56,
+        "bulkhead_front_max_z": 0.68,
+        "bulkhead_rear_min_z": -0.58,
+        "belly_min_y": 0.19
+      },
+      "B2_front_assembly": {
+        "swingarm_profile": "high_arch_goose_neck",
+        "swingarm_knee_gltf": [
+          0.16,
+          0.835,
+          0.78
+        ],
+        "portal_bridge_min_y": 0.835,
+        "u_yoke_crown_min_y": 0.805,
+        "u_yoke_inner_x_min": 0.23
+      },
+      "B3_rear_powertrain": {
+        "swingarm_profile": "high_arch_goose_neck",
+        "swingarm_knee_gltf": [
+          0.17,
+          0.835,
+          -0.68
+        ],
+        "portal_bridge_min_y": 0.835,
+        "thruster_petal_hinge_z": -0.58,
+        "thruster_petal_length_m": 0.06,
+        "thruster_closed_exit_z": -0.64
+      },
+      "B4_ergonomics": {
+        "chest_pad_cruise_max_z": 0.34,
+        "chest_pad_cruise_max_y": 0.85,
+        "chest_pad_max_abs_x": 0.14,
+        "saddle_rear_max_abs_x": 0.16
+      },
+      "B5_armor_aero": {
+        "bay_door_closed_min_abs_x": 0.28,
+        "bay_door_closed_max_z": 0.67,
+        "bay_door_open_deg": 88.0,
+        "nose_cowl_max_abs_x_ahead_z068": 0.12,
+        "nose_cowl_max_z": 0.74,
+        "dorsal_hatch_z_span": [
+          0.36,
+          0.52
+        ],
+        "dorsal_hatch_inner_y": 0.835,
+        "dorsal_hatch_open_deg": 75.0
+      },
+      "B6_weapons": {
+        "cannon_barrel_centerline_abs_x": 0.305,
+        "stowed_cannon_max_z": 0.645,
+        "stowed_grapple_max_y": 0.82,
+        "stowed_grapple_z_span": [
+          0.38,
+          0.49
+        ],
+        "gimbal_yaw_left_deg": [
+          -5.0,
+          15.0
+        ],
+        "gimbal_yaw_right_deg": [
+          -15.0,
+          5.0
+        ],
+        "gimbal_pitch_deg": [
+          -12.0,
+          12.0
+        ]
+      }
+    }
+  },
+  "test_checkpoints": [
+    0.0,
+    0.1,
+    0.25,
+    0.4,
+    0.5,
+    0.65,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "collision_test_pairs": [
+    {
+      "id": "COL_01",
+      "part_a": "front_assembly",
+      "group_a": "FrontTire",
+      "part_b": "chassis",
+      "group_b": "ChassisCore",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 15.0,
+      "verified_design_margin_mm": 38.3,
+      "check_extremes": [
+        "max_steer",
+        "full_bump",
+        "hub_pivot_sweep"
+      ]
+    },
+    {
+      "id": "COL_02",
+      "part_a": "rear_powertrain",
+      "group_a": "RearTire",
+      "part_b": "chassis",
+      "group_b": "ChassisCore",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 40.0,
+      "verified_design_margin_mm": 105.0,
+      "check_extremes": [
+        "full_bump",
+        "hub_pivot_sweep"
+      ]
+    },
+    {
+      "id": "COL_03",
+      "part_a": "front_assembly",
+      "group_a": "FrontTire",
+      "part_b": "front_assembly",
+      "group_b": "FrontSwingarmPortal",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 18.0,
+      "verified_design_margin_mm": 25.0,
+      "check_extremes": [
+        "full_bump",
+        "hub_pivot_sweep"
+      ]
+    },
+    {
+      "id": "COL_04",
+      "part_a": "rear_powertrain",
+      "group_a": "RearTire",
+      "part_b": "rear_powertrain",
+      "group_b": "RearSwingarmPortal",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 18.0,
+      "verified_design_margin_mm": 25.0,
+      "check_extremes": [
+        "full_bump",
+        "hub_pivot_sweep"
+      ]
+    },
+    {
+      "id": "COL_05",
+      "part_a": "front_assembly",
+      "group_a": "FrontSwingarmPortal",
+      "part_b": "armor_aero",
+      "group_b": "NoseCowl",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat"
+      ],
+      "min_clearance_mm": 15.0,
+      "verified_design_margin_mm": 37.0,
+      "check_extremes": [
+        "full_bump"
+      ]
+    },
+    {
+      "id": "COL_06",
+      "part_a": "rear_powertrain",
+      "group_a": "RearTire",
+      "part_b": "rear_powertrain",
+      "group_b": "ThrusterPetals",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 30.0,
+      "verified_design_margin_mm": 47.1,
+      "check_extremes": [
+        "full_bump",
+        "hub_pivot_sweep",
+        "thruster_open"
+      ]
+    },
+    {
+      "id": "COL_07",
+      "part_a": "weapons",
+      "group_a": "CannonAssembly_LR",
+      "part_b": "armor_aero",
+      "group_b": "BayDoor_LR",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 10.0,
+      "verified_design_margin_mm": 15.0,
+      "check_extremes": [
+        "bay_door_sweep",
+        "cannon_rail_sweep",
+        "gimbal_pitch_up"
+      ]
+    },
+    {
+      "id": "COL_08",
+      "part_a": "weapons",
+      "group_a": "CannonAssembly_LR",
+      "part_b": "front_assembly",
+      "group_b": "FrontTire",
+      "applies_to_modes": [
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 10.0,
+      "verified_design_margin_mm": 13.6,
+      "check_extremes": [
+        "combat_steer_15deg",
+        "full_bump",
+        "gimbal_limits",
+        "hub_pivot_sweep"
+      ]
+    },
+    {
+      "id": "COL_09",
+      "part_a": "weapons",
+      "group_a": "GrapplePod",
+      "part_b": "armor_aero",
+      "group_b": "NoseCowlHatch",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 10.0,
+      "verified_design_margin_mm": 15.0,
+      "check_extremes": [
+        "dorsal_hatch_sweep",
+        "grapple_elevate"
+      ]
+    },
+    {
+      "id": "COL_10",
+      "part_a": "ergonomics",
+      "group_a": "SaddleChestAssembly",
+      "part_b": "armor_aero",
+      "group_b": "NoseCowl_Grapple_Handlebars",
+      "applies_to_modes": [
+        "pursuit",
+        "cruise"
+      ],
+      "min_clearance_mm": 30.0,
+      "verified_design_margin_mm": 53.0,
+      "check_extremes": [
+        "pursuit_saddle_22deg"
+      ]
+    },
+    {
+      "id": "COL_11",
+      "part_a": "front_assembly",
+      "group_a": "FrontTire",
+      "part_b": "armor_aero",
+      "group_b": "BayDoor_LR_and_NoseCowl",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit"
+      ],
+      "min_clearance_mm": 8.0,
+      "verified_design_margin_mm": 10.6,
+      "check_extremes": [
+        "max_steer",
+        "full_bump"
+      ]
+    },
+    {
+      "id": "COL_12",
+      "part_a": "rear_powertrain",
+      "group_a": "RearTire",
+      "part_b": "rear_powertrain",
+      "group_b": "RearShockLower",
+      "applies_to_modes": [
+        "crab_strafe",
+        "cruise",
+        "pursuit"
+      ],
+      "min_clearance_mm": 35.0,
+      "verified_design_margin_mm": 52.6,
+      "check_extremes": [
+        "hub_pivot_sweep",
+        "full_bump"
+      ]
+    },
+    {
+      "id": "COL_13",
+      "part_a": "armor_aero",
+      "group_a": "AeroFlap_LR",
+      "part_b": "ergonomics",
+      "group_b": "Saddle_and_RearTire",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 50.0,
+      "verified_design_margin_mm": 80.0,
+      "check_extremes": [
+        "airbrake_42deg",
+        "pursuit_flush"
+      ]
+    },
+    {
+      "id": "COL_14",
+      "part_a": "chassis",
+      "group_a": "BellyPan_and_Footpegs",
+      "part_b": "WORLD",
+      "group_b": "GroundPlane_y0",
+      "applies_to_modes": [
+        "cruise",
+        "pursuit",
+        "combat",
+        "crab_strafe"
+      ],
+      "min_clearance_mm": 20.0,
+      "verified_design_margin_mm": 80.0,
+      "check_extremes": [
+        "pursuit_drop",
+        "full_bump"
+      ]
+    }
+  ],
+  "easing_profiles": {
+    "hydraulic_heavy": {
+      "description": "Slow breakaway torque ramp (0..0.20) -> constant-velocity pressurized fluid flow (0.20..0.72) -> quartic damped hydraulic cushion settle (0.72..1.00). Strictly C1/C2 smooth, monotonic, zero overshoot.",
+      "params": {
+        "u1_breakaway_end": 0.2,
+        "u2_steady_end": 0.72,
+        "v_max_norm": 1.4492753623
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "overshoot_allowed": false,
+      "piecewise_formula": {
+        "segment_1": {
+          "domain": "[0.0, 0.20)",
+          "s": "u / 0.20",
+          "f_u": "v_max * 0.20 * (s^3 - 0.5 * s^4)"
+        },
+        "segment_2": {
+          "domain": "[0.20, 0.72]",
+          "f_u": "v_max * (0.10 + (u - 0.20))"
+        },
+        "segment_3": {
+          "domain": "(0.72, 1.0]",
+          "w": "(u - 0.72) / 0.28",
+          "f_u": "1.0 - 0.25 * v_max * 0.28 * (1.0 - w)^4"
+        }
+      },
+      "reference_samples": {
+        "0.00": 0.0,
+        "0.25": 0.2174,
+        "0.50": 0.5797,
+        "0.75": 0.9355,
+        "0.92": 0.9993,
+        "1.00": 1.0
+      }
+    },
+    "lead_screw_linear": {
+      "description": "Crisp CNC parabolic acceleration (0..0.10) -> uniform constant-RPM ball-screw travel (0.10..0.88) -> hard mechanical detent settle (0.88..1.00). Strictly monotonic, zero overshoot.",
+      "params": {
+        "u1_accel_end": 0.1,
+        "u2_steady_end": 0.88,
+        "v_max_norm": 1.1494252874
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "overshoot_allowed": false,
+      "piecewise_formula": {
+        "segment_1": {
+          "domain": "[0.0, 0.10)",
+          "s": "u / 0.10",
+          "f_u": "0.5 * v_max * 0.10 * s^2"
+        },
+        "segment_2": {
+          "domain": "[0.10, 0.88]",
+          "f_u": "v_max * (0.05 + (u - 0.10))"
+        },
+        "segment_3": {
+          "domain": "(0.88, 1.0]",
+          "w": "(u - 0.88) / 0.12",
+          "f_u": "1.0 - (1.0 / 3.0) * v_max * 0.12 * (1.0 - w)^3"
+        }
+      },
+      "reference_samples": {
+        "0.00": 0.0,
+        "0.25": 0.2299,
+        "0.50": 0.5172,
+        "0.75": 0.8046,
+        "0.92": 0.9864,
+        "1.00": 1.0
+      }
+    },
+    "servo_snappy": {
+      "description": "Fast direct-drive rotary swing reaching end-stop at u=0.84 followed by a tiny damped inward latch-rebound click (0.993 -> 1.000) strictly clamped within [0.0, 1.0] so hard mechanical stops are never penetrated.",
+      "params": {
+        "u_stop": 0.84,
+        "swing_exp_in": 1.5,
+        "swing_exp_out": 2.4,
+        "latch_rebound_amp": 0.014,
+        "latch_decay": 2.2
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "overshoot_allowed": false,
+      "piecewise_formula": {
+        "segment_1": {
+          "domain": "[0.0, 0.84]",
+          "s": "u / 0.84",
+          "f_u": "1.0 - (1.0 - s^1.5)^2.4"
+        },
+        "segment_2": {
+          "domain": "(0.84, 1.0]",
+          "w": "(u - 0.84) / 0.16",
+          "f_u": "1.0 - 0.014 * sin(pi * w) * exp(-2.2 * w)"
+        }
+      },
+      "reference_samples": {
+        "0.00": 0.0,
+        "0.25": 0.3464,
+        "0.50": 0.7713,
+        "0.75": 0.9884,
+        "0.92": 0.9953,
+        "1.00": 1.0
+      }
+    },
+    "lock_pin_snap": {
+      "description": "Rapid 40 ms electromagnetic shear-pin / detent latch snap: 15% magnetic flux buildup delay (6 ms) followed by steep quartic snap engagement (34 ms).",
+      "params": {
+        "nominal_duration_sec": 0.04,
+        "u_flux_delay": 0.15,
+        "snap_exponent": 4.0
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "overshoot_allowed": false,
+      "piecewise_formula": {
+        "segment_1": {
+          "domain": "[0.0, 0.15)",
+          "f_u": "0.0"
+        },
+        "segment_2": {
+          "domain": "[0.15, 1.0]",
+          "s": "(u - 0.15) / 0.85",
+          "f_u": "1.0 - (1.0 - s)^4"
+        }
+      },
+      "reference_samples": {
+        "0.00": 0.0,
+        "0.15": 0.0,
+        "0.25": 0.3939,
+        "0.50": 0.8803,
+        "0.75": 0.9925,
+        "1.00": 1.0
+      }
+    }
+  },
+  "mode_durations_sec": {
+    "cruise_to_pursuit": 2.2,
+    "pursuit_to_cruise": 2.2,
+    "cruise_to_combat": 2.4,
+    "combat_to_cruise": 2.4,
+    "cruise_to_crab_strafe": 2.8,
+    "crab_strafe_to_cruise": 2.8,
+    "pursuit_to_combat": 3.4,
+    "combat_to_pursuit": 3.4,
+    "pursuit_to_crab_strafe": 3.2,
+    "crab_strafe_to_pursuit": 3.2,
+    "combat_to_crab_strafe": 3.8,
+    "crab_strafe_to_combat": 3.8,
+    "sub_actions": {
+      "lock_pin_snap": 0.04,
+      "air_brake_deploy": 0.2,
+      "cannon_recoil_cycle": 0.22
+    }
+  },
+  "emissive_states": {
+    "threejs_intensity_scale_from_blender": 0.25,
+    "states": {
+      "locked_cruise": {
+        "description": "Nominal street/patrol locked state \u2014 crisp Bat-tech cyan diagnostic strips, steady headlight & tail blade.",
+        "MAT_EMISSIVE_CYAN": {
+          "rgb": [
+            0.06,
+            0.8,
+            1.0
+          ],
+          "intensity_blender": 5.5,
+          "intensity_threejs": 1.38,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_AMBER": {
+          "rgb": [
+            1.0,
+            0.54,
+            0.02
+          ],
+          "intensity_blender": 0.4,
+          "intensity_threejs": 0.1,
+          "pattern": "steady_dim"
+        },
+        "MAT_EMISSIVE_HEADLIGHT": {
+          "rgb": [
+            0.9,
+            0.96,
+            1.0
+          ],
+          "intensity_blender": 14.0,
+          "intensity_threejs": 3.5,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_TAIL": {
+          "rgb": [
+            1.0,
+            0.04,
+            0.02
+          ],
+          "intensity_blender": 6.5,
+          "intensity_threejs": 1.62,
+          "pattern": "steady"
+        }
+      },
+      "in_transit": {
+        "description": "Active mechanical transformation \u2014 locks disengaged, high-visibility 3.5 Hz amber interlock warning strobes.",
+        "MAT_EMISSIVE_CYAN": {
+          "rgb": [
+            0.06,
+            0.6,
+            0.85
+          ],
+          "intensity_blender": 1.8,
+          "intensity_threejs": 0.45,
+          "pattern": "sine_pulse",
+          "freq_hz": 1.2,
+          "min_scale": 0.45,
+          "max_scale": 1.3
+        },
+        "MAT_EMISSIVE_AMBER": {
+          "rgb": [
+            1.0,
+            0.52,
+            0.02
+          ],
+          "intensity_blender": 11.0,
+          "intensity_threejs": 2.75,
+          "pattern": "square_soft_pulse",
+          "freq_hz": 3.5,
+          "min_scale": 0.22,
+          "max_scale": 1.0
+        },
+        "MAT_EMISSIVE_HEADLIGHT": {
+          "rgb": [
+            0.92,
+            0.96,
+            1.0
+          ],
+          "intensity_blender": 12.0,
+          "intensity_threejs": 3.0,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_TAIL": {
+          "rgb": [
+            1.0,
+            0.14,
+            0.02
+          ],
+          "intensity_blender": 8.0,
+          "intensity_threejs": 2.0,
+          "pattern": "sine_pulse",
+          "freq_hz": 3.5,
+          "min_scale": 0.5,
+          "max_scale": 1.0
+        }
+      },
+      "locked_pursuit": {
+        "description": "High-speed low-drag Pursuit locked \u2014 bright ice-cyan telemetry, high-beam projector boost, throttle-coupled turbine amber glow.",
+        "MAT_EMISSIVE_CYAN": {
+          "rgb": [
+            0.04,
+            0.92,
+            1.0
+          ],
+          "intensity_blender": 10.5,
+          "intensity_threejs": 2.62,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_AMBER": {
+          "rgb": [
+            1.0,
+            0.36,
+            0.04
+          ],
+          "intensity_blender": 4.8,
+          "intensity_threejs": 1.2,
+          "pattern": "turbine_rpm_coupled",
+          "rpm_min_intensity_threejs": 0.65,
+          "rpm_max_intensity_threejs": 3.2
+        },
+        "MAT_EMISSIVE_HEADLIGHT": {
+          "rgb": [
+            0.95,
+            0.98,
+            1.0
+          ],
+          "intensity_blender": 20.0,
+          "intensity_threejs": 5.0,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_TAIL": {
+          "rgb": [
+            1.0,
+            0.03,
+            0.02
+          ],
+          "intensity_blender": 8.5,
+          "intensity_threejs": 2.12,
+          "pattern": "steady"
+        }
+      },
+      "locked_combat": {
+        "description": "Weapons deployed & armed \u2014 chassis diagnostic strips shift dynamically to tactical crimson-red, amber ordnance caution heartbeat.",
+        "MAT_EMISSIVE_CYAN": {
+          "rgb": [
+            0.95,
+            0.1,
+            0.08
+          ],
+          "intensity_blender": 8.0,
+          "intensity_threejs": 2.0,
+          "pattern": "steady",
+          "runtime_color_override_note": "Overrides MAT_EMISSIVE_CYAN emissive RGB to crimson-red to signify weapons armed."
+        },
+        "MAT_EMISSIVE_AMBER": {
+          "rgb": [
+            1.0,
+            0.28,
+            0.02
+          ],
+          "intensity_blender": 7.5,
+          "intensity_threejs": 1.88,
+          "pattern": "sine_pulse",
+          "freq_hz": 0.8,
+          "min_scale": 0.72,
+          "max_scale": 1.18
+        },
+        "MAT_EMISSIVE_HEADLIGHT": {
+          "rgb": [
+            0.86,
+            0.94,
+            1.0
+          ],
+          "intensity_blender": 11.0,
+          "intensity_threejs": 2.75,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_TAIL": {
+          "rgb": [
+            1.0,
+            0.02,
+            0.02
+          ],
+          "intensity_blender": 10.5,
+          "intensity_threejs": 2.62,
+          "pattern": "steady"
+        }
+      },
+      "locked_crab_strafe": {
+        "description": "90-degree lateral omni-drive locked \u2014 cyan-teal trunnion lock ring confirmation + double-strobe amber perimeter clearance beacons.",
+        "MAT_EMISSIVE_CYAN": {
+          "rgb": [
+            0.04,
+            1.0,
+            0.72
+          ],
+          "intensity_blender": 8.5,
+          "intensity_threejs": 2.12,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_AMBER": {
+          "rgb": [
+            1.0,
+            0.62,
+            0.04
+          ],
+          "intensity_blender": 6.5,
+          "intensity_threejs": 1.62,
+          "pattern": "double_strobe",
+          "freq_hz": 1.5,
+          "min_scale": 0.15,
+          "max_scale": 1.15
+        },
+        "MAT_EMISSIVE_HEADLIGHT": {
+          "rgb": [
+            0.9,
+            0.96,
+            1.0
+          ],
+          "intensity_blender": 10.0,
+          "intensity_threejs": 2.5,
+          "pattern": "steady"
+        },
+        "MAT_EMISSIVE_TAIL": {
+          "rgb": [
+            1.0,
+            0.06,
+            0.02
+          ],
+          "intensity_blender": 7.0,
+          "intensity_threejs": 1.75,
+          "pattern": "steady"
+        }
+      },
+      "braking": {
+        "description": "Dynamic braking overlay (blends over active mode when brake > 0.05; triggers emergency high-frequency flash + air-brake amber flare > 0.65 g).",
+        "is_overlay": true,
+        "MAT_EMISSIVE_CYAN": {
+          "rgb": null,
+          "inherit_active_mode": true,
+          "intensity_scale": 0.9,
+          "pattern": "inherit"
+        },
+        "MAT_EMISSIVE_AMBER": {
+          "rgb": [
+            1.0,
+            0.42,
+            0.02
+          ],
+          "intensity_blender": 9.0,
+          "intensity_threejs": 2.25,
+          "pattern": "air_brake_active_pulse",
+          "trigger_decel_g": 0.45,
+          "freq_hz": 5.0
+        },
+        "MAT_EMISSIVE_HEADLIGHT": {
+          "rgb": null,
+          "inherit_active_mode": true,
+          "intensity_scale": 1.0,
+          "pattern": "inherit"
+        },
+        "MAT_EMISSIVE_TAIL": {
+          "rgb": [
+            1.0,
+            0.02,
+            0.01
+          ],
+          "intensity_blender": 22.0,
+          "intensity_threejs": 5.5,
+          "pattern": "emergency_brake_flash",
+          "hard_brake_threshold_g": 0.65,
+          "freq_hz": 6.0,
+          "min_scale": 0.65,
+          "max_scale": 1.18
+        }
+      }
+    }
+  },
+  "camera_presets": {
+    "transition_damping_sec": 0.85,
+    "hero_orbit": {
+      "label": "Hero 3/4 Orbit",
+      "mode": "orbit",
+      "position_gltf": [
+        2.35,
+        1.32,
+        2.55
+      ],
+      "target_gltf": [
+        0.0,
+        0.48,
+        0.05
+      ],
+      "fov_deg": 38.0,
+      "orbit_constraints": {
+        "min_distance_m": 1.4,
+        "max_distance_m": 7.5,
+        "min_polar_deg": 12.0,
+        "max_polar_deg": 86.0
+      },
+      "aabb_clearance_mm": 2149.0,
+      "mode_affinity": [
+        "cruise"
+      ]
+    },
+    "low_wheel": {
+      "label": "Low Wheel & Hub-Pivot",
+      "mode": "orbit_focused",
+      "position_gltf": [
+        1.28,
+        0.56,
+        1.72
+      ],
+      "target_gltf": [
+        0.04,
+        0.48,
+        0.98
+      ],
+      "fov_deg": 36.0,
+      "orbit_constraints": {
+        "min_distance_m": 0.95,
+        "max_distance_m": 4.2,
+        "min_polar_deg": 18.0,
+        "max_polar_deg": 87.5
+      },
+      "aabb_clearance_mm": 829.0,
+      "mode_affinity": [
+        "crab_strafe"
+      ]
+    },
+    "chase_sim": {
+      "label": "Dynamic Chase Sim",
+      "mode": "chase_follow",
+      "position_gltf": [
+        0.0,
+        1.48,
+        -3.35
+      ],
+      "target_gltf": [
+        0.0,
+        0.62,
+        0.45
+      ],
+      "fov_deg": 48.0,
+      "dynamic_speed_fov_max_deg": 58.0,
+      "spring_stiffness": 6.5,
+      "spring_damping": 0.88,
+      "aabb_clearance_mm": 1889.0,
+      "mode_affinity": [
+        "pursuit",
+        "simulator"
+      ]
+    },
+    "cockpit_hud": {
+      "label": "Cockpit Visor HUD",
+      "mode": "vehicle_attached",
+      "position_gltf": [
+        0.0,
+        1.24,
+        -0.32
+      ],
+      "target_gltf": [
+        0.0,
+        0.72,
+        1.85
+      ],
+      "pursuit_tuck_position_offset_gltf": [
+        0.0,
+        -0.14,
+        0.16
+      ],
+      "fov_deg": 56.0,
+      "aabb_clearance_mm": 300.0,
+      "pursuit_aabb_clearance_mm": 215.0,
+      "mode_affinity": [
+        "pursuit",
+        "combat",
+        "simulator"
+      ]
+    },
+    "weapons_close": {
+      "label": "Weapons Bay & Gimbal",
+      "mode": "orbit_focused",
+      "position_gltf": [
+        1.12,
+        0.88,
+        1.46
+      ],
+      "target_gltf": [
+        0.18,
+        0.69,
+        0.72
+      ],
+      "fov_deg": 34.0,
+      "orbit_constraints": {
+        "min_distance_m": 0.85,
+        "max_distance_m": 3.8,
+        "min_polar_deg": 15.0,
+        "max_polar_deg": 84.0
+      },
+      "aabb_clearance_mm": 660.0,
+      "mode_affinity": [
+        "combat"
+      ]
+    }
+  },
+  "telemetry_channels": [
+    {
+      "id": "hydraulic_pressure_bar",
+      "label": "HYD MANIFOLD",
+      "unit": "bar",
+      "min": 180.0,
+      "max": 310.0,
+      "nominal": 185.0,
+      "warn_high": 295.0,
+      "precision": 0,
+      "formula": "base_bar(mode) + sum(abs(v_actuator_norm) * load_bar) + brake_spike_bar"
+    },
+    {
+      "id": "turbine_rpm",
+      "label": "TURBINE CORE",
+      "unit": "RPM",
+      "min": 0.0,
+      "max": 42000.0,
+      "nominal": 6500.0,
+      "warn_high": 38500.0,
+      "precision": 0,
+      "formula": "idle_rpm(mode) + throttle * (max_rpm(mode) - idle_rpm(mode))"
+    },
+    {
+      "id": "wheelbase_m",
+      "label": "WHEELBASE",
+      "unit": "m",
+      "min": 2.15,
+      "max": 2.33,
+      "nominal": 2.15,
+      "precision": 3,
+      "formula": "2.150 + spine_front_ext_m + spine_rear_ext_m"
+    },
+    {
+      "id": "ride_height_mm",
+      "label": "RIDE HEIGHT",
+      "unit": "mm",
+      "min": 55.0,
+      "max": 220.0,
+      "nominal": 190.0,
+      "warn_low": 75.0,
+      "precision": 0,
+      "formula": "190.0 - 1000.0 * (preload_drop_m + 0.5 * (front_bump_m + rear_bump_m))"
+    },
+    {
+      "id": "suspension_travel_front_mm",
+      "label": "SUSP FRONT",
+      "unit": "mm",
+      "min": -30.0,
+      "max": 135.0,
+      "nominal": 0.0,
+      "warn_high": 120.0,
+      "precision": 1,
+      "formula": "1000.0 * (preload_drop_m + front_dynamic_bump_m)"
+    },
+    {
+      "id": "suspension_travel_rear_mm",
+      "label": "SUSP REAR",
+      "unit": "mm",
+      "min": -30.0,
+      "max": 135.0,
+      "nominal": 0.0,
+      "warn_high": 120.0,
+      "precision": 1,
+      "formula": "1000.0 * (preload_drop_m + rear_dynamic_bump_m)"
+    },
+    {
+      "id": "lock_pin_status",
+      "label": "LOCK PINS",
+      "unit": "enum",
+      "states": [
+        "ALL_LOCKED",
+        "SPINE_UNLOCKED",
+        "HUB_PINS_OPEN",
+        "BAY_UNLOCKED",
+        "TRANSIT_ACTIVE"
+      ],
+      "sub_channels": [
+        "SPINE_LOCKS",
+        "HUB_SHEAR_PINS_F_R",
+        "BAY_DOOR_LATCHES",
+        "CANNON_CARRIAGE_LOCKS"
+      ]
+    },
+    {
+      "id": "active_interlock_badge",
+      "label": "INTERLOCK GATE",
+      "unit": "badge",
+      "severities": [
+        "CLEAR",
+        "HOLD",
+        "BLOCKED"
+      ],
+      "messages": {
+        "CLEAR": "INTERLOCK CLEAR \u2014 ALL PINS SEATED",
+        "HOLD_BAY_DOORS": "HOLD: BAY DOORS >= 85% BEFORE RAILS",
+        "HOLD_CANNONS_STOW": "HOLD: CANNONS 100% STOWED BEFORE DOORS",
+        "HOLD_SPINE_CRAB": "HOLD: SPINE +120mm & STEER 0 DEG BEFORE HUB PIVOT",
+        "HOLD_HUB_CENTER": "HOLD: HUBS 0 DEG LOCKED BEFORE SPINE RETRACT",
+        "BLOCKED_SPEED_CRAB": "BLOCKED: DECELERATE <= 2.0 M/S FOR CRAB-STRAFE"
+      }
+    },
+    {
+      "id": "vehicle_speed_kmh",
+      "label": "GROUND SPEED",
+      "unit": "km/h",
+      "min": 0.0,
+      "max": 320.0,
+      "nominal": 0.0,
+      "precision": 0,
+      "formula": "abs(wheel_omega_rad_s) * 0.39 * 3.6"
+    },
+    {
+      "id": "steering_angle_deg",
+      "label": "STEER LOCK",
+      "unit": "deg",
+      "min": -28.0,
+      "max": 28.0,
+      "nominal": 0.0,
+      "precision": 1
+    },
+    {
+      "id": "hub_pivot_angle_deg",
+      "label": "HUB PIVOT",
+      "unit": "deg",
+      "min": -90.0,
+      "max": 90.0,
+      "nominal": 0.0,
+      "precision": 1
+    },
+    {
+      "id": "air_brake_flap_deg",
+      "label": "AERO FLAP",
+      "unit": "deg",
+      "min": 0.0,
+      "max": 48.0,
+      "nominal": 8.0,
+      "precision": 0
+    }
+  ],
+  "audio_cues": {
+    "master_gain_db": -6.0,
+    "cues": {
+      "cue_lock_pin_release": {
+        "trigger_events": [
+          "transition_stage_0_unlock",
+          "crab_hub_shear_pin_retract"
+        ],
+        "duration_sec": 0.045,
+        "gain_db": -8.0,
+        "layers": [
+          {
+            "type": "oscillator",
+            "waveform": "triangle",
+            "freq_start_hz": 1850.0,
+            "freq_end_hz": 920.0,
+            "duration_sec": 0.018,
+            "env_attack_sec": 0.002,
+            "env_decay_sec": 0.016,
+            "gain": 0.55
+          },
+          {
+            "type": "noise_white",
+            "filter": "bandpass",
+            "freq_hz": 3200.0,
+            "q": 6.0,
+            "duration_sec": 0.014,
+            "env_attack_sec": 0.001,
+            "env_decay_sec": 0.013,
+            "gain": 0.45
+          }
+        ]
+      },
+      "cue_lock_pin_engage": {
+        "trigger_events": [
+          "transition_final_lock",
+          "crab_spine_detent_lock",
+          "crab_hub_shear_pin_engage"
+        ],
+        "duration_sec": 0.085,
+        "gain_db": -4.0,
+        "layers": [
+          {
+            "type": "oscillator",
+            "waveform": "sine",
+            "freq_start_hz": 115.0,
+            "freq_end_hz": 48.0,
+            "duration_sec": 0.065,
+            "env_attack_sec": 0.002,
+            "env_decay_sec": 0.063,
+            "gain": 0.8
+          },
+          {
+            "type": "oscillator",
+            "waveform": "square",
+            "freq_start_hz": 2400.0,
+            "freq_end_hz": 2360.0,
+            "filter": "bandpass",
+            "filter_freq_hz": 2400.0,
+            "q": 8.0,
+            "duration_sec": 0.055,
+            "env_attack_sec": 0.001,
+            "env_decay_sec": 0.054,
+            "gain": 0.3
+          },
+          {
+            "type": "noise_white",
+            "filter": "bandpass",
+            "freq_hz": 2800.0,
+            "q": 4.5,
+            "duration_sec": 0.014,
+            "env_attack_sec": 0.001,
+            "env_decay_sec": 0.013,
+            "gain": 0.65
+          }
+        ]
+      },
+      "cue_hydraulic_spine_pressurize": {
+        "trigger_events": [
+          "pursuit_spine_extend_start",
+          "pursuit_ride_height_saddle_start",
+          "crab_spine_extend_start",
+          "spine_retract_start"
+        ],
+        "duration_sec": 1.1,
+        "gain_db": -7.5,
+        "layers": [
+          {
+            "type": "noise_pink",
+            "filter": "bandpass",
+            "freq_start_hz": 620.0,
+            "freq_peak_hz": 1450.0,
+            "freq_end_hz": 480.0,
+            "q": 2.8,
+            "env_attack_sec": 0.14,
+            "env_release_sec": 0.28,
+            "gain": 0.6
+          },
+          {
+            "type": "oscillator",
+            "waveform": "sawtooth",
+            "freq_start_hz": 82.0,
+            "freq_peak_hz": 118.0,
+            "freq_end_hz": 74.0,
+            "filter": "lowpass",
+            "filter_freq_hz": 260.0,
+            "q": 1.4,
+            "env_attack_sec": 0.12,
+            "env_release_sec": 0.25,
+            "gain": 0.35
+          }
+        ]
+      },
+      "cue_servo_bay_door": {
+        "trigger_events": [
+          "combat_bay_doors_open_start",
+          "combat_bay_doors_close_start",
+          "thruster_iris_open_start",
+          "aero_flap_reposition"
+        ],
+        "duration_sec": 0.72,
+        "gain_db": -9.0,
+        "layers": [
+          {
+            "type": "oscillator",
+            "waveform": "sine",
+            "freq_start_hz": 340.0,
+            "freq_peak_hz": 980.0,
+            "freq_end_hz": 420.0,
+            "env_attack_sec": 0.06,
+            "env_release_sec": 0.12,
+            "gain": 0.48
+          },
+          {
+            "type": "oscillator",
+            "waveform": "triangle",
+            "freq_start_hz": 680.0,
+            "freq_peak_hz": 1960.0,
+            "freq_end_hz": 840.0,
+            "filter": "bandpass",
+            "filter_freq_hz": 1100.0,
+            "q": 2.2,
+            "env_attack_sec": 0.05,
+            "env_release_sec": 0.1,
+            "gain": 0.2
+          },
+          {
+            "type": "noise_white",
+            "delay_sec": 0.6,
+            "filter": "bandpass",
+            "freq_hz": 2650.0,
+            "q": 5.0,
+            "duration_sec": 0.022,
+            "gain": 0.38
+          }
+        ]
+      },
+      "cue_lead_screw_rail": {
+        "trigger_events": [
+          "combat_cannon_rails_extend_start",
+          "combat_cannon_rails_retract_start",
+          "combat_grapple_lift_start"
+        ],
+        "duration_sec": 1.15,
+        "gain_db": -8.5,
+        "layers": [
+          {
+            "type": "oscillator",
+            "waveform": "sawtooth",
+            "freq_start_hz": 460.0,
+            "freq_steady_hz": 640.0,
+            "freq_end_hz": 280.0,
+            "am_lfo_hz": 24.0,
+            "am_depth": 0.15,
+            "filter": "bandpass",
+            "filter_freq_hz": 950.0,
+            "q": 2.5,
+            "env_attack_sec": 0.08,
+            "env_release_sec": 0.12,
+            "gain": 0.42
+          },
+          {
+            "type": "noise_white",
+            "filter": "bandpass",
+            "freq_hz": 2100.0,
+            "q": 4.5,
+            "env_attack_sec": 0.08,
+            "env_release_sec": 0.12,
+            "gain": 0.24
+          }
+        ]
+      },
+      "cue_hub_harmonic_pivot": {
+        "trigger_events": [
+          "crab_hub_pivot_90_start",
+          "crab_hub_pivot_0_start"
+        ],
+        "duration_sec": 1.43,
+        "gain_db": -7.0,
+        "layers": [
+          {
+            "type": "oscillator",
+            "waveform": "sine",
+            "freq_start_hz": 145.0,
+            "freq_peak_hz": 260.0,
+            "freq_end_hz": 150.0,
+            "env_attack_sec": 0.22,
+            "env_release_sec": 0.32,
+            "gain": 0.5
+          },
+          {
+            "type": "oscillator",
+            "waveform": "triangle",
+            "freq_start_hz": 291.0,
+            "freq_peak_hz": 522.0,
+            "freq_end_hz": 300.0,
+            "env_attack_sec": 0.22,
+            "env_release_sec": 0.32,
+            "gain": 0.26
+          },
+          {
+            "type": "noise_pink",
+            "filter": "bandpass",
+            "freq_start_hz": 180.0,
+            "freq_peak_hz": 420.0,
+            "freq_end_hz": 210.0,
+            "q": 1.8,
+            "env_attack_sec": 0.18,
+            "env_release_sec": 0.3,
+            "gain": 0.4
+          }
+        ]
+      },
+      "cue_turbine_spool": {
+        "trigger_events": [
+          "continuous_powertrain_loop",
+          "pursuit_thruster_petals_open"
+        ],
+        "continuous": true,
+        "gain_db": -11.0,
+        "rpm_mapping": {
+          "rpm_min": 0.0,
+          "rpm_max": 42000.0,
+          "primary_osc_hz_formula": "220.0 + 0.052 * rpm",
+          "harmonic_osc_hz_formula": "1.503 * primary_hz",
+          "jet_noise_center_hz_formula": "140.0 + 0.018 * rpm",
+          "iris_open_roar_boost_db": 4.5
+        },
+        "layers": [
+          {
+            "type": "oscillator",
+            "waveform": "sine",
+            "gain": 0.38
+          },
+          {
+            "type": "oscillator",
+            "waveform": "triangle",
+            "gain": 0.18
+          },
+          {
+            "type": "noise_pink",
+            "filter": "bandpass",
+            "q": 1.1,
+            "gain": 0.46
+          }
+        ]
+      },
+      "cue_air_brake_whoosh": {
+        "trigger_events": [
+          "air_brake_deploy_gt_30deg"
+        ],
+        "duration_sec": 0.28,
+        "gain_db": -7.0,
+        "layers": [
+          {
+            "type": "noise_white",
+            "filter": "highpass",
+            "freq_start_hz": 1800.0,
+            "freq_end_hz": 420.0,
+            "q": 1.4,
+            "env_attack_sec": 0.02,
+            "env_release_sec": 0.24,
+            "gain": 0.65
+          },
+          {
+            "type": "oscillator",
+            "waveform": "sine",
+            "freq_start_hz": 520.0,
+            "freq_end_hz": 1100.0,
+            "duration_sec": 0.12,
+            "gain": 0.25
+          }
+        ]
+      },
+      "cue_cannon_recoil_test": {
+        "trigger_events": [
+          "combat_test_fire_cycle"
+        ],
+        "duration_sec": 0.22,
+        "gain_db": -5.0,
+        "layers": [
+          {
+            "type": "oscillator",
+            "waveform": "sine",
+            "freq_start_hz": 95.0,
+            "freq_end_hz": 36.0,
+            "duration_sec": 0.08,
+            "env_attack_sec": 0.002,
+            "env_decay_sec": 0.078,
+            "gain": 0.85
+          },
+          {
+            "type": "oscillator",
+            "waveform": "triangle",
+            "delay_sec": 0.075,
+            "freq_start_hz": 780.0,
+            "freq_end_hz": 520.0,
+            "duration_sec": 0.145,
+            "env_attack_sec": 0.006,
+            "env_decay_sec": 0.139,
+            "gain": 0.3
+          }
+        ]
+      }
+    }
+  }
+}

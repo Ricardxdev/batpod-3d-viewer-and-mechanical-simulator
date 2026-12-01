@@ -1,0 +1,10410 @@
+{
+  "part_id": "weapons",
+  "glb_file": "weapons.glb",
+  "glb_size_bytes": 1451396,
+  "object_count": 378,
+  "mesh_count": 77,
+  "unbatched_mesh_count": 362,
+  "total_verts": 42204,
+  "total_tris": 83240,
+  "aabb_gltf": {
+    "min": [
+      -0.3349,
+      0.612,
+      0.34
+    ],
+    "max": [
+      0.3349,
+      0.821,
+      0.638
+    ],
+    "size": [
+      0.6698,
+      0.209,
+      0.298
+    ],
+    "center": [
+      0.0,
+      0.7165,
+      0.489
+    ]
+  },
+  "joints": {
+    "JNT_WEAPONS_ATTACH": {
+      "world_pos_gltf": [
+        0.0,
+        0.46,
+        -0.0
+      ],
+      "parent": null,
+      "meta": {
+        "part": "weapons",
+        "type": "fixed_mount",
+        "axis": "[0.0, 0.0, 1.0]",
+        "min": 0.0,
+        "max": 0.0,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_RAIL_L": {
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.46
+      ],
+      "parent": "JNT_WEAPONS_ATTACH",
+      "meta": {
+        "part": "weapons",
+        "type": "prismatic",
+        "axis": "[0.0, 0.0, 1.0]",
+        "min": 0.0,
+        "max": 0.22,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.22, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_YAW_L": {
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.46
+      ],
+      "parent": "JNT_CANNON_RAIL_L",
+      "meta": {
+        "part": "weapons",
+        "type": "revolute",
+        "axis": "[0.0, 1.0, 0.0]",
+        "min": -6.0,
+        "max": 15.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_PITCH_L": {
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.46
+      ],
+      "parent": "JNT_CANNON_YAW_L",
+      "meta": {
+        "part": "weapons",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "min": -12.0,
+        "max": 12.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_RECOIL_L": {
+      "world_pos_gltf": [
+        0.28,
+        0.68,
+        0.54
+      ],
+      "parent": "JNT_CANNON_PITCH_L",
+      "meta": {
+        "part": "weapons",
+        "type": "prismatic",
+        "axis": "[0.0, 0.0, 1.0]",
+        "min": -0.055,
+        "max": 0.0,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_RAIL_R": {
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.46
+      ],
+      "parent": "JNT_WEAPONS_ATTACH",
+      "meta": {
+        "part": "weapons",
+        "type": "prismatic",
+        "axis": "[0.0, 0.0, 1.0]",
+        "min": 0.0,
+        "max": 0.22,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.22, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_YAW_R": {
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.46
+      ],
+      "parent": "JNT_CANNON_RAIL_R",
+      "meta": {
+        "part": "weapons",
+        "type": "revolute",
+        "axis": "[0.0, 1.0, 0.0]",
+        "min": -15.0,
+        "max": 6.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_PITCH_R": {
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.46
+      ],
+      "parent": "JNT_CANNON_YAW_R",
+      "meta": {
+        "part": "weapons",
+        "type": "revolute",
+        "axis": "[1.0, 0.0, 0.0]",
+        "min": -12.0,
+        "max": 12.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_CANNON_RECOIL_R": {
+      "world_pos_gltf": [
+        -0.28,
+        0.68,
+        0.54
+      ],
+      "parent": "JNT_CANNON_PITCH_R",
+      "meta": {
+        "part": "weapons",
+        "type": "prismatic",
+        "axis": "[0.0, 0.0, 1.0]",
+        "min": -0.055,
+        "max": 0.0,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_GRAPPLE_ELEVATE": {
+      "world_pos_gltf": [
+        0.0,
+        0.79,
+        0.42
+      ],
+      "parent": "JNT_WEAPONS_ATTACH",
+      "meta": {
+        "part": "weapons",
+        "type": "prismatic",
+        "axis": "[0.0, 1.0, 0.0]",
+        "min": 0.0,
+        "max": 0.085,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.085, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_OPTICS_SHROUD_L": {
+      "world_pos_gltf": [
+        0.055,
+        0.79,
+        0.42
+      ],
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "meta": {
+        "part": "weapons",
+        "type": "revolute",
+        "axis": "[0.0, 0.0, -1.0]",
+        "min": 0.0,
+        "max": 48.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 45.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_OPTICS_SHROUD_R": {
+      "world_pos_gltf": [
+        -0.055,
+        0.79,
+        0.42
+      ],
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "meta": {
+        "part": "weapons",
+        "type": "revolute",
+        "axis": "[0.0, 0.0, 1.0]",
+        "min": 0.0,
+        "max": 48.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 45.0, \"crab_strafe\": 0.0}"
+      }
+    },
+    "JNT_OPTICS_TURRET_YAW": {
+      "world_pos_gltf": [
+        0.0,
+        0.815,
+        0.42
+      ],
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "meta": {
+        "part": "weapons",
+        "type": "revolute",
+        "axis": "[0.0, 1.0, 0.0]",
+        "min": -45.0,
+        "max": 45.0,
+        "units": "deg",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.0, \"combat\": 0.0, \"crab_strafe\": 0.0}"
+      }
+    }
+  },
+  "datums": {
+    "DATUM_GRAPPLE_MOUNT": [
+      0.0,
+      0.79,
+      0.42
+    ],
+    "DATUM_WEAPON_BAY_MOUNT_L": [
+      0.28,
+      0.68,
+      0.46
+    ],
+    "DATUM_WEAPON_BAY_MOUNT_R": [
+      -0.28,
+      0.68,
+      0.46
+    ]
+  },
+  "meshes": [
+    {
+      "name": "GrappleWell_BotCrossbar_Front",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.055,
+          0.673,
+          0.438
+        ],
+        "max": [
+          0.055,
+          0.685,
+          0.447
+        ],
+        "size": [
+          0.11,
+          0.012,
+          0.009
+        ],
+        "center": [
+          0.0,
+          0.679,
+          0.4425
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_BotCrossbar_Rear",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.055,
+          0.673,
+          0.351
+        ],
+        "max": [
+          0.055,
+          0.685,
+          0.36
+        ],
+        "size": [
+          0.11,
+          0.012,
+          0.009
+        ],
+        "center": [
+          0.0,
+          0.679,
+          0.3555
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_BronzeNut",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.0096,
+          0.742,
+          0.3794
+        ],
+        "max": [
+          0.0096,
+          0.784,
+          0.3986
+        ],
+        "size": [
+          0.0192,
+          0.042,
+          0.0192
+        ],
+        "center": [
+          0.0,
+          0.763,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_ColumnTieBridge",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.056,
+          0.731,
+          0.382
+        ],
+        "max": [
+          0.056,
+          0.741,
+          0.396
+        ],
+        "size": [
+          0.112,
+          0.01,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.736,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_CornerCol_L_Front",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.055,
+          0.666,
+          0.4365
+        ],
+        "max": [
+          0.062,
+          0.784,
+          0.4475
+        ],
+        "size": [
+          0.007,
+          0.118,
+          0.011
+        ],
+        "center": [
+          0.0585,
+          0.725,
+          0.442
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_CornerCol_L_Rear",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.055,
+          0.666,
+          0.3505
+        ],
+        "max": [
+          0.062,
+          0.784,
+          0.3615
+        ],
+        "size": [
+          0.007,
+          0.118,
+          0.011
+        ],
+        "center": [
+          0.0585,
+          0.725,
+          0.356
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_CornerCol_R_Front",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.062,
+          0.666,
+          0.4365
+        ],
+        "max": [
+          -0.055,
+          0.784,
+          0.4475
+        ],
+        "size": [
+          0.007,
+          0.118,
+          0.011
+        ],
+        "center": [
+          -0.0585,
+          0.725,
+          0.442
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_CornerCol_R_Rear",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.062,
+          0.666,
+          0.3505
+        ],
+        "max": [
+          -0.055,
+          0.784,
+          0.3615
+        ],
+        "size": [
+          0.007,
+          0.118,
+          0.011
+        ],
+        "center": [
+          -0.0585,
+          0.725,
+          0.356
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_FloorFwd",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.057,
+          0.666,
+          0.401
+        ],
+        "max": [
+          0.057,
+          0.674,
+          0.448
+        ],
+        "size": [
+          0.114,
+          0.008,
+          0.047
+        ],
+        "center": [
+          0.0,
+          0.67,
+          0.4245
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_FloorRear",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.057,
+          0.666,
+          0.35
+        ],
+        "max": [
+          0.057,
+          0.674,
+          0.375
+        ],
+        "size": [
+          0.114,
+          0.008,
+          0.025
+        ],
+        "center": [
+          0.0,
+          0.67,
+          0.3625
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_FootBolt_L_0",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.08578,
+          0.65,
+          0.35461
+        ],
+        "max": [
+          0.09022,
+          0.6518,
+          0.35939
+        ],
+        "size": [
+          0.00445,
+          0.0018,
+          0.00477
+        ],
+        "center": [
+          0.088,
+          0.6509,
+          0.357
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_FootBolt_L_1",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.08578,
+          0.65,
+          0.36661
+        ],
+        "max": [
+          0.09022,
+          0.6518,
+          0.37139
+        ],
+        "size": [
+          0.00445,
+          0.0018,
+          0.00477
+        ],
+        "center": [
+          0.088,
+          0.6509,
+          0.369
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_FootBolt_R_0",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.09022,
+          0.65,
+          0.35461
+        ],
+        "max": [
+          -0.08578,
+          0.6518,
+          0.35939
+        ],
+        "size": [
+          0.00445,
+          0.0018,
+          0.00477
+        ],
+        "center": [
+          -0.088,
+          0.6509,
+          0.357
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_FootBolt_R_1",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.09022,
+          0.65,
+          0.36661
+        ],
+        "max": [
+          -0.08578,
+          0.6518,
+          0.37139
+        ],
+        "size": [
+          0.00445,
+          0.0018,
+          0.00477
+        ],
+        "center": [
+          -0.088,
+          0.6509,
+          0.369
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_GuideTube_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          0.0322,
+          0.646,
+          0.3823
+        ],
+        "max": [
+          0.0458,
+          0.784,
+          0.3957
+        ],
+        "size": [
+          0.0136,
+          0.138,
+          0.01339
+        ],
+        "center": [
+          0.039,
+          0.715,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_GuideTube_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          -0.0458,
+          0.646,
+          0.3823
+        ],
+        "max": [
+          -0.0322,
+          0.784,
+          0.3957
+        ],
+        "size": [
+          0.0136,
+          0.138,
+          0.01339
+        ],
+        "center": [
+          -0.039,
+          0.715,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_LowerSill_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0555,
+          0.674,
+          0.356
+        ],
+        "max": [
+          0.0615,
+          0.684,
+          0.442
+        ],
+        "size": [
+          0.006,
+          0.01,
+          0.086
+        ],
+        "center": [
+          0.0585,
+          0.679,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_LowerSill_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0615,
+          0.674,
+          0.356
+        ],
+        "max": [
+          -0.0555,
+          0.684,
+          0.442
+        ],
+        "size": [
+          0.006,
+          0.01,
+          0.086
+        ],
+        "center": [
+          -0.0585,
+          0.679,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_MotorBase",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 264,
+      "tris": 528,
+      "aabb_gltf": {
+        "min": [
+          -0.0112,
+          0.644,
+          0.37791
+        ],
+        "max": [
+          0.0112,
+          0.744,
+          0.40009
+        ],
+        "size": [
+          0.0224,
+          0.1,
+          0.02217
+        ],
+        "center": [
+          0.0,
+          0.694,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimBolt_L_0",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05662,
+          0.7862,
+          0.35998
+        ],
+        "max": [
+          0.06038,
+          0.7876,
+          0.36402
+        ],
+        "size": [
+          0.00376,
+          0.0014,
+          0.00403
+        ],
+        "center": [
+          0.0585,
+          0.7869,
+          0.362
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimBolt_L_1",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05662,
+          0.7862,
+          0.39698
+        ],
+        "max": [
+          0.06038,
+          0.7876,
+          0.40102
+        ],
+        "size": [
+          0.00376,
+          0.0014,
+          0.00403
+        ],
+        "center": [
+          0.0585,
+          0.7869,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimBolt_L_2",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05662,
+          0.7862,
+          0.43398
+        ],
+        "max": [
+          0.06038,
+          0.7876,
+          0.43802
+        ],
+        "size": [
+          0.00376,
+          0.0014,
+          0.00403
+        ],
+        "center": [
+          0.0585,
+          0.7869,
+          0.436
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimBolt_R_0",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.06038,
+          0.7862,
+          0.35998
+        ],
+        "max": [
+          -0.05662,
+          0.7876,
+          0.36402
+        ],
+        "size": [
+          0.00376,
+          0.0014,
+          0.00403
+        ],
+        "center": [
+          -0.0585,
+          0.7869,
+          0.362
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimBolt_R_1",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.06038,
+          0.7862,
+          0.39698
+        ],
+        "max": [
+          -0.05662,
+          0.7876,
+          0.40102
+        ],
+        "size": [
+          0.00376,
+          0.0014,
+          0.00403
+        ],
+        "center": [
+          -0.0585,
+          0.7869,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimBolt_R_2",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.06038,
+          0.7862,
+          0.43398
+        ],
+        "max": [
+          -0.05662,
+          0.7876,
+          0.43802
+        ],
+        "size": [
+          0.00376,
+          0.0014,
+          0.00403
+        ],
+        "center": [
+          -0.0585,
+          0.7869,
+          0.436
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimFlange_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.055,
+          0.77975,
+          0.349
+        ],
+        "max": [
+          0.062,
+          0.78625,
+          0.449
+        ],
+        "size": [
+          0.007,
+          0.0065,
+          0.1
+        ],
+        "center": [
+          0.0585,
+          0.783,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_RimFlange_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.062,
+          0.77975,
+          0.349
+        ],
+        "max": [
+          -0.055,
+          0.78625,
+          0.449
+        ],
+        "size": [
+          0.007,
+          0.0065,
+          0.1
+        ],
+        "center": [
+          -0.0585,
+          0.783,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SideTruss_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 140,
+      "tris": 276,
+      "aabb_gltf": {
+        "min": [
+          0.05584,
+          0.67632,
+          0.35785
+        ],
+        "max": [
+          0.06116,
+          0.77968,
+          0.44015
+        ],
+        "size": [
+          0.00533,
+          0.10336,
+          0.0823
+        ],
+        "center": [
+          0.0585,
+          0.728,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SideTruss_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 140,
+      "tris": 276,
+      "aabb_gltf": {
+        "min": [
+          -0.06116,
+          0.67632,
+          0.35785
+        ],
+        "max": [
+          -0.05584,
+          0.77968,
+          0.44015
+        ],
+        "size": [
+          0.00533,
+          0.10336,
+          0.0823
+        ],
+        "center": [
+          -0.0585,
+          0.728,
+          0.399
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_StopCrossbar_Front",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.055,
+          0.742,
+          0.438
+        ],
+        "max": [
+          0.055,
+          0.749,
+          0.447
+        ],
+        "size": [
+          0.11,
+          0.007,
+          0.009
+        ],
+        "center": [
+          0.0,
+          0.7455,
+          0.4425
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_StopCrossbar_Rear",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.055,
+          0.742,
+          0.351
+        ],
+        "max": [
+          0.055,
+          0.749,
+          0.36
+        ],
+        "size": [
+          0.11,
+          0.007,
+          0.009
+        ],
+        "center": [
+          0.0,
+          0.7455,
+          0.3555
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SumpBulkhead_Front",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.057,
+          0.642,
+          0.4
+        ],
+        "max": [
+          0.057,
+          0.672,
+          0.405
+        ],
+        "size": [
+          0.114,
+          0.03,
+          0.005
+        ],
+        "center": [
+          0.0,
+          0.657,
+          0.4025
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SumpBulkhead_Rear",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.057,
+          0.642,
+          0.373
+        ],
+        "max": [
+          0.057,
+          0.672,
+          0.378
+        ],
+        "size": [
+          0.114,
+          0.03,
+          0.005
+        ],
+        "center": [
+          0.0,
+          0.657,
+          0.3755
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SumpFloor",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.057,
+          0.64,
+          0.375
+        ],
+        "max": [
+          0.057,
+          0.648,
+          0.403
+        ],
+        "size": [
+          0.114,
+          0.008,
+          0.028
+        ],
+        "center": [
+          0.0,
+          0.644,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SupportArm_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.054,
+          0.666,
+          0.352
+        ],
+        "max": [
+          0.086,
+          0.678,
+          0.374
+        ],
+        "size": [
+          0.032,
+          0.012,
+          0.022
+        ],
+        "center": [
+          0.07,
+          0.672,
+          0.363
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SupportArm_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.086,
+          0.666,
+          0.352
+        ],
+        "max": [
+          -0.054,
+          0.678,
+          0.374
+        ],
+        "size": [
+          0.032,
+          0.012,
+          0.022
+        ],
+        "center": [
+          -0.07,
+          0.672,
+          0.363
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SupportFoot_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.068,
+          0.642,
+          0.351
+        ],
+        "max": [
+          0.092,
+          0.65,
+          0.375
+        ],
+        "size": [
+          0.024,
+          0.008,
+          0.024
+        ],
+        "center": [
+          0.08,
+          0.646,
+          0.363
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SupportFoot_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.092,
+          0.642,
+          0.351
+        ],
+        "max": [
+          -0.068,
+          0.65,
+          0.375
+        ],
+        "size": [
+          0.024,
+          0.008,
+          0.024
+        ],
+        "center": [
+          -0.08,
+          0.646,
+          0.363
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SupportLeg_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.072,
+          0.642,
+          0.352
+        ],
+        "max": [
+          0.086,
+          0.676,
+          0.374
+        ],
+        "size": [
+          0.014,
+          0.034,
+          0.022
+        ],
+        "center": [
+          0.079,
+          0.659,
+          0.363
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_SupportLeg_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.086,
+          0.642,
+          0.352
+        ],
+        "max": [
+          -0.072,
+          0.676,
+          0.374
+        ],
+        "size": [
+          0.014,
+          0.034,
+          0.022
+        ],
+        "center": [
+          -0.079,
+          0.659,
+          0.363
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_UpperCollar_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          0.0314,
+          0.75,
+          0.38152
+        ],
+        "max": [
+          0.0466,
+          0.784,
+          0.39648
+        ],
+        "size": [
+          0.0152,
+          0.034,
+          0.01497
+        ],
+        "center": [
+          0.039,
+          0.767,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleWell_UpperCollar_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          -0.0466,
+          0.75,
+          0.38152
+        ],
+        "max": [
+          -0.0314,
+          0.784,
+          0.39648
+        ],
+        "size": [
+          0.0152,
+          0.034,
+          0.01497
+        ],
+        "center": [
+          -0.039,
+          0.767,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "Guideway_BaseBed_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.253,
+          0.612,
+          0.34
+        ],
+        "max": [
+          0.307,
+          0.6155,
+          0.638
+        ],
+        "size": [
+          0.054,
+          0.0035,
+          0.298
+        ],
+        "center": [
+          0.28,
+          0.61375,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "Guideway_BaseBed_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.307,
+          0.612,
+          0.34
+        ],
+        "max": [
+          -0.253,
+          0.6155,
+          0.638
+        ],
+        "size": [
+          0.054,
+          0.0035,
+          0.298
+        ],
+        "center": [
+          -0.28,
+          0.61375,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Bumper_In_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.2658,
+          0.6198,
+          0.622
+        ],
+        "max": [
+          0.2722,
+          0.6262,
+          0.626
+        ],
+        "size": [
+          0.0064,
+          0.0064,
+          0.004
+        ],
+        "center": [
+          0.269,
+          0.623,
+          0.624
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Bumper_In_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.2722,
+          0.6198,
+          0.622
+        ],
+        "max": [
+          -0.2658,
+          0.6262,
+          0.626
+        ],
+        "size": [
+          0.0064,
+          0.0064,
+          0.004
+        ],
+        "center": [
+          -0.269,
+          0.623,
+          0.624
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Bumper_Out_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.2878,
+          0.6198,
+          0.622
+        ],
+        "max": [
+          0.2942,
+          0.6262,
+          0.626
+        ],
+        "size": [
+          0.0064,
+          0.0064,
+          0.004
+        ],
+        "center": [
+          0.291,
+          0.623,
+          0.624
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Bumper_Out_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.2942,
+          0.6198,
+          0.622
+        ],
+        "max": [
+          -0.2878,
+          0.6262,
+          0.626
+        ],
+        "size": [
+          0.0064,
+          0.0064,
+          0.004
+        ],
+        "center": [
+          -0.291,
+          0.623,
+          0.624
+        ]
+      }
+    },
+    {
+      "name": "Guideway_FrontBolt_Out_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.308,
+          0.61894,
+          0.62925
+        ],
+        "max": [
+          0.3098,
+          0.62406,
+          0.63475
+        ],
+        "size": [
+          0.0018,
+          0.00512,
+          0.0055
+        ],
+        "center": [
+          0.3089,
+          0.6215,
+          0.632
+        ]
+      }
+    },
+    {
+      "name": "Guideway_FrontBolt_Out_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3098,
+          0.61894,
+          0.62925
+        ],
+        "max": [
+          -0.308,
+          0.62406,
+          0.63475
+        ],
+        "size": [
+          0.0018,
+          0.00512,
+          0.0055
+        ],
+        "center": [
+          -0.3089,
+          0.6215,
+          0.632
+        ]
+      }
+    },
+    {
+      "name": "Guideway_FrontPillow_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.252,
+          0.612,
+          0.626
+        ],
+        "max": [
+          0.308,
+          0.6305,
+          0.638
+        ],
+        "size": [
+          0.056,
+          0.0185,
+          0.012
+        ],
+        "center": [
+          0.28,
+          0.62125,
+          0.632
+        ]
+      }
+    },
+    {
+      "name": "Guideway_FrontPillow_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.308,
+          0.612,
+          0.626
+        ],
+        "max": [
+          -0.252,
+          0.6305,
+          0.638
+        ],
+        "size": [
+          0.056,
+          0.0185,
+          0.012
+        ],
+        "center": [
+          -0.28,
+          0.62125,
+          0.632
+        ]
+      }
+    },
+    {
+      "name": "Guideway_FrontWearPad_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.258,
+          0.6305,
+          0.627
+        ],
+        "max": [
+          0.302,
+          0.6328,
+          0.637
+        ],
+        "size": [
+          0.044,
+          0.0023,
+          0.01
+        ],
+        "center": [
+          0.28,
+          0.63165,
+          0.632
+        ]
+      }
+    },
+    {
+      "name": "Guideway_FrontWearPad_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.302,
+          0.6305,
+          0.627
+        ],
+        "max": [
+          -0.258,
+          0.6328,
+          0.637
+        ],
+        "size": [
+          0.044,
+          0.0023,
+          0.01
+        ],
+        "center": [
+          -0.28,
+          0.63165,
+          0.632
+        ]
+      }
+    },
+    {
+      "name": "Guideway_LeadScrew_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 2784,
+      "tris": 5564,
+      "aabb_gltf": {
+        "min": [
+          0.275,
+          0.6185,
+          0.342
+        ],
+        "max": [
+          0.285,
+          0.6285,
+          0.63
+        ],
+        "size": [
+          0.01,
+          0.01,
+          0.288
+        ],
+        "center": [
+          0.28,
+          0.6235,
+          0.486
+        ]
+      }
+    },
+    {
+      "name": "Guideway_LeadScrew_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 2784,
+      "tris": 5564,
+      "aabb_gltf": {
+        "min": [
+          -0.285,
+          0.6185,
+          0.342
+        ],
+        "max": [
+          -0.275,
+          0.6285,
+          0.63
+        ],
+        "size": [
+          0.01,
+          0.01,
+          0.288
+        ],
+        "center": [
+          -0.28,
+          0.6235,
+          0.486
+        ]
+      }
+    },
+    {
+      "name": "Guideway_LinearShaft_In_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2591,
+          0.6211,
+          0.344
+        ],
+        "max": [
+          0.2659,
+          0.6279,
+          0.628
+        ],
+        "size": [
+          0.0068,
+          0.0068,
+          0.284
+        ],
+        "center": [
+          0.2625,
+          0.6245,
+          0.486
+        ]
+      }
+    },
+    {
+      "name": "Guideway_LinearShaft_In_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2659,
+          0.6211,
+          0.344
+        ],
+        "max": [
+          -0.2591,
+          0.6279,
+          0.628
+        ],
+        "size": [
+          0.0068,
+          0.0068,
+          0.284
+        ],
+        "center": [
+          -0.2625,
+          0.6245,
+          0.486
+        ]
+      }
+    },
+    {
+      "name": "Guideway_LinearShaft_Out_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2941,
+          0.6211,
+          0.344
+        ],
+        "max": [
+          0.3009,
+          0.6279,
+          0.628
+        ],
+        "size": [
+          0.0068,
+          0.0068,
+          0.284
+        ],
+        "center": [
+          0.2975,
+          0.6245,
+          0.486
+        ]
+      }
+    },
+    {
+      "name": "Guideway_LinearShaft_Out_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.3009,
+          0.6211,
+          0.344
+        ],
+        "max": [
+          -0.2941,
+          0.6279,
+          0.628
+        ],
+        "size": [
+          0.0068,
+          0.0068,
+          0.284
+        ],
+        "center": [
+          -0.2975,
+          0.6245,
+          0.486
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_652_408_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.244,
+          0.64842,
+          0.40416
+        ],
+        "max": [
+          0.2464,
+          0.65558,
+          0.41184
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          0.2452,
+          0.652,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_652_408_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2464,
+          0.64842,
+          0.40416
+        ],
+        "max": [
+          -0.244,
+          0.65558,
+          0.41184
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          -0.2452,
+          0.652,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_652_506_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.244,
+          0.64842,
+          0.50216
+        ],
+        "max": [
+          0.2464,
+          0.65558,
+          0.50984
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          0.2452,
+          0.652,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_652_506_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2464,
+          0.64842,
+          0.50216
+        ],
+        "max": [
+          -0.244,
+          0.65558,
+          0.50984
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          -0.2452,
+          0.652,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_692_408_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.244,
+          0.68842,
+          0.40416
+        ],
+        "max": [
+          0.2464,
+          0.69558,
+          0.41184
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          0.2452,
+          0.692,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_692_408_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2464,
+          0.68842,
+          0.40416
+        ],
+        "max": [
+          -0.244,
+          0.69558,
+          0.41184
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          -0.2452,
+          0.692,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_692_506_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.244,
+          0.68842,
+          0.50216
+        ],
+        "max": [
+          0.2464,
+          0.69558,
+          0.50984
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          0.2452,
+          0.692,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountBolt_692_506_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2464,
+          0.68842,
+          0.50216
+        ],
+        "max": [
+          -0.244,
+          0.69558,
+          0.50984
+        ],
+        "size": [
+          0.0024,
+          0.00717,
+          0.00769
+        ],
+        "center": [
+          -0.2452,
+          0.692,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountFlange_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.235,
+          0.614,
+          0.384
+        ],
+        "max": [
+          0.244,
+          0.7,
+          0.526
+        ],
+        "size": [
+          0.009,
+          0.086,
+          0.142
+        ],
+        "center": [
+          0.2395,
+          0.657,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountFlange_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.244,
+          0.614,
+          0.384
+        ],
+        "max": [
+          -0.235,
+          0.7,
+          0.526
+        ],
+        "size": [
+          0.009,
+          0.086,
+          0.142
+        ],
+        "center": [
+          -0.2395,
+          0.657,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountGusset_Front_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.243,
+          0.615,
+          0.51
+        ],
+        "max": [
+          0.254,
+          0.629,
+          0.522
+        ],
+        "size": [
+          0.011,
+          0.014,
+          0.012
+        ],
+        "center": [
+          0.2485,
+          0.622,
+          0.516
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountGusset_Front_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.254,
+          0.615,
+          0.51
+        ],
+        "max": [
+          -0.243,
+          0.629,
+          0.522
+        ],
+        "size": [
+          0.011,
+          0.014,
+          0.012
+        ],
+        "center": [
+          -0.2485,
+          0.622,
+          0.516
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountGusset_Rear_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.243,
+          0.615,
+          0.388
+        ],
+        "max": [
+          0.254,
+          0.629,
+          0.4
+        ],
+        "size": [
+          0.011,
+          0.014,
+          0.012
+        ],
+        "center": [
+          0.2485,
+          0.622,
+          0.394
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountGusset_Rear_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.254,
+          0.615,
+          0.388
+        ],
+        "max": [
+          -0.243,
+          0.629,
+          0.4
+        ],
+        "size": [
+          0.011,
+          0.014,
+          0.012
+        ],
+        "center": [
+          -0.2485,
+          0.622,
+          0.394
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountShelf_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.2355,
+          0.612,
+          0.384
+        ],
+        "max": [
+          0.2575,
+          0.6195,
+          0.526
+        ],
+        "size": [
+          0.022,
+          0.0075,
+          0.142
+        ],
+        "center": [
+          0.2465,
+          0.61575,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Guideway_MountShelf_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.2575,
+          0.612,
+          0.384
+        ],
+        "max": [
+          -0.2355,
+          0.6195,
+          0.526
+        ],
+        "size": [
+          0.022,
+          0.0075,
+          0.142
+        ],
+        "center": [
+          -0.2465,
+          0.61575,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RearBolt_Out_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.308,
+          0.61894,
+          0.34175
+        ],
+        "max": [
+          0.3098,
+          0.62406,
+          0.34725
+        ],
+        "size": [
+          0.0018,
+          0.00512,
+          0.0055
+        ],
+        "center": [
+          0.3089,
+          0.6215,
+          0.3445
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RearBolt_Out_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3098,
+          0.61894,
+          0.34175
+        ],
+        "max": [
+          -0.308,
+          0.62406,
+          0.34725
+        ],
+        "size": [
+          0.0018,
+          0.00512,
+          0.0055
+        ],
+        "center": [
+          -0.3089,
+          0.6215,
+          0.3445
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RearPillow_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.252,
+          0.612,
+          0.34
+        ],
+        "max": [
+          0.308,
+          0.631,
+          0.349
+        ],
+        "size": [
+          0.056,
+          0.019,
+          0.009
+        ],
+        "center": [
+          0.28,
+          0.6215,
+          0.3445
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RearPillow_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.308,
+          0.612,
+          0.34
+        ],
+        "max": [
+          -0.252,
+          0.631,
+          0.349
+        ],
+        "size": [
+          0.056,
+          0.019,
+          0.009
+        ],
+        "center": [
+          -0.28,
+          0.6215,
+          0.3445
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RecoilBossSocket_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.235,
+          0.6595,
+          0.4395
+        ],
+        "max": [
+          0.246,
+          0.7005,
+          0.4805
+        ],
+        "size": [
+          0.011,
+          0.041,
+          0.041
+        ],
+        "center": [
+          0.2405,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RecoilBossSocket_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.246,
+          0.6595,
+          0.4395
+        ],
+        "max": [
+          -0.235,
+          0.7005,
+          0.4805
+        ],
+        "size": [
+          0.011,
+          0.041,
+          0.041
+        ],
+        "center": [
+          -0.2405,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_0_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.30855,
+          0.612,
+          0.36425
+        ],
+        "max": [
+          0.31305,
+          0.622,
+          0.37175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          0.3108,
+          0.617,
+          0.368
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_0_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31305,
+          0.612,
+          0.36425
+        ],
+        "max": [
+          -0.30855,
+          0.622,
+          0.37175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          -0.3108,
+          0.617,
+          0.368
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_1_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.30855,
+          0.612,
+          0.41425
+        ],
+        "max": [
+          0.31305,
+          0.622,
+          0.42175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          0.3108,
+          0.617,
+          0.418
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_1_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31305,
+          0.612,
+          0.41425
+        ],
+        "max": [
+          -0.30855,
+          0.622,
+          0.42175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          -0.3108,
+          0.617,
+          0.418
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_2_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.30855,
+          0.612,
+          0.46425
+        ],
+        "max": [
+          0.31305,
+          0.622,
+          0.47175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          0.3108,
+          0.617,
+          0.468
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_2_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31305,
+          0.612,
+          0.46425
+        ],
+        "max": [
+          -0.30855,
+          0.622,
+          0.47175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          -0.3108,
+          0.617,
+          0.468
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_3_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.30855,
+          0.612,
+          0.51425
+        ],
+        "max": [
+          0.31305,
+          0.622,
+          0.52175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          0.3108,
+          0.617,
+          0.518
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_3_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31305,
+          0.612,
+          0.51425
+        ],
+        "max": [
+          -0.30855,
+          0.622,
+          0.52175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          -0.3108,
+          0.617,
+          0.518
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_4_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.30855,
+          0.612,
+          0.56425
+        ],
+        "max": [
+          0.31305,
+          0.622,
+          0.57175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          0.3108,
+          0.617,
+          0.568
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_4_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31305,
+          0.612,
+          0.56425
+        ],
+        "max": [
+          -0.30855,
+          0.622,
+          0.57175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          -0.3108,
+          0.617,
+          0.568
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_5_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.30855,
+          0.612,
+          0.60425
+        ],
+        "max": [
+          0.31305,
+          0.622,
+          0.61175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          0.3108,
+          0.617,
+          0.608
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Rib_5_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31305,
+          0.612,
+          0.60425
+        ],
+        "max": [
+          -0.30855,
+          0.622,
+          0.61175
+        ],
+        "size": [
+          0.0045,
+          0.01,
+          0.0075
+        ],
+        "center": [
+          -0.3108,
+          0.617,
+          0.608
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_0_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3126,
+          0.61529,
+          0.36616
+        ],
+        "max": [
+          0.314,
+          0.61871,
+          0.36984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          0.3133,
+          0.617,
+          0.368
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_0_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.61529,
+          0.36616
+        ],
+        "max": [
+          -0.3126,
+          0.61871,
+          0.36984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          -0.3133,
+          0.617,
+          0.368
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_1_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3126,
+          0.61529,
+          0.41616
+        ],
+        "max": [
+          0.314,
+          0.61871,
+          0.41984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          0.3133,
+          0.617,
+          0.418
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_1_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.61529,
+          0.41616
+        ],
+        "max": [
+          -0.3126,
+          0.61871,
+          0.41984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          -0.3133,
+          0.617,
+          0.418
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_2_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3126,
+          0.61529,
+          0.46616
+        ],
+        "max": [
+          0.314,
+          0.61871,
+          0.46984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          0.3133,
+          0.617,
+          0.468
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_2_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.61529,
+          0.46616
+        ],
+        "max": [
+          -0.3126,
+          0.61871,
+          0.46984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          -0.3133,
+          0.617,
+          0.468
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_3_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3126,
+          0.61529,
+          0.51616
+        ],
+        "max": [
+          0.314,
+          0.61871,
+          0.51984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          0.3133,
+          0.617,
+          0.518
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_3_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.61529,
+          0.51616
+        ],
+        "max": [
+          -0.3126,
+          0.61871,
+          0.51984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          -0.3133,
+          0.617,
+          0.518
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_4_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3126,
+          0.61529,
+          0.56616
+        ],
+        "max": [
+          0.314,
+          0.61871,
+          0.56984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          0.3133,
+          0.617,
+          0.568
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_4_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.61529,
+          0.56616
+        ],
+        "max": [
+          -0.3126,
+          0.61871,
+          0.56984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          -0.3133,
+          0.617,
+          0.568
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_5_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3126,
+          0.61529,
+          0.60616
+        ],
+        "max": [
+          0.314,
+          0.61871,
+          0.60984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          0.3133,
+          0.617,
+          0.608
+        ]
+      }
+    },
+    {
+      "name": "Guideway_RibBolt_5_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.61529,
+          0.60616
+        ],
+        "max": [
+          -0.3126,
+          0.61871,
+          0.60984
+        ],
+        "size": [
+          0.0014,
+          0.00342,
+          0.00367
+        ],
+        "center": [
+          -0.3133,
+          0.617,
+          0.608
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Wall_In_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.2505,
+          0.612,
+          0.342
+        ],
+        "max": [
+          0.2545,
+          0.621,
+          0.636
+        ],
+        "size": [
+          0.004,
+          0.009,
+          0.294
+        ],
+        "center": [
+          0.2525,
+          0.6165,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Wall_In_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.2545,
+          0.612,
+          0.342
+        ],
+        "max": [
+          -0.2505,
+          0.621,
+          0.636
+        ],
+        "size": [
+          0.004,
+          0.009,
+          0.294
+        ],
+        "center": [
+          -0.2525,
+          0.6165,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Wall_Out_L",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.3055,
+          0.612,
+          0.342
+        ],
+        "max": [
+          0.3095,
+          0.621,
+          0.636
+        ],
+        "size": [
+          0.004,
+          0.009,
+          0.294
+        ],
+        "center": [
+          0.3075,
+          0.6165,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "Guideway_Wall_Out_R",
+      "parent": "JNT_WEAPONS_ATTACH",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.3095,
+          0.612,
+          0.342
+        ],
+        "max": [
+          -0.3055,
+          0.621,
+          0.636
+        ],
+        "size": [
+          0.004,
+          0.009,
+          0.294
+        ],
+        "center": [
+          -0.3075,
+          0.6165,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_LowerCase_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.277,
+          0.644,
+          0.346
+        ],
+        "max": [
+          0.333,
+          0.688,
+          0.375
+        ],
+        "size": [
+          0.056,
+          0.044,
+          0.029
+        ],
+        "center": [
+          0.305,
+          0.666,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_SideRib_0_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.33225,
+          0.6541,
+          0.3495
+        ],
+        "max": [
+          0.33475,
+          0.6579,
+          0.3715
+        ],
+        "size": [
+          0.0025,
+          0.0038,
+          0.022
+        ],
+        "center": [
+          0.3335,
+          0.656,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_SideRib_1_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.33225,
+          0.6661,
+          0.3495
+        ],
+        "max": [
+          0.33475,
+          0.6699,
+          0.3715
+        ],
+        "size": [
+          0.0025,
+          0.0038,
+          0.022
+        ],
+        "center": [
+          0.3335,
+          0.668,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_SideRib_2_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.33225,
+          0.6781,
+          0.3495
+        ],
+        "max": [
+          0.33475,
+          0.6819,
+          0.3715
+        ],
+        "size": [
+          0.0025,
+          0.0038,
+          0.022
+        ],
+        "center": [
+          0.3335,
+          0.68,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_StatusLED_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.3275,
+          0.6934,
+          0.3525
+        ],
+        "max": [
+          0.3295,
+          0.6966,
+          0.3685
+        ],
+        "size": [
+          0.002,
+          0.0032,
+          0.016
+        ],
+        "center": [
+          0.3285,
+          0.695,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_StealthCrown_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.282,
+          0.686,
+          0.34834
+        ],
+        "max": [
+          0.328,
+          0.702,
+          0.37266
+        ],
+        "size": [
+          0.046,
+          0.016,
+          0.02432
+        ],
+        "center": [
+          0.305,
+          0.694,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_TopLatch_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.291,
+          0.7013,
+          0.353
+        ],
+        "max": [
+          0.319,
+          0.7051,
+          0.368
+        ],
+        "size": [
+          0.028,
+          0.0038,
+          0.015
+        ],
+        "center": [
+          0.305,
+          0.7032,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoChute_BaseThroat_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.3215,
+          0.676,
+          0.375
+        ],
+        "max": [
+          0.3335,
+          0.696,
+          0.386
+        ],
+        "size": [
+          0.012,
+          0.02,
+          0.011
+        ],
+        "center": [
+          0.3275,
+          0.686,
+          0.3805
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Casing_0_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.32,
+          0.6823,
+          0.3742
+        ],
+        "max": [
+          0.3335,
+          0.6897,
+          0.3818
+        ],
+        "size": [
+          0.0135,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          0.32675,
+          0.686,
+          0.378
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Casing_1_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.32,
+          0.6823,
+          0.3812
+        ],
+        "max": [
+          0.3335,
+          0.6897,
+          0.3888
+        ],
+        "size": [
+          0.0135,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          0.32675,
+          0.686,
+          0.385
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Link_0_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.3224,
+          0.6814,
+          0.3762
+        ],
+        "max": [
+          0.3316,
+          0.6906,
+          0.3798
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          0.327,
+          0.686,
+          0.378
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Link_1_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.3224,
+          0.6814,
+          0.3832
+        ],
+        "max": [
+          0.3316,
+          0.6906,
+          0.3868
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          0.327,
+          0.686,
+          0.385
+        ]
+      }
+    },
+    {
+      "name": "Carriage_AmmoTray_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.277,
+          0.63825,
+          0.3445
+        ],
+        "max": [
+          0.333,
+          0.64375,
+          0.3765
+        ],
+        "size": [
+          0.056,
+          0.0055,
+          0.032
+        ],
+        "center": [
+          0.305,
+          0.641,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BallNut_Front_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.2726,
+          0.6161,
+          0.39
+        ],
+        "max": [
+          0.2874,
+          0.6309,
+          0.396
+        ],
+        "size": [
+          0.0148,
+          0.0148,
+          0.006
+        ],
+        "center": [
+          0.28,
+          0.6235,
+          0.393
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BallNut_Rear_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.2726,
+          0.6161,
+          0.351
+        ],
+        "max": [
+          0.2874,
+          0.6309,
+          0.357
+        ],
+        "size": [
+          0.0148,
+          0.0148,
+          0.006
+        ],
+        "center": [
+          0.28,
+          0.6235,
+          0.354
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_0_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.29679,
+          0.6422,
+          0.45817
+        ],
+        "max": [
+          0.30021,
+          0.6434,
+          0.46183
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          0.2985,
+          0.6428,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_1_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.28754,
+          0.6422,
+          0.47419
+        ],
+        "max": [
+          0.29096,
+          0.6434,
+          0.47785
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          0.28925,
+          0.6428,
+          0.47602
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_2_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.26904,
+          0.6422,
+          0.47419
+        ],
+        "max": [
+          0.27246,
+          0.6434,
+          0.47785
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          0.27075,
+          0.6428,
+          0.47602
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_3_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.25979,
+          0.6422,
+          0.45817
+        ],
+        "max": [
+          0.26321,
+          0.6434,
+          0.46183
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          0.2615,
+          0.6428,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_4_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.26904,
+          0.6422,
+          0.44215
+        ],
+        "max": [
+          0.27246,
+          0.6434,
+          0.44581
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          0.27075,
+          0.6428,
+          0.44398
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_5_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.28754,
+          0.6422,
+          0.44215
+        ],
+        "max": [
+          0.29096,
+          0.6434,
+          0.44581
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          0.28925,
+          0.6428,
+          0.44398
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BushingBlock_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.256,
+          0.6201,
+          0.3525
+        ],
+        "max": [
+          0.304,
+          0.6339,
+          0.3945
+        ],
+        "size": [
+          0.048,
+          0.0138,
+          0.042
+        ],
+        "center": [
+          0.28,
+          0.627,
+          0.3735
+        ]
+      }
+    },
+    {
+      "name": "Carriage_GuideSleeve_In_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2569,
+          0.6189,
+          0.351
+        ],
+        "max": [
+          0.2681,
+          0.6301,
+          0.396
+        ],
+        "size": [
+          0.0112,
+          0.0112,
+          0.045
+        ],
+        "center": [
+          0.2625,
+          0.6245,
+          0.3735
+        ]
+      }
+    },
+    {
+      "name": "Carriage_GuideSleeve_Out_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2919,
+          0.6189,
+          0.351
+        ],
+        "max": [
+          0.3031,
+          0.6301,
+          0.396
+        ],
+        "size": [
+          0.0112,
+          0.0112,
+          0.045
+        ],
+        "center": [
+          0.2975,
+          0.6245,
+          0.3735
+        ]
+      }
+    },
+    {
+      "name": "Carriage_SlideBeam_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.256,
+          0.6338,
+          0.348
+        ],
+        "max": [
+          0.304,
+          0.64,
+          0.476
+        ],
+        "size": [
+          0.048,
+          0.0062,
+          0.128
+        ],
+        "center": [
+          0.28,
+          0.6369,
+          0.412
+        ]
+      }
+    },
+    {
+      "name": "Carriage_YawBearingBase_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 168,
+      "tris": 332,
+      "aabb_gltf": {
+        "min": [
+          0.258,
+          0.6385,
+          0.438
+        ],
+        "max": [
+          0.302,
+          0.6422,
+          0.482
+        ],
+        "size": [
+          0.044,
+          0.0037,
+          0.044
+        ],
+        "center": [
+          0.28,
+          0.64035,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Carriage_YawRaceRing_L",
+      "parent": "JNT_CANNON_RAIL_L",
+      "verts": 168,
+      "tris": 332,
+      "aabb_gltf": {
+        "min": [
+          0.2605,
+          0.6418,
+          0.4405
+        ],
+        "max": [
+          0.2995,
+          0.6435,
+          0.4795
+        ],
+        "size": [
+          0.039,
+          0.0017,
+          0.039
+        ],
+        "center": [
+          0.28,
+          0.64265,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_PitchPin_In_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.2756,
+          0.67567,
+          0.4556
+        ],
+        "max": [
+          0.2852,
+          0.68433,
+          0.4644
+        ],
+        "size": [
+          0.0096,
+          0.00867,
+          0.0088
+        ],
+        "center": [
+          0.2804,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_PitchPin_Out_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.3248,
+          0.67567,
+          0.4556
+        ],
+        "max": [
+          0.3344,
+          0.68433,
+          0.4644
+        ],
+        "size": [
+          0.0096,
+          0.00867,
+          0.0088
+        ],
+        "center": [
+          0.3296,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_In_F_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2751,
+          0.67847,
+          0.46456
+        ],
+        "max": [
+          0.276,
+          0.68153,
+          0.46784
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          0.27555,
+          0.68,
+          0.4662
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_In_R_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2751,
+          0.67847,
+          0.45216
+        ],
+        "max": [
+          0.276,
+          0.68153,
+          0.45544
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          0.27555,
+          0.68,
+          0.4538
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_Out_F_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.334,
+          0.67847,
+          0.46456
+        ],
+        "max": [
+          0.3349,
+          0.68153,
+          0.46784
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          0.33445,
+          0.68,
+          0.4662
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_Out_R_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.334,
+          0.67847,
+          0.45216
+        ],
+        "max": [
+          0.3349,
+          0.68153,
+          0.45544
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          0.33445,
+          0.68,
+          0.4538
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBoss_In_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.276,
+          0.67,
+          0.45
+        ],
+        "max": [
+          0.2825,
+          0.69,
+          0.47
+        ],
+        "size": [
+          0.0065,
+          0.02,
+          0.02
+        ],
+        "center": [
+          0.27925,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBoss_Out_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.3275,
+          0.67,
+          0.45
+        ],
+        "max": [
+          0.334,
+          0.69,
+          0.47
+        ],
+        "size": [
+          0.0065,
+          0.02,
+          0.02
+        ],
+        "center": [
+          0.33075,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YawDriveDrum_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2715,
+          0.641,
+          0.4235
+        ],
+        "max": [
+          0.2885,
+          0.6475,
+          0.4405
+        ],
+        "size": [
+          0.017,
+          0.0065,
+          0.017
+        ],
+        "center": [
+          0.28,
+          0.64425,
+          0.432
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YawTurntable_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 168,
+      "tris": 332,
+      "aabb_gltf": {
+        "min": [
+          0.2595,
+          0.6425,
+          0.4395
+        ],
+        "max": [
+          0.3005,
+          0.647,
+          0.4805
+        ],
+        "size": [
+          0.041,
+          0.0045,
+          0.041
+        ],
+        "center": [
+          0.28,
+          0.64475,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YokeArm_In_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.27675,
+          0.646,
+          0.45002
+        ],
+        "max": [
+          0.28225,
+          0.692,
+          0.46998
+        ],
+        "size": [
+          0.0055,
+          0.046,
+          0.01996
+        ],
+        "center": [
+          0.2795,
+          0.669,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YokeArm_Out_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.32775,
+          0.646,
+          0.45002
+        ],
+        "max": [
+          0.33325,
+          0.692,
+          0.46998
+        ],
+        "size": [
+          0.0055,
+          0.046,
+          0.01996
+        ],
+        "center": [
+          0.3305,
+          0.669,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YokeCrossbar_L",
+      "parent": "JNT_CANNON_YAW_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.261,
+          0.6425,
+          0.449
+        ],
+        "max": [
+          0.333,
+          0.648,
+          0.471
+        ],
+        "size": [
+          0.072,
+          0.0055,
+          0.022
+        ],
+        "center": [
+          0.297,
+          0.64525,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Barrel_CoolingJacket_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 1144,
+      "tris": 2352,
+      "aabb_gltf": {
+        "min": [
+          0.2805,
+          0.6645,
+          0.475
+        ],
+        "max": [
+          0.3295,
+          0.7135,
+          0.5055
+        ],
+        "size": [
+          0.049,
+          0.049,
+          0.0305
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.49025
+        ]
+      }
+    },
+    {
+      "name": "Barrel_JacketFrontRing_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 336,
+      "tris": 672,
+      "aabb_gltf": {
+        "min": [
+          0.2805,
+          0.6645,
+          0.5015
+        ],
+        "max": [
+          0.3295,
+          0.7135,
+          0.506
+        ],
+        "size": [
+          0.049,
+          0.049,
+          0.0045
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.50375
+        ]
+      }
+    },
+    {
+      "name": "Breech_ArmedLED_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.298,
+          0.7153,
+          0.40125
+        ],
+        "max": [
+          0.312,
+          0.7187,
+          0.40375
+        ],
+        "size": [
+          0.014,
+          0.0034,
+          0.0025
+        ],
+        "center": [
+          0.305,
+          0.717,
+          0.4025
+        ]
+      }
+    },
+    {
+      "name": "Breech_ArmorHood_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.2925,
+          0.704,
+          0.404
+        ],
+        "max": [
+          0.3175,
+          0.728,
+          0.47756
+        ],
+        "size": [
+          0.025,
+          0.024,
+          0.07356
+        ],
+        "center": [
+          0.305,
+          0.716,
+          0.44078
+        ]
+      }
+    },
+    {
+      "name": "Breech_EjectDeflector_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.27975,
+          0.6785,
+          0.412
+        ],
+        "max": [
+          0.28525,
+          0.6935,
+          0.438
+        ],
+        "size": [
+          0.0055,
+          0.015,
+          0.026
+        ],
+        "center": [
+          0.2825,
+          0.686,
+          0.425
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedChuteHood_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.324,
+          0.675,
+          0.41
+        ],
+        "max": [
+          0.334,
+          0.697,
+          0.44
+        ],
+        "size": [
+          0.01,
+          0.022,
+          0.03
+        ],
+        "center": [
+          0.329,
+          0.686,
+          0.425
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedLink_0_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.3244,
+          0.6814,
+          0.4142
+        ],
+        "max": [
+          0.3336,
+          0.6906,
+          0.4178
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          0.329,
+          0.686,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedLink_1_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.3244,
+          0.6814,
+          0.4242
+        ],
+        "max": [
+          0.3336,
+          0.6906,
+          0.4278
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          0.329,
+          0.686,
+          0.426
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedLink_2_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.3244,
+          0.6814,
+          0.4332
+        ],
+        "max": [
+          0.3336,
+          0.6906,
+          0.4368
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          0.329,
+          0.686,
+          0.435
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedShell_0_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.322,
+          0.6823,
+          0.4122
+        ],
+        "max": [
+          0.334,
+          0.6897,
+          0.4198
+        ],
+        "size": [
+          0.012,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          0.328,
+          0.686,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedShell_1_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.322,
+          0.6823,
+          0.4222
+        ],
+        "max": [
+          0.334,
+          0.6897,
+          0.4298
+        ],
+        "size": [
+          0.012,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          0.328,
+          0.686,
+          0.426
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedShell_2_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.322,
+          0.6823,
+          0.4312
+        ],
+        "max": [
+          0.334,
+          0.6897,
+          0.4388
+        ],
+        "size": [
+          0.012,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          0.328,
+          0.686,
+          0.435
+        ]
+      }
+    },
+    {
+      "name": "Breech_HydLine_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 156,
+      "tris": 308,
+      "aabb_gltf": {
+        "min": [
+          0.28087,
+          0.70182,
+          0.40376
+        ],
+        "max": [
+          0.2917,
+          0.71689,
+          0.44229
+        ],
+        "size": [
+          0.01082,
+          0.01507,
+          0.03853
+        ],
+        "center": [
+          0.28629,
+          0.70935,
+          0.42303
+        ]
+      }
+    },
+    {
+      "name": "Breech_LowerClamp_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.2975,
+          0.6625,
+          0.496
+        ],
+        "max": [
+          0.3125,
+          0.6705,
+          0.504
+        ],
+        "size": [
+          0.015,
+          0.008,
+          0.008
+        ],
+        "center": [
+          0.305,
+          0.6665,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "Breech_LowerRecuperator_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.301,
+          0.6605,
+          0.474
+        ],
+        "max": [
+          0.309,
+          0.6685,
+          0.504
+        ],
+        "size": [
+          0.008,
+          0.008,
+          0.03
+        ],
+        "center": [
+          0.305,
+          0.6645,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_0_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.295,
+          0.7312,
+          0.414
+        ],
+        "max": [
+          0.315,
+          0.7332,
+          0.42
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          0.305,
+          0.7322,
+          0.417
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_1_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.295,
+          0.7312,
+          0.428
+        ],
+        "max": [
+          0.315,
+          0.7332,
+          0.434
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          0.305,
+          0.7322,
+          0.431
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_2_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.295,
+          0.7312,
+          0.442
+        ],
+        "max": [
+          0.315,
+          0.7332,
+          0.448
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          0.305,
+          0.7322,
+          0.445
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_3_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.295,
+          0.7312,
+          0.456
+        ],
+        "max": [
+          0.315,
+          0.7332,
+          0.462
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          0.305,
+          0.7322,
+          0.459
+        ]
+      }
+    },
+    {
+      "name": "Breech_RearCap_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.287,
+          0.668,
+          0.39675
+        ],
+        "max": [
+          0.323,
+          0.704,
+          0.40225
+        ],
+        "size": [
+          0.036,
+          0.036,
+          0.0055
+        ],
+        "center": [
+          0.305,
+          0.686,
+          0.3995
+        ]
+      }
+    },
+    {
+      "name": "Breech_ReceiverCore_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 76,
+      "tris": 148,
+      "aabb_gltf": {
+        "min": [
+          0.2845,
+          0.6645,
+          0.4
+        ],
+        "max": [
+          0.3255,
+          0.705,
+          0.474
+        ],
+        "size": [
+          0.041,
+          0.0405,
+          0.074
+        ],
+        "center": [
+          0.305,
+          0.68475,
+          0.437
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_In_0_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2913,
+          0.72029,
+          0.41417
+        ],
+        "max": [
+          0.2925,
+          0.72371,
+          0.41783
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          0.2919,
+          0.722,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_In_1_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2913,
+          0.72029,
+          0.45217
+        ],
+        "max": [
+          0.2925,
+          0.72371,
+          0.45583
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          0.2919,
+          0.722,
+          0.454
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_Out_0_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3175,
+          0.72029,
+          0.41417
+        ],
+        "max": [
+          0.3187,
+          0.72371,
+          0.41783
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          0.3181,
+          0.722,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_Out_1_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.3175,
+          0.72029,
+          0.45217
+        ],
+        "max": [
+          0.3187,
+          0.72371,
+          0.45583
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          0.3181,
+          0.722,
+          0.454
+        ]
+      }
+    },
+    {
+      "name": "Breech_TopRail_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.296,
+          0.728,
+          0.411
+        ],
+        "max": [
+          0.314,
+          0.732,
+          0.465
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.054
+        ],
+        "center": [
+          0.305,
+          0.73,
+          0.438
+        ]
+      }
+    },
+    {
+      "name": "Cannon_Barrel40mm_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 576,
+      "tris": 1152,
+      "aabb_gltf": {
+        "min": [
+          0.2865,
+          0.6705,
+          0.46
+        ],
+        "max": [
+          0.3235,
+          0.7075,
+          0.576
+        ],
+        "size": [
+          0.037,
+          0.037,
+          0.116
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.518
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_BaffleCrown",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 120,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          0.28436,
+          0.66836,
+          0.601
+        ],
+        "max": [
+          0.32564,
+          0.70964,
+          0.606
+        ],
+        "size": [
+          0.04128,
+          0.04128,
+          0.005
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.6035
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_BaffleMid",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 120,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          0.2835,
+          0.6675,
+          0.5905
+        ],
+        "max": [
+          0.3265,
+          0.7105,
+          0.595
+        ],
+        "size": [
+          0.043,
+          0.043,
+          0.0045
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.59275
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_BaffleRear",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 120,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          0.2835,
+          0.6675,
+          0.5795
+        ],
+        "max": [
+          0.3265,
+          0.7105,
+          0.5845
+        ],
+        "size": [
+          0.043,
+          0.043,
+          0.005
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.582
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_BoreLiner",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          0.289,
+          0.673,
+          0.5755
+        ],
+        "max": [
+          0.321,
+          0.705,
+          0.6052
+        ],
+        "size": [
+          0.032,
+          0.032,
+          0.0297
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.59035
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_BotBridge",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.29253,
+          0.668,
+          0.5799
+        ],
+        "max": [
+          0.31747,
+          0.6738,
+          0.6056
+        ],
+        "size": [
+          0.02494,
+          0.0058,
+          0.0257
+        ],
+        "center": [
+          0.305,
+          0.6709,
+          0.59275
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_LockCollar",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 224,
+      "tris": 448,
+      "aabb_gltf": {
+        "min": [
+          0.28473,
+          0.66873,
+          0.574
+        ],
+        "max": [
+          0.32527,
+          0.70927,
+          0.5795
+        ],
+        "size": [
+          0.04054,
+          0.04054,
+          0.0055
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.57675
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrut_0_N",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.28749,
+          0.70243,
+          0.5837
+        ],
+        "max": [
+          0.29157,
+          0.70653,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.28953,
+          0.70448,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrut_0_P",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.31845,
+          0.70243,
+          0.5837
+        ],
+        "max": [
+          0.32253,
+          0.70653,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.32049,
+          0.70448,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrut_1_N",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.28749,
+          0.70243,
+          0.5942
+        ],
+        "max": [
+          0.29157,
+          0.70653,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.28953,
+          0.70448,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrut_1_P",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.31845,
+          0.70243,
+          0.5942
+        ],
+        "max": [
+          0.32253,
+          0.70653,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.32049,
+          0.70448,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrutBot_0_N",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.28749,
+          0.67147,
+          0.5837
+        ],
+        "max": [
+          0.29157,
+          0.67557,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.28953,
+          0.67352,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrutBot_0_P",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.31845,
+          0.67147,
+          0.5837
+        ],
+        "max": [
+          0.32253,
+          0.67557,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.32049,
+          0.67352,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrutBot_1_N",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.28749,
+          0.67147,
+          0.5942
+        ],
+        "max": [
+          0.29157,
+          0.67557,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.28953,
+          0.67352,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_PortStrutBot_1_P",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.31845,
+          0.67147,
+          0.5942
+        ],
+        "max": [
+          0.32253,
+          0.67557,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          0.32049,
+          0.67352,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_L_TopBridge",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.29253,
+          0.7042,
+          0.5799
+        ],
+        "max": [
+          0.31747,
+          0.71,
+          0.6056
+        ],
+        "size": [
+          0.02494,
+          0.0058,
+          0.0257
+        ],
+        "center": [
+          0.305,
+          0.7071,
+          0.59275
+        ]
+      }
+    },
+    {
+      "name": "Recoil_BarrelYokeRing_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          0.2835,
+          0.6675,
+          0.566
+        ],
+        "max": [
+          0.3265,
+          0.7105,
+          0.574
+        ],
+        "size": [
+          0.043,
+          0.043,
+          0.008
+        ],
+        "center": [
+          0.305,
+          0.689,
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "Recoil_ChromeRod_In_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2792,
+          0.7112,
+          0.472
+        ],
+        "max": [
+          0.2868,
+          0.7188,
+          0.571
+        ],
+        "size": [
+          0.0076,
+          0.0076,
+          0.099
+        ],
+        "center": [
+          0.283,
+          0.715,
+          0.5215
+        ]
+      }
+    },
+    {
+      "name": "Recoil_ChromeRod_Out_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.3232,
+          0.7112,
+          0.472
+        ],
+        "max": [
+          0.3308,
+          0.7188,
+          0.571
+        ],
+        "size": [
+          0.0076,
+          0.0076,
+          0.099
+        ],
+        "center": [
+          0.327,
+          0.715,
+          0.5215
+        ]
+      }
+    },
+    {
+      "name": "Recoil_RodNut_In_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.27924,
+          0.71097,
+          0.571
+        ],
+        "max": [
+          0.28676,
+          0.71903,
+          0.5736
+        ],
+        "size": [
+          0.00751,
+          0.00806,
+          0.0026
+        ],
+        "center": [
+          0.283,
+          0.715,
+          0.5723
+        ]
+      }
+    },
+    {
+      "name": "Recoil_RodNut_Out_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.32324,
+          0.71097,
+          0.571
+        ],
+        "max": [
+          0.33076,
+          0.71903,
+          0.5736
+        ],
+        "size": [
+          0.00751,
+          0.00806,
+          0.0026
+        ],
+        "center": [
+          0.327,
+          0.715,
+          0.5723
+        ]
+      }
+    },
+    {
+      "name": "Recoil_YokeStrut_In_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.27967,
+          0.6993,
+          0.5656
+        ],
+        "max": [
+          0.29689,
+          0.7177,
+          0.5744
+        ],
+        "size": [
+          0.01722,
+          0.01841,
+          0.0088
+        ],
+        "center": [
+          0.28828,
+          0.7085,
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "Recoil_YokeStrut_Out_L",
+      "parent": "JNT_CANNON_RECOIL_L",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.31311,
+          0.6993,
+          0.5656
+        ],
+        "max": [
+          0.33033,
+          0.7177,
+          0.5744
+        ],
+        "size": [
+          0.01722,
+          0.01841,
+          0.0088
+        ],
+        "center": [
+          0.32172,
+          0.7085,
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Barrel_In_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.2766,
+          0.7086,
+          0.408
+        ],
+        "max": [
+          0.2894,
+          0.7214,
+          0.502
+        ],
+        "size": [
+          0.0128,
+          0.0128,
+          0.094
+        ],
+        "center": [
+          0.283,
+          0.715,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Barrel_Out_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.3206,
+          0.7086,
+          0.408
+        ],
+        "max": [
+          0.3334,
+          0.7214,
+          0.502
+        ],
+        "size": [
+          0.0128,
+          0.0128,
+          0.094
+        ],
+        "center": [
+          0.327,
+          0.715,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Gland_In_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.2758,
+          0.7078,
+          0.496
+        ],
+        "max": [
+          0.2902,
+          0.7222,
+          0.505
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.009
+        ],
+        "center": [
+          0.283,
+          0.715,
+          0.5005
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Gland_Out_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.3198,
+          0.7078,
+          0.496
+        ],
+        "max": [
+          0.3342,
+          0.7222,
+          0.505
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.009
+        ],
+        "center": [
+          0.327,
+          0.715,
+          0.5005
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_MountLug_In_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.28504,
+          0.7075,
+          0.46
+        ],
+        "max": [
+          0.29504,
+          0.7165,
+          0.472
+        ],
+        "size": [
+          0.01,
+          0.009,
+          0.012
+        ],
+        "center": [
+          0.29004,
+          0.712,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_MountLug_Out_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.31496,
+          0.7075,
+          0.46
+        ],
+        "max": [
+          0.32496,
+          0.7165,
+          0.472
+        ],
+        "size": [
+          0.01,
+          0.009,
+          0.012
+        ],
+        "center": [
+          0.31996,
+          0.712,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_RearCap_In_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.2758,
+          0.7078,
+          0.403
+        ],
+        "max": [
+          0.2902,
+          0.7222,
+          0.41
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.007
+        ],
+        "center": [
+          0.283,
+          0.715,
+          0.4065
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_RearCap_Out_L",
+      "parent": "JNT_CANNON_PITCH_L",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.3198,
+          0.7078,
+          0.403
+        ],
+        "max": [
+          0.3342,
+          0.7222,
+          0.41
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.007
+        ],
+        "center": [
+          0.327,
+          0.715,
+          0.4065
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_LowerCase_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.333,
+          0.644,
+          0.346
+        ],
+        "max": [
+          -0.277,
+          0.688,
+          0.375
+        ],
+        "size": [
+          0.056,
+          0.044,
+          0.029
+        ],
+        "center": [
+          -0.305,
+          0.666,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_SideRib_0_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.33475,
+          0.6541,
+          0.3495
+        ],
+        "max": [
+          -0.33225,
+          0.6579,
+          0.3715
+        ],
+        "size": [
+          0.0025,
+          0.0038,
+          0.022
+        ],
+        "center": [
+          -0.3335,
+          0.656,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_SideRib_1_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.33475,
+          0.6661,
+          0.3495
+        ],
+        "max": [
+          -0.33225,
+          0.6699,
+          0.3715
+        ],
+        "size": [
+          0.0025,
+          0.0038,
+          0.022
+        ],
+        "center": [
+          -0.3335,
+          0.668,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_SideRib_2_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.33475,
+          0.6781,
+          0.3495
+        ],
+        "max": [
+          -0.33225,
+          0.6819,
+          0.3715
+        ],
+        "size": [
+          0.0025,
+          0.0038,
+          0.022
+        ],
+        "center": [
+          -0.3335,
+          0.68,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_StatusLED_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.3295,
+          0.6934,
+          0.3525
+        ],
+        "max": [
+          -0.3275,
+          0.6966,
+          0.3685
+        ],
+        "size": [
+          0.002,
+          0.0032,
+          0.016
+        ],
+        "center": [
+          -0.3285,
+          0.695,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_StealthCrown_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.328,
+          0.686,
+          0.34834
+        ],
+        "max": [
+          -0.282,
+          0.702,
+          0.37266
+        ],
+        "size": [
+          0.046,
+          0.016,
+          0.02432
+        ],
+        "center": [
+          -0.305,
+          0.694,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoBox_TopLatch_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.319,
+          0.7013,
+          0.353
+        ],
+        "max": [
+          -0.291,
+          0.7051,
+          0.368
+        ],
+        "size": [
+          0.028,
+          0.0038,
+          0.015
+        ],
+        "center": [
+          -0.305,
+          0.7032,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "AmmoChute_BaseThroat_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.3335,
+          0.676,
+          0.375
+        ],
+        "max": [
+          -0.3215,
+          0.696,
+          0.386
+        ],
+        "size": [
+          0.012,
+          0.02,
+          0.011
+        ],
+        "center": [
+          -0.3275,
+          0.686,
+          0.3805
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Casing_0_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.3335,
+          0.6823,
+          0.3742
+        ],
+        "max": [
+          -0.32,
+          0.6897,
+          0.3818
+        ],
+        "size": [
+          0.0135,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          -0.32675,
+          0.686,
+          0.378
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Casing_1_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.3335,
+          0.6823,
+          0.3812
+        ],
+        "max": [
+          -0.32,
+          0.6897,
+          0.3888
+        ],
+        "size": [
+          0.0135,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          -0.32675,
+          0.686,
+          0.385
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Link_0_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.3316,
+          0.6814,
+          0.3762
+        ],
+        "max": [
+          -0.3224,
+          0.6906,
+          0.3798
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          -0.327,
+          0.686,
+          0.378
+        ]
+      }
+    },
+    {
+      "name": "AmmoShell_Link_1_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.3316,
+          0.6814,
+          0.3832
+        ],
+        "max": [
+          -0.3224,
+          0.6906,
+          0.3868
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          -0.327,
+          0.686,
+          0.385
+        ]
+      }
+    },
+    {
+      "name": "Carriage_AmmoTray_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.333,
+          0.63825,
+          0.3445
+        ],
+        "max": [
+          -0.277,
+          0.64375,
+          0.3765
+        ],
+        "size": [
+          0.056,
+          0.0055,
+          0.032
+        ],
+        "center": [
+          -0.305,
+          0.641,
+          0.3605
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BallNut_Front_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2874,
+          0.6161,
+          0.39
+        ],
+        "max": [
+          -0.2726,
+          0.6309,
+          0.396
+        ],
+        "size": [
+          0.0148,
+          0.0148,
+          0.006
+        ],
+        "center": [
+          -0.28,
+          0.6235,
+          0.393
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BallNut_Rear_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2874,
+          0.6161,
+          0.351
+        ],
+        "max": [
+          -0.2726,
+          0.6309,
+          0.357
+        ],
+        "size": [
+          0.0148,
+          0.0148,
+          0.006
+        ],
+        "center": [
+          -0.28,
+          0.6235,
+          0.354
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_0_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.30021,
+          0.6422,
+          0.45817
+        ],
+        "max": [
+          -0.29679,
+          0.6434,
+          0.46183
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          -0.2985,
+          0.6428,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_1_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.29096,
+          0.6422,
+          0.47419
+        ],
+        "max": [
+          -0.28754,
+          0.6434,
+          0.47785
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          -0.28925,
+          0.6428,
+          0.47602
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_2_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.27246,
+          0.6422,
+          0.47419
+        ],
+        "max": [
+          -0.26904,
+          0.6434,
+          0.47785
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          -0.27075,
+          0.6428,
+          0.47602
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_3_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.26321,
+          0.6422,
+          0.45817
+        ],
+        "max": [
+          -0.25979,
+          0.6434,
+          0.46183
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          -0.2615,
+          0.6428,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_4_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.27246,
+          0.6422,
+          0.44215
+        ],
+        "max": [
+          -0.26904,
+          0.6434,
+          0.44581
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          -0.27075,
+          0.6428,
+          0.44398
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BearingBolt_5_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.29096,
+          0.6422,
+          0.44215
+        ],
+        "max": [
+          -0.28754,
+          0.6434,
+          0.44581
+        ],
+        "size": [
+          0.00342,
+          0.0012,
+          0.00366
+        ],
+        "center": [
+          -0.28925,
+          0.6428,
+          0.44398
+        ]
+      }
+    },
+    {
+      "name": "Carriage_BushingBlock_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.304,
+          0.6201,
+          0.3525
+        ],
+        "max": [
+          -0.256,
+          0.6339,
+          0.3945
+        ],
+        "size": [
+          0.048,
+          0.0138,
+          0.042
+        ],
+        "center": [
+          -0.28,
+          0.627,
+          0.3735
+        ]
+      }
+    },
+    {
+      "name": "Carriage_GuideSleeve_In_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2681,
+          0.6189,
+          0.351
+        ],
+        "max": [
+          -0.2569,
+          0.6301,
+          0.396
+        ],
+        "size": [
+          0.0112,
+          0.0112,
+          0.045
+        ],
+        "center": [
+          -0.2625,
+          0.6245,
+          0.3735
+        ]
+      }
+    },
+    {
+      "name": "Carriage_GuideSleeve_Out_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.3031,
+          0.6189,
+          0.351
+        ],
+        "max": [
+          -0.2919,
+          0.6301,
+          0.396
+        ],
+        "size": [
+          0.0112,
+          0.0112,
+          0.045
+        ],
+        "center": [
+          -0.2975,
+          0.6245,
+          0.3735
+        ]
+      }
+    },
+    {
+      "name": "Carriage_SlideBeam_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.304,
+          0.6338,
+          0.348
+        ],
+        "max": [
+          -0.256,
+          0.64,
+          0.476
+        ],
+        "size": [
+          0.048,
+          0.0062,
+          0.128
+        ],
+        "center": [
+          -0.28,
+          0.6369,
+          0.412
+        ]
+      }
+    },
+    {
+      "name": "Carriage_YawBearingBase_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 168,
+      "tris": 332,
+      "aabb_gltf": {
+        "min": [
+          -0.302,
+          0.6385,
+          0.438
+        ],
+        "max": [
+          -0.258,
+          0.6422,
+          0.482
+        ],
+        "size": [
+          0.044,
+          0.0037,
+          0.044
+        ],
+        "center": [
+          -0.28,
+          0.64035,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Carriage_YawRaceRing_R",
+      "parent": "JNT_CANNON_RAIL_R",
+      "verts": 168,
+      "tris": 332,
+      "aabb_gltf": {
+        "min": [
+          -0.2995,
+          0.6418,
+          0.4405
+        ],
+        "max": [
+          -0.2605,
+          0.6435,
+          0.4795
+        ],
+        "size": [
+          0.039,
+          0.0017,
+          0.039
+        ],
+        "center": [
+          -0.28,
+          0.64265,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_PitchPin_In_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.2852,
+          0.67567,
+          0.4556
+        ],
+        "max": [
+          -0.2756,
+          0.68433,
+          0.4644
+        ],
+        "size": [
+          0.0096,
+          0.00867,
+          0.0088
+        ],
+        "center": [
+          -0.2804,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_PitchPin_Out_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.3344,
+          0.67567,
+          0.4556
+        ],
+        "max": [
+          -0.3248,
+          0.68433,
+          0.4644
+        ],
+        "size": [
+          0.0096,
+          0.00867,
+          0.0088
+        ],
+        "center": [
+          -0.3296,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_In_F_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.276,
+          0.67847,
+          0.46456
+        ],
+        "max": [
+          -0.2751,
+          0.68153,
+          0.46784
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          -0.27555,
+          0.68,
+          0.4662
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_In_R_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.276,
+          0.67847,
+          0.45216
+        ],
+        "max": [
+          -0.2751,
+          0.68153,
+          0.45544
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          -0.27555,
+          0.68,
+          0.4538
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_Out_F_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3349,
+          0.67847,
+          0.46456
+        ],
+        "max": [
+          -0.334,
+          0.68153,
+          0.46784
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          -0.33445,
+          0.68,
+          0.4662
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBolt_Out_R_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3349,
+          0.67847,
+          0.45216
+        ],
+        "max": [
+          -0.334,
+          0.68153,
+          0.45544
+        ],
+        "size": [
+          0.0009,
+          0.00307,
+          0.00329
+        ],
+        "center": [
+          -0.33445,
+          0.68,
+          0.4538
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBoss_In_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2825,
+          0.67,
+          0.45
+        ],
+        "max": [
+          -0.276,
+          0.69,
+          0.47
+        ],
+        "size": [
+          0.0065,
+          0.02,
+          0.02
+        ],
+        "center": [
+          -0.27925,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_TrunnionBoss_Out_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.334,
+          0.67,
+          0.45
+        ],
+        "max": [
+          -0.3275,
+          0.69,
+          0.47
+        ],
+        "size": [
+          0.0065,
+          0.02,
+          0.02
+        ],
+        "center": [
+          -0.33075,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YawDriveDrum_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2885,
+          0.641,
+          0.4235
+        ],
+        "max": [
+          -0.2715,
+          0.6475,
+          0.4405
+        ],
+        "size": [
+          0.017,
+          0.0065,
+          0.017
+        ],
+        "center": [
+          -0.28,
+          0.64425,
+          0.432
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YawTurntable_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 168,
+      "tris": 332,
+      "aabb_gltf": {
+        "min": [
+          -0.3005,
+          0.6425,
+          0.4395
+        ],
+        "max": [
+          -0.2595,
+          0.647,
+          0.4805
+        ],
+        "size": [
+          0.041,
+          0.0045,
+          0.041
+        ],
+        "center": [
+          -0.28,
+          0.64475,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YokeArm_In_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.28225,
+          0.646,
+          0.45002
+        ],
+        "max": [
+          -0.27675,
+          0.692,
+          0.46998
+        ],
+        "size": [
+          0.0055,
+          0.046,
+          0.01996
+        ],
+        "center": [
+          -0.2795,
+          0.669,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YokeArm_Out_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.33325,
+          0.646,
+          0.45002
+        ],
+        "max": [
+          -0.32775,
+          0.692,
+          0.46998
+        ],
+        "size": [
+          0.0055,
+          0.046,
+          0.01996
+        ],
+        "center": [
+          -0.3305,
+          0.669,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Gimbal_YokeCrossbar_R",
+      "parent": "JNT_CANNON_YAW_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.333,
+          0.6425,
+          0.449
+        ],
+        "max": [
+          -0.261,
+          0.648,
+          0.471
+        ],
+        "size": [
+          0.072,
+          0.0055,
+          0.022
+        ],
+        "center": [
+          -0.297,
+          0.64525,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Barrel_CoolingJacket_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 1144,
+      "tris": 2352,
+      "aabb_gltf": {
+        "min": [
+          -0.3295,
+          0.6645,
+          0.475
+        ],
+        "max": [
+          -0.2805,
+          0.7135,
+          0.5055
+        ],
+        "size": [
+          0.049,
+          0.049,
+          0.0305
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.49025
+        ]
+      }
+    },
+    {
+      "name": "Barrel_JacketFrontRing_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 336,
+      "tris": 672,
+      "aabb_gltf": {
+        "min": [
+          -0.3295,
+          0.6645,
+          0.5015
+        ],
+        "max": [
+          -0.2805,
+          0.7135,
+          0.506
+        ],
+        "size": [
+          0.049,
+          0.049,
+          0.0045
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.50375
+        ]
+      }
+    },
+    {
+      "name": "Breech_ArmedLED_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.312,
+          0.7153,
+          0.40125
+        ],
+        "max": [
+          -0.298,
+          0.7187,
+          0.40375
+        ],
+        "size": [
+          0.014,
+          0.0034,
+          0.0025
+        ],
+        "center": [
+          -0.305,
+          0.717,
+          0.4025
+        ]
+      }
+    },
+    {
+      "name": "Breech_ArmorHood_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.3175,
+          0.704,
+          0.404
+        ],
+        "max": [
+          -0.2925,
+          0.728,
+          0.47756
+        ],
+        "size": [
+          0.025,
+          0.024,
+          0.07356
+        ],
+        "center": [
+          -0.305,
+          0.716,
+          0.44078
+        ]
+      }
+    },
+    {
+      "name": "Breech_EjectDeflector_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.28525,
+          0.6785,
+          0.412
+        ],
+        "max": [
+          -0.27975,
+          0.6935,
+          0.438
+        ],
+        "size": [
+          0.0055,
+          0.015,
+          0.026
+        ],
+        "center": [
+          -0.2825,
+          0.686,
+          0.425
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedChuteHood_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.334,
+          0.675,
+          0.41
+        ],
+        "max": [
+          -0.324,
+          0.697,
+          0.44
+        ],
+        "size": [
+          0.01,
+          0.022,
+          0.03
+        ],
+        "center": [
+          -0.329,
+          0.686,
+          0.425
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedLink_0_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.3336,
+          0.6814,
+          0.4142
+        ],
+        "max": [
+          -0.3244,
+          0.6906,
+          0.4178
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          -0.329,
+          0.686,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedLink_1_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.3336,
+          0.6814,
+          0.4242
+        ],
+        "max": [
+          -0.3244,
+          0.6906,
+          0.4278
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          -0.329,
+          0.686,
+          0.426
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedLink_2_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.3336,
+          0.6814,
+          0.4332
+        ],
+        "max": [
+          -0.3244,
+          0.6906,
+          0.4368
+        ],
+        "size": [
+          0.0092,
+          0.0092,
+          0.0036
+        ],
+        "center": [
+          -0.329,
+          0.686,
+          0.435
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedShell_0_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.334,
+          0.6823,
+          0.4122
+        ],
+        "max": [
+          -0.322,
+          0.6897,
+          0.4198
+        ],
+        "size": [
+          0.012,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          -0.328,
+          0.686,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedShell_1_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.334,
+          0.6823,
+          0.4222
+        ],
+        "max": [
+          -0.322,
+          0.6897,
+          0.4298
+        ],
+        "size": [
+          0.012,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          -0.328,
+          0.686,
+          0.426
+        ]
+      }
+    },
+    {
+      "name": "Breech_FeedShell_2_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.334,
+          0.6823,
+          0.4312
+        ],
+        "max": [
+          -0.322,
+          0.6897,
+          0.4388
+        ],
+        "size": [
+          0.012,
+          0.00741,
+          0.0076
+        ],
+        "center": [
+          -0.328,
+          0.686,
+          0.435
+        ]
+      }
+    },
+    {
+      "name": "Breech_HydLine_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 156,
+      "tris": 308,
+      "aabb_gltf": {
+        "min": [
+          -0.2917,
+          0.70182,
+          0.40376
+        ],
+        "max": [
+          -0.28087,
+          0.71689,
+          0.44229
+        ],
+        "size": [
+          0.01082,
+          0.01507,
+          0.03853
+        ],
+        "center": [
+          -0.28629,
+          0.70935,
+          0.42303
+        ]
+      }
+    },
+    {
+      "name": "Breech_LowerClamp_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.3125,
+          0.6625,
+          0.496
+        ],
+        "max": [
+          -0.2975,
+          0.6705,
+          0.504
+        ],
+        "size": [
+          0.015,
+          0.008,
+          0.008
+        ],
+        "center": [
+          -0.305,
+          0.6665,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "Breech_LowerRecuperator_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.309,
+          0.6605,
+          0.474
+        ],
+        "max": [
+          -0.301,
+          0.6685,
+          0.504
+        ],
+        "size": [
+          0.008,
+          0.008,
+          0.03
+        ],
+        "center": [
+          -0.305,
+          0.6645,
+          0.489
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_0_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.315,
+          0.7312,
+          0.414
+        ],
+        "max": [
+          -0.295,
+          0.7332,
+          0.42
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          -0.305,
+          0.7322,
+          0.417
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_1_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.315,
+          0.7312,
+          0.428
+        ],
+        "max": [
+          -0.295,
+          0.7332,
+          0.434
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          -0.305,
+          0.7322,
+          0.431
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_2_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.315,
+          0.7312,
+          0.442
+        ],
+        "max": [
+          -0.295,
+          0.7332,
+          0.448
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          -0.305,
+          0.7322,
+          0.445
+        ]
+      }
+    },
+    {
+      "name": "Breech_RailLug_3_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.315,
+          0.7312,
+          0.456
+        ],
+        "max": [
+          -0.295,
+          0.7332,
+          0.462
+        ],
+        "size": [
+          0.02,
+          0.002,
+          0.006
+        ],
+        "center": [
+          -0.305,
+          0.7322,
+          0.459
+        ]
+      }
+    },
+    {
+      "name": "Breech_RearCap_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.323,
+          0.668,
+          0.39675
+        ],
+        "max": [
+          -0.287,
+          0.704,
+          0.40225
+        ],
+        "size": [
+          0.036,
+          0.036,
+          0.0055
+        ],
+        "center": [
+          -0.305,
+          0.686,
+          0.3995
+        ]
+      }
+    },
+    {
+      "name": "Breech_ReceiverCore_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 76,
+      "tris": 148,
+      "aabb_gltf": {
+        "min": [
+          -0.3255,
+          0.6645,
+          0.4
+        ],
+        "max": [
+          -0.2845,
+          0.705,
+          0.474
+        ],
+        "size": [
+          0.041,
+          0.0405,
+          0.074
+        ],
+        "center": [
+          -0.305,
+          0.68475,
+          0.437
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_In_0_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2925,
+          0.72029,
+          0.41417
+        ],
+        "max": [
+          -0.2913,
+          0.72371,
+          0.41783
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          -0.2919,
+          0.722,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_In_1_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2925,
+          0.72029,
+          0.45217
+        ],
+        "max": [
+          -0.2913,
+          0.72371,
+          0.45583
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          -0.2919,
+          0.722,
+          0.454
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_Out_0_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3187,
+          0.72029,
+          0.41417
+        ],
+        "max": [
+          -0.3175,
+          0.72371,
+          0.41783
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          -0.3181,
+          0.722,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "Breech_SideBolt_Out_1_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.3187,
+          0.72029,
+          0.45217
+        ],
+        "max": [
+          -0.3175,
+          0.72371,
+          0.45583
+        ],
+        "size": [
+          0.0012,
+          0.00342,
+          0.00366
+        ],
+        "center": [
+          -0.3181,
+          0.722,
+          0.454
+        ]
+      }
+    },
+    {
+      "name": "Breech_TopRail_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.314,
+          0.728,
+          0.411
+        ],
+        "max": [
+          -0.296,
+          0.732,
+          0.465
+        ],
+        "size": [
+          0.018,
+          0.004,
+          0.054
+        ],
+        "center": [
+          -0.305,
+          0.73,
+          0.438
+        ]
+      }
+    },
+    {
+      "name": "Cannon_Barrel40mm_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 576,
+      "tris": 1152,
+      "aabb_gltf": {
+        "min": [
+          -0.3235,
+          0.6705,
+          0.46
+        ],
+        "max": [
+          -0.2865,
+          0.7075,
+          0.576
+        ],
+        "size": [
+          0.037,
+          0.037,
+          0.116
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.518
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_BaffleCrown",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 120,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          -0.32564,
+          0.66836,
+          0.601
+        ],
+        "max": [
+          -0.28436,
+          0.70964,
+          0.606
+        ],
+        "size": [
+          0.04128,
+          0.04128,
+          0.005
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.6035
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_BaffleMid",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 120,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          -0.3265,
+          0.6675,
+          0.5905
+        ],
+        "max": [
+          -0.2835,
+          0.7105,
+          0.595
+        ],
+        "size": [
+          0.043,
+          0.043,
+          0.0045
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.59275
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_BaffleRear",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 120,
+      "tris": 240,
+      "aabb_gltf": {
+        "min": [
+          -0.3265,
+          0.6675,
+          0.5795
+        ],
+        "max": [
+          -0.2835,
+          0.7105,
+          0.5845
+        ],
+        "size": [
+          0.043,
+          0.043,
+          0.005
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.582
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_BoreLiner",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.321,
+          0.673,
+          0.5755
+        ],
+        "max": [
+          -0.289,
+          0.705,
+          0.6052
+        ],
+        "size": [
+          0.032,
+          0.032,
+          0.0297
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.59035
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_BotBridge",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31747,
+          0.668,
+          0.5799
+        ],
+        "max": [
+          -0.29253,
+          0.6738,
+          0.6056
+        ],
+        "size": [
+          0.02494,
+          0.0058,
+          0.0257
+        ],
+        "center": [
+          -0.305,
+          0.6709,
+          0.59275
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_LockCollar",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 224,
+      "tris": 448,
+      "aabb_gltf": {
+        "min": [
+          -0.32527,
+          0.66873,
+          0.574
+        ],
+        "max": [
+          -0.28473,
+          0.70927,
+          0.5795
+        ],
+        "size": [
+          0.04054,
+          0.04054,
+          0.0055
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.57675
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrut_0_N",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.32251,
+          0.70243,
+          0.5837
+        ],
+        "max": [
+          -0.31843,
+          0.70653,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.32047,
+          0.70448,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrut_0_P",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.29155,
+          0.70243,
+          0.5837
+        ],
+        "max": [
+          -0.28747,
+          0.70653,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.28951,
+          0.70448,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrut_1_N",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.32251,
+          0.70243,
+          0.5942
+        ],
+        "max": [
+          -0.31843,
+          0.70653,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.32047,
+          0.70448,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrut_1_P",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.29155,
+          0.70243,
+          0.5942
+        ],
+        "max": [
+          -0.28747,
+          0.70653,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.28951,
+          0.70448,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrutBot_0_N",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.32251,
+          0.67147,
+          0.5837
+        ],
+        "max": [
+          -0.31843,
+          0.67557,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.32047,
+          0.67352,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrutBot_0_P",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.29155,
+          0.67147,
+          0.5837
+        ],
+        "max": [
+          -0.28747,
+          0.67557,
+          0.5913
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.28951,
+          0.67352,
+          0.5875
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrutBot_1_N",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.32251,
+          0.67147,
+          0.5942
+        ],
+        "max": [
+          -0.31843,
+          0.67557,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.32047,
+          0.67352,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_PortStrutBot_1_P",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.29155,
+          0.67147,
+          0.5942
+        ],
+        "max": [
+          -0.28747,
+          0.67557,
+          0.6018
+        ],
+        "size": [
+          0.00409,
+          0.0041,
+          0.0076
+        ],
+        "center": [
+          -0.28951,
+          0.67352,
+          0.598
+        ]
+      }
+    },
+    {
+      "name": "Cannon_MuzzleBrake_R_TopBridge",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.31747,
+          0.7042,
+          0.5799
+        ],
+        "max": [
+          -0.29253,
+          0.71,
+          0.6056
+        ],
+        "size": [
+          0.02494,
+          0.0058,
+          0.0257
+        ],
+        "center": [
+          -0.305,
+          0.7071,
+          0.59275
+        ]
+      }
+    },
+    {
+      "name": "Recoil_BarrelYokeRing_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          -0.3265,
+          0.6675,
+          0.566
+        ],
+        "max": [
+          -0.2835,
+          0.7105,
+          0.574
+        ],
+        "size": [
+          0.043,
+          0.043,
+          0.008
+        ],
+        "center": [
+          -0.305,
+          0.689,
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "Recoil_ChromeRod_In_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2868,
+          0.7112,
+          0.472
+        ],
+        "max": [
+          -0.2792,
+          0.7188,
+          0.571
+        ],
+        "size": [
+          0.0076,
+          0.0076,
+          0.099
+        ],
+        "center": [
+          -0.283,
+          0.715,
+          0.5215
+        ]
+      }
+    },
+    {
+      "name": "Recoil_ChromeRod_Out_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.3308,
+          0.7112,
+          0.472
+        ],
+        "max": [
+          -0.3232,
+          0.7188,
+          0.571
+        ],
+        "size": [
+          0.0076,
+          0.0076,
+          0.099
+        ],
+        "center": [
+          -0.327,
+          0.715,
+          0.5215
+        ]
+      }
+    },
+    {
+      "name": "Recoil_RodNut_In_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.28676,
+          0.71097,
+          0.571
+        ],
+        "max": [
+          -0.27924,
+          0.71903,
+          0.5736
+        ],
+        "size": [
+          0.00751,
+          0.00806,
+          0.0026
+        ],
+        "center": [
+          -0.283,
+          0.715,
+          0.5723
+        ]
+      }
+    },
+    {
+      "name": "Recoil_RodNut_Out_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.33076,
+          0.71097,
+          0.571
+        ],
+        "max": [
+          -0.32324,
+          0.71903,
+          0.5736
+        ],
+        "size": [
+          0.00751,
+          0.00806,
+          0.0026
+        ],
+        "center": [
+          -0.327,
+          0.715,
+          0.5723
+        ]
+      }
+    },
+    {
+      "name": "Recoil_YokeStrut_In_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.29689,
+          0.6993,
+          0.5656
+        ],
+        "max": [
+          -0.27967,
+          0.7177,
+          0.5744
+        ],
+        "size": [
+          0.01722,
+          0.01841,
+          0.0088
+        ],
+        "center": [
+          -0.28828,
+          0.7085,
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "Recoil_YokeStrut_Out_R",
+      "parent": "JNT_CANNON_RECOIL_R",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.33033,
+          0.6993,
+          0.5656
+        ],
+        "max": [
+          -0.31311,
+          0.7177,
+          0.5744
+        ],
+        "size": [
+          0.01722,
+          0.01841,
+          0.0088
+        ],
+        "center": [
+          -0.32172,
+          0.7085,
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Barrel_In_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2894,
+          0.7086,
+          0.408
+        ],
+        "max": [
+          -0.2766,
+          0.7214,
+          0.502
+        ],
+        "size": [
+          0.0128,
+          0.0128,
+          0.094
+        ],
+        "center": [
+          -0.283,
+          0.715,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Barrel_Out_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.3334,
+          0.7086,
+          0.408
+        ],
+        "max": [
+          -0.3206,
+          0.7214,
+          0.502
+        ],
+        "size": [
+          0.0128,
+          0.0128,
+          0.094
+        ],
+        "center": [
+          -0.327,
+          0.715,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Gland_In_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.2902,
+          0.7078,
+          0.496
+        ],
+        "max": [
+          -0.2758,
+          0.7222,
+          0.505
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.009
+        ],
+        "center": [
+          -0.283,
+          0.715,
+          0.5005
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_Gland_Out_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.3342,
+          0.7078,
+          0.496
+        ],
+        "max": [
+          -0.3198,
+          0.7222,
+          0.505
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.009
+        ],
+        "center": [
+          -0.327,
+          0.715,
+          0.5005
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_MountLug_In_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.29504,
+          0.7075,
+          0.46
+        ],
+        "max": [
+          -0.28504,
+          0.7165,
+          0.472
+        ],
+        "size": [
+          0.01,
+          0.009,
+          0.012
+        ],
+        "center": [
+          -0.29004,
+          0.712,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_MountLug_Out_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.32496,
+          0.7075,
+          0.46
+        ],
+        "max": [
+          -0.31496,
+          0.7165,
+          0.472
+        ],
+        "size": [
+          0.01,
+          0.009,
+          0.012
+        ],
+        "center": [
+          -0.31996,
+          0.712,
+          0.466
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_RearCap_In_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.2902,
+          0.7078,
+          0.403
+        ],
+        "max": [
+          -0.2758,
+          0.7222,
+          0.41
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.007
+        ],
+        "center": [
+          -0.283,
+          0.715,
+          0.4065
+        ]
+      }
+    },
+    {
+      "name": "RecoilCyl_RearCap_Out_R",
+      "parent": "JNT_CANNON_PITCH_R",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.3342,
+          0.7078,
+          0.403
+        ],
+        "max": [
+          -0.3198,
+          0.7222,
+          0.41
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.007
+        ],
+        "center": [
+          -0.327,
+          0.715,
+          0.4065
+        ]
+      }
+    },
+    {
+      "name": "Grapple_CableLead",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 80,
+      "tris": 156,
+      "aabb_gltf": {
+        "min": [
+          -0.00114,
+          0.77254,
+          0.36688
+        ],
+        "max": [
+          0.01491,
+          0.78359,
+          0.40536
+        ],
+        "size": [
+          0.01606,
+          0.01105,
+          0.03848
+        ],
+        "center": [
+          0.00688,
+          0.77807,
+          0.38612
+        ]
+      }
+    },
+    {
+      "name": "Grapple_DartShaft",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.0039,
+          0.769,
+          0.41
+        ],
+        "max": [
+          0.0039,
+          0.777,
+          0.445
+        ],
+        "size": [
+          0.0078,
+          0.008,
+          0.035
+        ],
+        "center": [
+          0.0,
+          0.773,
+          0.4275
+        ]
+      }
+    },
+    {
+      "name": "Grapple_DartTip",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.00409,
+          0.76891,
+          0.444
+        ],
+        "max": [
+          0.00409,
+          0.77709,
+          0.4515
+        ],
+        "size": [
+          0.00818,
+          0.00818,
+          0.0075
+        ],
+        "center": [
+          0.0,
+          0.773,
+          0.44775
+        ]
+      }
+    },
+    {
+      "name": "Grapple_GasCanister_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.0177,
+          0.7666,
+          0.404
+        ],
+        "max": [
+          0.0303,
+          0.7794,
+          0.442
+        ],
+        "size": [
+          0.01261,
+          0.0128,
+          0.038
+        ],
+        "center": [
+          0.024,
+          0.773,
+          0.423
+        ]
+      }
+    },
+    {
+      "name": "Grapple_GasCanister_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.0303,
+          0.7666,
+          0.404
+        ],
+        "max": [
+          -0.0177,
+          0.7794,
+          0.442
+        ],
+        "size": [
+          0.01261,
+          0.0128,
+          0.038
+        ],
+        "center": [
+          -0.024,
+          0.773,
+          0.423
+        ]
+      }
+    },
+    {
+      "name": "Grapple_GasValve_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.01952,
+          0.7684,
+          0.44
+        ],
+        "max": [
+          0.02848,
+          0.7776,
+          0.448
+        ],
+        "size": [
+          0.00897,
+          0.0092,
+          0.008
+        ],
+        "center": [
+          0.024,
+          0.773,
+          0.444
+        ]
+      }
+    },
+    {
+      "name": "Grapple_GasValve_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.02848,
+          0.7684,
+          0.44
+        ],
+        "max": [
+          -0.01952,
+          0.7776,
+          0.448
+        ],
+        "size": [
+          0.00897,
+          0.0092,
+          0.008
+        ],
+        "center": [
+          -0.024,
+          0.773,
+          0.444
+        ]
+      }
+    },
+    {
+      "name": "Grapple_HookProng_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 76,
+      "tris": 148,
+      "aabb_gltf": {
+        "min": [
+          0.00323,
+          0.7705,
+          0.43229
+        ],
+        "max": [
+          0.02429,
+          0.7755,
+          0.45023
+        ],
+        "size": [
+          0.02106,
+          0.005,
+          0.01794
+        ],
+        "center": [
+          0.01376,
+          0.773,
+          0.44126
+        ]
+      }
+    },
+    {
+      "name": "Grapple_HookProng_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 76,
+      "tris": 148,
+      "aabb_gltf": {
+        "min": [
+          -0.02429,
+          0.7705,
+          0.43229
+        ],
+        "max": [
+          -0.00323,
+          0.7755,
+          0.45023
+        ],
+        "size": [
+          0.02106,
+          0.005,
+          0.01794
+        ],
+        "center": [
+          -0.01376,
+          0.773,
+          0.44126
+        ]
+      }
+    },
+    {
+      "name": "Grapple_LauncherTube",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          -0.011,
+          0.762,
+          0.402
+        ],
+        "max": [
+          0.011,
+          0.784,
+          0.443
+        ],
+        "size": [
+          0.022,
+          0.022,
+          0.041
+        ],
+        "center": [
+          0.0,
+          0.773,
+          0.4225
+        ]
+      }
+    },
+    {
+      "name": "Grapple_MuzzleCollar",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 240,
+      "tris": 480,
+      "aabb_gltf": {
+        "min": [
+          -0.0124,
+          0.7606,
+          0.435
+        ],
+        "max": [
+          0.0124,
+          0.7854,
+          0.444
+        ],
+        "size": [
+          0.0248,
+          0.0248,
+          0.009
+        ],
+        "center": [
+          0.0,
+          0.773,
+          0.4395
+        ]
+      }
+    },
+    {
+      "name": "Grapple_Winch_Axle",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.032,
+          0.769,
+          0.36
+        ],
+        "max": [
+          0.032,
+          0.777,
+          0.368
+        ],
+        "size": [
+          0.064,
+          0.008,
+          0.008
+        ],
+        "center": [
+          0.0,
+          0.773,
+          0.364
+        ]
+      }
+    },
+    {
+      "name": "Grapple_Winch_CableCoils",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 1056,
+      "tris": 2108,
+      "aabb_gltf": {
+        "min": [
+          -0.0245,
+          0.7625,
+          0.3535
+        ],
+        "max": [
+          0.0245,
+          0.7835,
+          0.3745
+        ],
+        "size": [
+          0.049,
+          0.021,
+          0.021
+        ],
+        "center": [
+          -0.0,
+          0.773,
+          0.364
+        ]
+      }
+    },
+    {
+      "name": "Grapple_Winch_Flange_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.0242,
+          0.761,
+          0.352
+        ],
+        "max": [
+          0.028,
+          0.785,
+          0.376
+        ],
+        "size": [
+          0.0038,
+          0.024,
+          0.024
+        ],
+        "center": [
+          0.0261,
+          0.773,
+          0.364
+        ]
+      }
+    },
+    {
+      "name": "Grapple_Winch_Flange_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.028,
+          0.761,
+          0.352
+        ],
+        "max": [
+          -0.0242,
+          0.785,
+          0.376
+        ],
+        "size": [
+          0.0038,
+          0.024,
+          0.024
+        ],
+        "center": [
+          -0.0261,
+          0.773,
+          0.364
+        ]
+      }
+    },
+    {
+      "name": "Grapple_Winch_WinchMotor",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.037,
+          0.76463,
+          0.3555
+        ],
+        "max": [
+          -0.0285,
+          0.78137,
+          0.3725
+        ],
+        "size": [
+          0.0085,
+          0.01674,
+          0.017
+        ],
+        "center": [
+          -0.03275,
+          0.773,
+          0.364
+        ]
+      }
+    },
+    {
+      "name": "GrappleLift_AcmeScrew",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 1876,
+      "tris": 3748,
+      "aabb_gltf": {
+        "min": [
+          -0.00546,
+          0.646,
+          0.3834
+        ],
+        "max": [
+          0.00546,
+          0.791,
+          0.3946
+        ],
+        "size": [
+          0.01092,
+          0.145,
+          0.0112
+        ],
+        "center": [
+          0.0,
+          0.7185,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleLift_GuidePost_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.0344,
+          0.654,
+          0.3844
+        ],
+        "max": [
+          0.0436,
+          0.788,
+          0.3936
+        ],
+        "size": [
+          0.0092,
+          0.134,
+          0.0092
+        ],
+        "center": [
+          0.039,
+          0.721,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleLift_GuidePost_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.0436,
+          0.654,
+          0.3844
+        ],
+        "max": [
+          -0.0344,
+          0.788,
+          0.3936
+        ],
+        "size": [
+          0.0092,
+          0.134,
+          0.0092
+        ],
+        "center": [
+          -0.039,
+          0.721,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleLift_PostCap_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.03266,
+          0.785,
+          0.3825
+        ],
+        "max": [
+          0.04534,
+          0.79,
+          0.3955
+        ],
+        "size": [
+          0.01267,
+          0.005,
+          0.013
+        ],
+        "center": [
+          0.039,
+          0.7875,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrappleLift_PostCap_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.04534,
+          0.785,
+          0.3825
+        ],
+        "max": [
+          -0.03266,
+          0.79,
+          0.3955
+        ],
+        "size": [
+          0.01267,
+          0.005,
+          0.013
+        ],
+        "center": [
+          -0.039,
+          0.7875,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_DeckBridge_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.013,
+          0.753,
+          0.374
+        ],
+        "max": [
+          0.029,
+          0.761,
+          0.404
+        ],
+        "size": [
+          0.016,
+          0.008,
+          0.03
+        ],
+        "center": [
+          0.021,
+          0.757,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_DeckBridge_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.029,
+          0.753,
+          0.374
+        ],
+        "max": [
+          -0.013,
+          0.761,
+          0.404
+        ],
+        "size": [
+          0.016,
+          0.008,
+          0.03
+        ],
+        "center": [
+          -0.021,
+          0.757,
+          0.389
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_ElevatorDeck_Fwd",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.048,
+          0.753,
+          0.402
+        ],
+        "max": [
+          0.048,
+          0.761,
+          0.446
+        ],
+        "size": [
+          0.096,
+          0.008,
+          0.044
+        ],
+        "center": [
+          0.0,
+          0.757,
+          0.424
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_ElevatorDeck_Rear",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.048,
+          0.753,
+          0.35
+        ],
+        "max": [
+          0.048,
+          0.761,
+          0.376
+        ],
+        "size": [
+          0.096,
+          0.008,
+          0.026
+        ],
+        "center": [
+          0.0,
+          0.757,
+          0.363
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_HingeEar_Front_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.05025,
+          0.781,
+          0.44125
+        ],
+        "max": [
+          0.05575,
+          0.793,
+          0.44675
+        ],
+        "size": [
+          0.0055,
+          0.012,
+          0.0055
+        ],
+        "center": [
+          0.053,
+          0.787,
+          0.444
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_HingeEar_Front_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.05575,
+          0.781,
+          0.44125
+        ],
+        "max": [
+          -0.05025,
+          0.793,
+          0.44675
+        ],
+        "size": [
+          0.0055,
+          0.012,
+          0.0055
+        ],
+        "center": [
+          -0.053,
+          0.787,
+          0.444
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_HingeEar_Rear_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.05025,
+          0.781,
+          0.38525
+        ],
+        "max": [
+          0.05575,
+          0.793,
+          0.39075
+        ],
+        "size": [
+          0.0055,
+          0.012,
+          0.0055
+        ],
+        "center": [
+          0.053,
+          0.787,
+          0.388
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_HingeEar_Rear_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.05575,
+          0.781,
+          0.38525
+        ],
+        "max": [
+          -0.05025,
+          0.793,
+          0.39075
+        ],
+        "size": [
+          0.0055,
+          0.012,
+          0.0055
+        ],
+        "center": [
+          -0.053,
+          0.787,
+          0.388
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_ShroudHingePin_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0524,
+          0.7874,
+          0.386
+        ],
+        "max": [
+          0.0576,
+          0.7926,
+          0.446
+        ],
+        "size": [
+          0.0052,
+          0.0052,
+          0.06
+        ],
+        "center": [
+          0.055,
+          0.79,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_ShroudHingePin_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0576,
+          0.7874,
+          0.386
+        ],
+        "max": [
+          -0.0524,
+          0.7926,
+          0.446
+        ],
+        "size": [
+          0.0052,
+          0.0052,
+          0.06
+        ],
+        "center": [
+          -0.055,
+          0.79,
+          0.416
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_SideBracket_L",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0485,
+          0.758,
+          0.356
+        ],
+        "max": [
+          0.0535,
+          0.784,
+          0.444
+        ],
+        "size": [
+          0.005,
+          0.026,
+          0.088
+        ],
+        "center": [
+          0.051,
+          0.771,
+          0.4
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_SideBracket_R",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0535,
+          0.758,
+          0.356
+        ],
+        "max": [
+          -0.0485,
+          0.784,
+          0.444
+        ],
+        "size": [
+          0.005,
+          0.026,
+          0.088
+        ],
+        "center": [
+          -0.051,
+          0.771,
+          0.4
+        ]
+      }
+    },
+    {
+      "name": "GrapplePod_UpperDeckBridge",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.048,
+          0.786,
+          0.36
+        ],
+        "max": [
+          0.048,
+          0.7915,
+          0.444
+        ],
+        "size": [
+          0.096,
+          0.0055,
+          0.084
+        ],
+        "center": [
+          0.0,
+          0.78875,
+          0.402
+        ]
+      }
+    },
+    {
+      "name": "Optics_ArmorShroud_L",
+      "parent": "JNT_OPTICS_SHROUD_L",
+      "verts": 126,
+      "tris": 248,
+      "aabb_gltf": {
+        "min": [
+          0.04015,
+          0.7905,
+          0.366
+        ],
+        "max": [
+          0.06283,
+          0.82069,
+          0.45
+        ],
+        "size": [
+          0.02268,
+          0.03019,
+          0.084
+        ],
+        "center": [
+          0.05149,
+          0.8056,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Optics_ShroudKnuckle_Front_L",
+      "parent": "JNT_OPTICS_SHROUD_L",
+      "verts": 168,
+      "tris": 336,
+      "aabb_gltf": {
+        "min": [
+          0.0505,
+          0.78561,
+          0.429
+        ],
+        "max": [
+          0.0595,
+          0.79439,
+          0.439
+        ],
+        "size": [
+          0.009,
+          0.00877,
+          0.01
+        ],
+        "center": [
+          0.055,
+          0.79,
+          0.434
+        ]
+      }
+    },
+    {
+      "name": "Optics_ShroudKnuckle_Rear_L",
+      "parent": "JNT_OPTICS_SHROUD_L",
+      "verts": 168,
+      "tris": 336,
+      "aabb_gltf": {
+        "min": [
+          0.0505,
+          0.78561,
+          0.393
+        ],
+        "max": [
+          0.0595,
+          0.79439,
+          0.403
+        ],
+        "size": [
+          0.009,
+          0.00877,
+          0.01
+        ],
+        "center": [
+          0.055,
+          0.79,
+          0.398
+        ]
+      }
+    },
+    {
+      "name": "Optics_ArmorShroud_R",
+      "parent": "JNT_OPTICS_SHROUD_R",
+      "verts": 126,
+      "tris": 248,
+      "aabb_gltf": {
+        "min": [
+          -0.06283,
+          0.7905,
+          0.366
+        ],
+        "max": [
+          -0.04011,
+          0.82069,
+          0.45
+        ],
+        "size": [
+          0.02272,
+          0.03019,
+          0.084
+        ],
+        "center": [
+          -0.05147,
+          0.8056,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Optics_ShroudKnuckle_Front_R",
+      "parent": "JNT_OPTICS_SHROUD_R",
+      "verts": 168,
+      "tris": 336,
+      "aabb_gltf": {
+        "min": [
+          -0.0595,
+          0.78561,
+          0.429
+        ],
+        "max": [
+          -0.0505,
+          0.79439,
+          0.439
+        ],
+        "size": [
+          0.009,
+          0.00877,
+          0.01
+        ],
+        "center": [
+          -0.055,
+          0.79,
+          0.434
+        ]
+      }
+    },
+    {
+      "name": "Optics_ShroudKnuckle_Rear_R",
+      "parent": "JNT_OPTICS_SHROUD_R",
+      "verts": 168,
+      "tris": 336,
+      "aabb_gltf": {
+        "min": [
+          -0.0595,
+          0.78561,
+          0.393
+        ],
+        "max": [
+          -0.0505,
+          0.79439,
+          0.403
+        ],
+        "size": [
+          0.009,
+          0.00877,
+          0.01
+        ],
+        "center": [
+          -0.055,
+          0.79,
+          0.398
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_BaseRing",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.023,
+          0.7945,
+          0.397
+        ],
+        "max": [
+          0.023,
+          0.798,
+          0.443
+        ],
+        "size": [
+          0.046,
+          0.0035,
+          0.046
+        ],
+        "center": [
+          0.0,
+          0.79625,
+          0.42
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_Body",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.034,
+          0.797,
+          0.388
+        ],
+        "max": [
+          0.034,
+          0.818,
+          0.445
+        ],
+        "size": [
+          0.068,
+          0.021,
+          0.057
+        ],
+        "center": [
+          0.0,
+          0.8075,
+          0.4165
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_CyanLockRing",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 336,
+      "tris": 672,
+      "aabb_gltf": {
+        "min": [
+          -0.0096,
+          0.7979,
+          0.4484
+        ],
+        "max": [
+          0.0096,
+          0.8171,
+          0.4505
+        ],
+        "size": [
+          0.0192,
+          0.0192,
+          0.0021
+        ],
+        "center": [
+          0.0,
+          0.8075,
+          0.44945
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_HeatFin_0",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0172,
+          0.8005,
+          0.38325
+        ],
+        "max": [
+          -0.0148,
+          0.8145,
+          0.38875
+        ],
+        "size": [
+          0.0024,
+          0.014,
+          0.0055
+        ],
+        "center": [
+          -0.016,
+          0.8075,
+          0.386
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_HeatFin_1",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0092,
+          0.8005,
+          0.38325
+        ],
+        "max": [
+          -0.0068,
+          0.8145,
+          0.38875
+        ],
+        "size": [
+          0.0024,
+          0.014,
+          0.0055
+        ],
+        "center": [
+          -0.008,
+          0.8075,
+          0.386
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_HeatFin_2",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0012,
+          0.8005,
+          0.38325
+        ],
+        "max": [
+          0.0012,
+          0.8145,
+          0.38875
+        ],
+        "size": [
+          0.0024,
+          0.014,
+          0.0055
+        ],
+        "center": [
+          0.0,
+          0.8075,
+          0.386
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_HeatFin_3",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0068,
+          0.8005,
+          0.38325
+        ],
+        "max": [
+          0.0092,
+          0.8145,
+          0.38875
+        ],
+        "size": [
+          0.0024,
+          0.014,
+          0.0055
+        ],
+        "center": [
+          0.008,
+          0.8075,
+          0.386
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_HeatFin_4",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0148,
+          0.8005,
+          0.38325
+        ],
+        "max": [
+          0.0172,
+          0.8145,
+          0.38875
+        ],
+        "size": [
+          0.0024,
+          0.014,
+          0.0055
+        ],
+        "center": [
+          0.016,
+          0.8075,
+          0.386
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_MainBezel",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          -0.0104,
+          0.7971,
+          0.44
+        ],
+        "max": [
+          0.0104,
+          0.8179,
+          0.45
+        ],
+        "size": [
+          0.0208,
+          0.0208,
+          0.01
+        ],
+        "center": [
+          0.0,
+          0.8075,
+          0.445
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_SapphireLens",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.0081,
+          0.7994,
+          0.442
+        ],
+        "max": [
+          0.0081,
+          0.8156,
+          0.4492
+        ],
+        "size": [
+          0.0162,
+          0.0162,
+          0.0072
+        ],
+        "center": [
+          0.0,
+          0.8075,
+          0.4456
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_SubBezel_Laser_R",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          -0.0255,
+          0.80159,
+          0.438
+        ],
+        "max": [
+          -0.0135,
+          0.81341,
+          0.4475
+        ],
+        "size": [
+          0.012,
+          0.01182,
+          0.0095
+        ],
+        "center": [
+          -0.0195,
+          0.8075,
+          0.44275
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_SubBezel_Thermal_L",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          0.0135,
+          0.80159,
+          0.438
+        ],
+        "max": [
+          0.0255,
+          0.81341,
+          0.4475
+        ],
+        "size": [
+          0.012,
+          0.01182,
+          0.0095
+        ],
+        "center": [
+          0.0195,
+          0.8075,
+          0.44275
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_SubLens_Laser_R",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.02373,
+          0.8032,
+          0.44
+        ],
+        "max": [
+          -0.01527,
+          0.8118,
+          0.4468
+        ],
+        "size": [
+          0.00847,
+          0.0086,
+          0.0068
+        ],
+        "center": [
+          -0.0195,
+          0.8075,
+          0.4434
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_SubLens_Thermal_L",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.01527,
+          0.8032,
+          0.44
+        ],
+        "max": [
+          0.02373,
+          0.8118,
+          0.4468
+        ],
+        "size": [
+          0.00847,
+          0.0086,
+          0.0068
+        ],
+        "center": [
+          0.0195,
+          0.8075,
+          0.4434
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_SubRing_Laser_R",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          -0.0248,
+          0.80228,
+          0.446
+        ],
+        "max": [
+          -0.0142,
+          0.81272,
+          0.4478
+        ],
+        "size": [
+          0.0106,
+          0.01044,
+          0.0018
+        ],
+        "center": [
+          -0.0195,
+          0.8075,
+          0.4469
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_SubRing_Thermal_L",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 216,
+      "tris": 432,
+      "aabb_gltf": {
+        "min": [
+          0.0142,
+          0.80228,
+          0.446
+        ],
+        "max": [
+          0.0248,
+          0.81272,
+          0.4478
+        ],
+        "size": [
+          0.0106,
+          0.01044,
+          0.0018
+        ],
+        "center": [
+          0.0195,
+          0.8075,
+          0.4469
+        ]
+      }
+    },
+    {
+      "name": "OpticsTurret_TopBrow",
+      "parent": "JNT_OPTICS_TURRET_YAW",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.027,
+          0.818,
+          0.394
+        ],
+        "max": [
+          0.027,
+          0.821,
+          0.442
+        ],
+        "size": [
+          0.054,
+          0.003,
+          0.048
+        ],
+        "center": [
+          0.0,
+          0.8195,
+          0.418
+        ]
+      }
+    },
+    {
+      "name": "Optics_PedestalCollar",
+      "parent": "JNT_GRAPPLE_ELEVATE",
+      "verts": 168,
+      "tris": 332,
+      "aabb_gltf": {
+        "min": [
+          -0.0245,
+          0.7905,
+          0.3955
+        ],
+        "max": [
+          0.0245,
+          0.795,
+          0.4445
+        ],
+        "size": [
+          0.049,
+          0.0045,
+          0.049
+        ],
+        "center": [
+          0.0,
+          0.79275,
+          0.42
+        ]
+      }
+    }
+  ]
+}
