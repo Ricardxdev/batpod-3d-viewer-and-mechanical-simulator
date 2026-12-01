@@ -5,6 +5,7 @@ import path from 'node:path';
 const rootDir = import.meta.dirname;
 
 export default defineConfig({
+  base: '/batpod-3d-viewer-and-mechanical-simulator/',
   plugins: [react()],
   resolve: {
     alias: {
