@@ -1,5 +1,6 @@
 import datumsRaw from '@specs/datums.json';
 import transformationRaw from '@specs/transformation.json';
+import { assetUrl } from './assets';
 import type {
   CameraPresetId,
   CameraPresetSpec,
@@ -50,12 +51,12 @@ export const PART_LABELS: Readonly<Record<PartId, string>> = {
 };
 
 export const PART_MODEL_URLS: Readonly<Record<PartId, string>> = {
-  chassis: '/models/chassis.glb',
-  front_assembly: '/models/front_assembly.glb',
-  rear_powertrain: '/models/rear_powertrain.glb',
-  ergonomics: '/models/ergonomics.glb',
-  armor_aero: '/models/armor_aero.glb',
-  weapons: '/models/weapons.glb',
+  chassis: assetUrl('/models/chassis.glb'),
+  front_assembly: assetUrl('/models/front_assembly.glb'),
+  rear_powertrain: assetUrl('/models/rear_powertrain.glb'),
+  ergonomics: assetUrl('/models/ergonomics.glb'),
+  armor_aero: assetUrl('/models/armor_aero.glb'),
+  weapons: assetUrl('/models/weapons.glb'),
 };
 
 export const ALL_JOINT_IDS: readonly string[] = Object.keys(TRANSFORMATION_SPEC.joints);

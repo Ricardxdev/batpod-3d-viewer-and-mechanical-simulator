@@ -6,6 +6,7 @@ import {
   TRANSFORMATION_SPEC,
 } from '../core/spec-loader';
 import type { CameraPresetId, FooterTabId, ModeId, PartId } from '../core/types';
+import { assetUrl } from '../core/assets';
 import { useBatpodStore } from '../simulation/store';
 
 interface ModeCardMeta {
@@ -24,7 +25,7 @@ const MODE_CARDS: readonly ModeCardMeta[] = [
     id: 'cruise',
     title: 'STANDARD',
     subtitle: 'Core Pursuit',
-    thumb: '/thumbs/cruise.png',
+    thumb: assetUrl('/thumbs/cruise.png'),
     topSpeedKmh: 320,
     stealthRangeKm: 280,
     weightKg: 600,
@@ -34,7 +35,7 @@ const MODE_CARDS: readonly ModeCardMeta[] = [
     id: 'pursuit',
     title: 'PURSUIT MODE',
     subtitle: 'High-Speed Aero',
-    thumb: '/thumbs/pursuit.png',
+    thumb: assetUrl('/thumbs/pursuit.png'),
     topSpeedKmh: 355,
     stealthRangeKm: 240,
     weightKg: 585,
@@ -44,7 +45,7 @@ const MODE_CARDS: readonly ModeCardMeta[] = [
     id: 'combat',
     title: 'COMBAT MODE',
     subtitle: 'Weapon Systems',
-    thumb: '/thumbs/combat.png',
+    thumb: assetUrl('/thumbs/combat.png'),
     topSpeedKmh: 300,
     stealthRangeKm: 250,
     weightKg: 690,
@@ -54,7 +55,7 @@ const MODE_CARDS: readonly ModeCardMeta[] = [
     id: 'crab_strafe',
     title: 'TACTICAL CRAB',
     subtitle: '90° Hub-Pivot',
-    thumb: '/thumbs/crab_strafe.png',
+    thumb: assetUrl('/thumbs/crab_strafe.png'),
     topSpeedKmh: 95,
     stealthRangeKm: 310,
     weightKg: 655,
