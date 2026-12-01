@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.1.0",
+  "total_vehicle_tris": 525108,
+  "total_batched_meshes": 391,
+  "parts": {
+    "chassis": {
+      "tris": 56472,
+      "meshes": 20,
+      "unbatched_meshes": 376,
+      "glb_kb": 1104.3,
+      "joints": 3
+    },
+    "front_assembly": {
+      "tris": 128844,
+      "meshes": 68,
+      "unbatched_meshes": 280,
+      "glb_kb": 2351.2,
+      "joints": 11
+    },
+    "rear_powertrain": {
+      "tris": 121256,
+      "meshes": 80,
+      "unbatched_meshes": 270,
+      "glb_kb": 2198.9,
+      "joints": 16
+    },
+    "ergonomics": {
+      "tris": 86324,
+      "meshes": 83,
+      "unbatched_meshes": 362,
+      "glb_kb": 1579.0,
+      "joints": 10
+    },
+    "armor_aero": {
+      "tris": 48972,
+      "meshes": 63,
+      "unbatched_meshes": 331,
+      "glb_kb": 890.7,
+      "joints": 9
+    },
+    "weapons": {
+      "tris": 83240,
+      "meshes": 77,
+      "unbatched_meshes": 362,
+      "glb_kb": 1417.4,
+      "joints": 13
+    }
+  },
+  "joint_validation": {
+    "total_expected": 62,
+    "found": 62,
+    "missing": [],
+    "max_position_error_mm": 0.0,
+    "tolerance_mm": 1.0,
+    "position_violations": [],
+    "pass": true
+  },
+  "ground_contact": {
+    "front_tire_min_y_m": 6e-05,
+    "rear_tire_min_y_m": 5e-05,
+    "chassis_belly_min_y_m": 0.192,
+    "front_contact_pass": true,
+    "rear_contact_pass": true,
+    "belly_clearance_pass": true
+  },
+  "all_modes_grounded": true,
+  "modes": {
+    "cruise": {
+      "full_aabb_gltf": {
+        "min": [
+          -0.45287,
+          5e-05,
+          -1.46495
+        ],
+        "max": [
+          0.45287,
+          1.02933,
+          1.46494
+        ],
+        "size": [
+          0.90573,
+          1.02928,
+          2.92988
+        ],
+        "center": [
+          0.0,
+          0.51469,
+          -1e-05
+        ]
+      },
+      "front_min_y_m": 6e-05,
+      "rear_min_y_m": 5e-05,
+      "grounded_pass": true,
+      "render_sheet": "docs/renders/full_assembly_cruise.png",
+      "thumbnail": "public/thumbs/cruise.png"
+    },
+    "pursuit": {
+      "full_aabb_gltf": {
+        "min": [
+          -0.45287,
+          -0.04321,
+          -1.5891
+        ],
+        "max": [
+          0.45287,
+          1.00942,
+          1.66745
+        ],
+        "size": [
+          0.90573,
+          1.05263,
+          3.25655
+        ],
+        "center": [
+          0.0,
+          0.48311,
+          0.03917
+        ]
+      },
+      "front_min_y_m": 0.00017,
+      "rear_min_y_m": 0.00014,
+      "grounded_pass": true,
+      "render_sheet": "docs/renders/full_assembly_pursuit.png",
+      "thumbnail": "public/thumbs/pursuit.png"
+    },
+    "combat": {
+      "full_aabb_gltf": {
+        "min": [
+          -0.45287,
+          5e-05,
+          -1.46495
+        ],
+        "max": [
+          0.45287,
+          1.02933,
+          1.50494
+        ],
+        "size": [
+          0.90573,
+          1.02928,
+          2.96988
+        ],
+        "center": [
+          0.0,
+          0.51469,
+          0.01999
+        ]
+      },
+      "front_min_y_m": 6e-05,
+      "rear_min_y_m": 5e-05,
+      "grounded_pass": true,
+      "render_sheet": "docs/renders/full_assembly_combat.png",
+      "thumbnail": "public/thumbs/combat.png"
+    },
+    "crab_strafe": {
+      "full_aabb_gltf": {
+        "min": [
+          -0.45287,
+          5e-05,
+          -1.462
+        ],
+        "max": [
+          0.45287,
+          1.02933,
+          1.4555
+        ],
+        "size": [
+          0.90573,
+          1.02928,
+          2.9175
+        ],
+        "center": [
+          0.0,
+          0.51469,
+          -0.00325
+        ]
+      },
+      "front_min_y_m": 6e-05,
+      "rear_min_y_m": 5e-05,
+      "grounded_pass": true,
+      "render_sheet": "docs/renders/full_assembly_crab_strafe.png",
+      "thumbnail": "public/thumbs/crab_strafe.png"
+    }
+  },
+  "overall_pass": true
+}

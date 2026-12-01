@@ -1,0 +1,10562 @@
+{
+  "part_id": "chassis",
+  "glb_file": "chassis.glb",
+  "glb_size_bytes": 1130820,
+  "object_count": 400,
+  "mesh_count": 20,
+  "unbatched_mesh_count": 376,
+  "total_verts": 29160,
+  "total_tris": 56472,
+  "aabb_gltf": {
+    "min": [
+      -0.238,
+      0.192,
+      -0.47
+    ],
+    "max": [
+      0.238,
+      0.724,
+      0.543
+    ],
+    "size": [
+      0.476,
+      0.532,
+      1.013
+    ],
+    "center": [
+      0.0,
+      0.458,
+      0.0365
+    ]
+  },
+  "joints": {
+    "JNT_CHASSIS_ROOT": {
+      "world_pos_gltf": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "parent": null,
+      "meta": {
+        "part": "chassis",
+        "type": "prismatic",
+        "axis": "[0.0, 1.0, 0.0]",
+        "world_pos_gltf": "[0.0, 0.0, 0.0]",
+        "min": -0.11,
+        "max": 0.03,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": -0.055, \"combat\": 0.0, \"crab_strafe\": 0.0}",
+        "notes": "Main chassis vertical ride-height / suspension heave frame at ground origin; drops -0.055 m in Pursuit while front/rear swingarms compensate to keep tires at y=0.000 m."
+      }
+    },
+    "JNT_SPINE_FRONT_EXTEND": {
+      "world_pos_gltf": [
+        0.0,
+        0.56,
+        0.36
+      ],
+      "parent": "JNT_CHASSIS_ROOT",
+      "meta": {
+        "part": "chassis",
+        "parent": "JNT_CHASSIS_ROOT",
+        "type": "prismatic",
+        "axis": "[0.0, 0.0, 1.0]",
+        "world_pos_gltf": "[0.0, 0.56, 0.36]",
+        "min": 0.0,
+        "max": 0.14,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": 0.14, \"combat\": 0.04, \"crab_strafe\": 0.1}",
+        "notes": "Forward telescoping titanium-carbon inner spine rail (340 mm nested length -> 200 mm structural engagement at +0.14 m max extension)."
+      }
+    },
+    "JNT_SPINE_REAR_EXTEND": {
+      "world_pos_gltf": [
+        0.0,
+        0.48,
+        -0.36
+      ],
+      "parent": "JNT_CHASSIS_ROOT",
+      "meta": {
+        "part": "chassis",
+        "parent": "JNT_CHASSIS_ROOT",
+        "type": "prismatic",
+        "axis": "[0.0, 0.0, 1.0]",
+        "world_pos_gltf": "[0.0, 0.48, -0.36]",
+        "min": -0.1,
+        "max": 0.0,
+        "units": "m",
+        "targets": "{\"cruise\": 0.0, \"pursuit\": -0.09, \"combat\": 0.0, \"crab_strafe\": -0.1}",
+        "notes": "Rearward telescoping inner spine rail (300 mm nested length -> 200 mm structural engagement at -0.10 m max extension); carries rear suspension bogie while powertrain & thruster stay fixed on chassis core."
+      }
+    }
+  },
+  "datums": {
+    "DATUM_CHASSIS_CORE_CENTER": [
+      0.0,
+      0.46,
+      -0.0
+    ],
+    "DATUM_FOOTPEG_L": [
+      0.28,
+      0.31,
+      -0.22
+    ],
+    "DATUM_FOOTPEG_R": [
+      -0.28,
+      0.31,
+      -0.22
+    ],
+    "DATUM_POWERTRAIN_MOUNT": [
+      0.0,
+      0.38,
+      -0.14
+    ],
+    "DATUM_SADDLE_PIVOT_FRONT": [
+      0.0,
+      0.67,
+      0.06
+    ],
+    "DATUM_SADDLE_PIVOT_REAR": [
+      0.0,
+      0.64,
+      -0.26
+    ],
+    "DATUM_SPINE_FRONT_HYD_BASE_L": [
+      0.085,
+      0.56,
+      0.02
+    ],
+    "DATUM_SPINE_FRONT_HYD_BASE_R": [
+      -0.085,
+      0.56,
+      0.02
+    ],
+    "DATUM_SPINE_REAR_HYD_BASE": [
+      0.0,
+      0.52,
+      -0.06
+    ],
+    "DATUM_WEAPON_BAY_MOUNT_L": [
+      0.28,
+      0.68,
+      0.46
+    ],
+    "DATUM_WEAPON_BAY_MOUNT_R": [
+      -0.28,
+      0.68,
+      0.46
+    ],
+    "DATUM_SPINE_FRONT_HYD_ROD_L": [
+      0.085,
+      0.56,
+      0.44
+    ],
+    "DATUM_SPINE_FRONT_HYD_ROD_R": [
+      -0.085,
+      0.56,
+      0.44
+    ],
+    "DATUM_SPINE_FRONT_RAIL_BASE": [
+      0.0,
+      0.56,
+      0.36
+    ],
+    "DATUM_STEERING_HEAD_BOT": [
+      0.0,
+      0.54,
+      0.59795
+    ],
+    "DATUM_STEERING_HEAD_TOP": [
+      0.0,
+      0.76,
+      0.5
+    ],
+    "DATUM_REAR_SHOCK_UPPER": [
+      0.0,
+      0.68,
+      -0.38
+    ],
+    "DATUM_REAR_SWINGARM_PIVOT_L": [
+      0.17,
+      0.44,
+      -0.44
+    ],
+    "DATUM_REAR_SWINGARM_PIVOT_R": [
+      -0.17,
+      0.44,
+      -0.44
+    ],
+    "DATUM_SPINE_REAR_HYD_ROD": [
+      0.0,
+      0.52,
+      -0.39
+    ],
+    "DATUM_SPINE_REAR_RAIL_BASE": [
+      0.0,
+      0.48,
+      -0.36
+    ]
+  },
+  "meshes": [
+    {
+      "name": "Chassis_BatteryCellBand_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.129,
+          0.329,
+          0.1
+        ],
+        "max": [
+          0.129,
+          0.351,
+          0.17
+        ],
+        "size": [
+          0.258,
+          0.022,
+          0.07
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BatteryCellBand_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.129,
+          0.329,
+          0.175
+        ],
+        "max": [
+          0.129,
+          0.351,
+          0.245
+        ],
+        "size": [
+          0.258,
+          0.022,
+          0.07
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BatteryCellBand_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.129,
+          0.329,
+          0.25
+        ],
+        "max": [
+          0.129,
+          0.351,
+          0.32
+        ],
+        "size": [
+          0.258,
+          0.022,
+          0.07
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.285
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BatteryCellBand_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.129,
+          0.329,
+          0.325
+        ],
+        "max": [
+          0.129,
+          0.351,
+          0.395
+        ],
+        "size": [
+          0.258,
+          0.022,
+          0.07
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BatteryCellModule_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.124,
+          0.2425,
+          0.103
+        ],
+        "max": [
+          0.124,
+          0.4375,
+          0.167
+        ],
+        "size": [
+          0.248,
+          0.195,
+          0.064
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BatteryCellModule_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.124,
+          0.2425,
+          0.178
+        ],
+        "max": [
+          0.124,
+          0.4375,
+          0.242
+        ],
+        "size": [
+          0.248,
+          0.195,
+          0.064
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BatteryCellModule_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.124,
+          0.2425,
+          0.253
+        ],
+        "max": [
+          0.124,
+          0.4375,
+          0.317
+        ],
+        "size": [
+          0.248,
+          0.195,
+          0.064
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.285
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BatteryCellModule_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.124,
+          0.2425,
+          0.328
+        ],
+        "max": [
+          0.124,
+          0.4375,
+          0.392
+        ],
+        "size": [
+          0.248,
+          0.195,
+          0.064
+        ],
+        "center": [
+          0.0,
+          0.34,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BellySkidPlate",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.162,
+          0.192,
+          -0.46072
+        ],
+        "max": [
+          0.162,
+          0.33478,
+          0.51374
+        ],
+        "size": [
+          0.324,
+          0.14278,
+          0.97447
+        ],
+        "center": [
+          0.0,
+          0.26339,
+          0.02651
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BellySkidStrake_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.1255,
+          0.192,
+          -0.3495
+        ],
+        "max": [
+          -0.1105,
+          0.204,
+          0.3855
+        ],
+        "size": [
+          0.015,
+          0.012,
+          0.735
+        ],
+        "center": [
+          -0.118,
+          0.198,
+          0.018
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BellySkidStrake_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0665,
+          0.192,
+          -0.3495
+        ],
+        "max": [
+          -0.0515,
+          0.204,
+          0.3855
+        ],
+        "size": [
+          0.015,
+          0.012,
+          0.735
+        ],
+        "center": [
+          -0.059,
+          0.198,
+          0.018
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BellySkidStrake_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0075,
+          0.192,
+          -0.3495
+        ],
+        "max": [
+          0.0075,
+          0.204,
+          0.3855
+        ],
+        "size": [
+          0.015,
+          0.012,
+          0.735
+        ],
+        "center": [
+          0.0,
+          0.198,
+          0.018
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BellySkidStrake_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0515,
+          0.192,
+          -0.3495
+        ],
+        "max": [
+          0.0665,
+          0.204,
+          0.3855
+        ],
+        "size": [
+          0.015,
+          0.012,
+          0.735
+        ],
+        "center": [
+          0.059,
+          0.198,
+          0.018
+        ]
+      }
+    },
+    {
+      "name": "Chassis_BellySkidStrake_4",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.1105,
+          0.192,
+          -0.3495
+        ],
+        "max": [
+          0.1255,
+          0.204,
+          0.3855
+        ],
+        "size": [
+          0.015,
+          0.012,
+          0.735
+        ],
+        "center": [
+          0.118,
+          0.198,
+          0.018
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_0_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.10114,
+          0.455,
+          0.13086
+        ],
+        "max": [
+          0.10886,
+          0.4588,
+          0.13914
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          0.105,
+          0.4569,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_0_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.10886,
+          0.455,
+          0.13086
+        ],
+        "max": [
+          -0.10114,
+          0.4588,
+          0.13914
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          -0.105,
+          0.4569,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_1_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.10114,
+          0.455,
+          0.20586
+        ],
+        "max": [
+          0.10886,
+          0.4588,
+          0.21414
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          0.105,
+          0.4569,
+          0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_1_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.10886,
+          0.455,
+          0.20586
+        ],
+        "max": [
+          -0.10114,
+          0.4588,
+          0.21414
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          -0.105,
+          0.4569,
+          0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_2_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.10114,
+          0.455,
+          0.28086
+        ],
+        "max": [
+          0.10886,
+          0.4588,
+          0.28914
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          0.105,
+          0.4569,
+          0.285
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_2_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.10886,
+          0.455,
+          0.28086
+        ],
+        "max": [
+          -0.10114,
+          0.4588,
+          0.28914
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          -0.105,
+          0.4569,
+          0.285
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_3_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.10114,
+          0.455,
+          0.35586
+        ],
+        "max": [
+          0.10886,
+          0.4588,
+          0.36414
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          0.105,
+          0.4569,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTermBolt_3_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.10886,
+          0.455,
+          0.35586
+        ],
+        "max": [
+          -0.10114,
+          0.4588,
+          0.36414
+        ],
+        "size": [
+          0.00772,
+          0.0038,
+          0.00828
+        ],
+        "center": [
+          -0.105,
+          0.4569,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_0_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.093,
+          0.432,
+          0.124
+        ],
+        "max": [
+          0.117,
+          0.456,
+          0.146
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          0.105,
+          0.444,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_0_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.117,
+          0.432,
+          0.124
+        ],
+        "max": [
+          -0.093,
+          0.456,
+          0.146
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          -0.105,
+          0.444,
+          0.135
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_1_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.093,
+          0.432,
+          0.199
+        ],
+        "max": [
+          0.117,
+          0.456,
+          0.221
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          0.105,
+          0.444,
+          0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_1_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.117,
+          0.432,
+          0.199
+        ],
+        "max": [
+          -0.093,
+          0.456,
+          0.221
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          -0.105,
+          0.444,
+          0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_2_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.093,
+          0.432,
+          0.274
+        ],
+        "max": [
+          0.117,
+          0.456,
+          0.296
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          0.105,
+          0.444,
+          0.285
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_2_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.117,
+          0.432,
+          0.274
+        ],
+        "max": [
+          -0.093,
+          0.456,
+          0.296
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          -0.105,
+          0.444,
+          0.285
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_3_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.093,
+          0.432,
+          0.349
+        ],
+        "max": [
+          0.117,
+          0.456,
+          0.371
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          0.105,
+          0.444,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CellTerminal_3_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.117,
+          0.432,
+          0.349
+        ],
+        "max": [
+          -0.093,
+          0.456,
+          0.371
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.022
+        ],
+        "center": [
+          -0.105,
+          0.444,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CentralHydBulkhead",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.154,
+          0.508,
+          -0.024
+        ],
+        "max": [
+          0.154,
+          0.604,
+          0.012
+        ],
+        "size": [
+          0.308,
+          0.096,
+          0.036
+        ],
+        "center": [
+          0.0,
+          0.556,
+          -0.006
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CopperBusbarSide_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.127,
+          0.402,
+          0.1125
+        ],
+        "max": [
+          0.137,
+          0.428,
+          0.3775
+        ],
+        "size": [
+          0.01,
+          0.026,
+          0.265
+        ],
+        "center": [
+          0.132,
+          0.415,
+          0.245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CopperBusbarSide_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.137,
+          0.402,
+          0.1125
+        ],
+        "max": [
+          -0.127,
+          0.428,
+          0.3775
+        ],
+        "size": [
+          0.01,
+          0.026,
+          0.265
+        ],
+        "center": [
+          -0.132,
+          0.415,
+          0.245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CopperBusbarUpper_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.097,
+          0.443,
+          0.1025
+        ],
+        "max": [
+          0.113,
+          0.457,
+          0.3875
+        ],
+        "size": [
+          0.016,
+          0.014,
+          0.285
+        ],
+        "center": [
+          0.105,
+          0.45,
+          0.245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_CopperBusbarUpper_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.113,
+          0.443,
+          0.1025
+        ],
+        "max": [
+          -0.097,
+          0.457,
+          0.3875
+        ],
+        "size": [
+          0.016,
+          0.014,
+          0.285
+        ],
+        "center": [
+          -0.105,
+          0.45,
+          0.245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_DiagBezel_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.199,
+          0.606,
+          0.04
+        ],
+        "max": [
+          0.207,
+          0.622,
+          0.25
+        ],
+        "size": [
+          0.008,
+          0.016,
+          0.21
+        ],
+        "center": [
+          0.203,
+          0.614,
+          0.145
+        ]
+      }
+    },
+    {
+      "name": "Chassis_DiagBezel_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.207,
+          0.606,
+          0.04
+        ],
+        "max": [
+          -0.199,
+          0.622,
+          0.25
+        ],
+        "size": [
+          0.008,
+          0.016,
+          0.21
+        ],
+        "center": [
+          -0.203,
+          0.614,
+          0.145
+        ]
+      }
+    },
+    {
+      "name": "Chassis_DiagStripCyan_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.204,
+          0.6115,
+          0.052
+        ],
+        "max": [
+          0.208,
+          0.6165,
+          0.238
+        ],
+        "size": [
+          0.004,
+          0.005,
+          0.186
+        ],
+        "center": [
+          0.206,
+          0.614,
+          0.145
+        ]
+      }
+    },
+    {
+      "name": "Chassis_DiagStripCyan_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.208,
+          0.6115,
+          0.052
+        ],
+        "max": [
+          -0.204,
+          0.6165,
+          0.238
+        ],
+        "size": [
+          0.004,
+          0.005,
+          0.186
+        ],
+        "center": [
+          -0.206,
+          0.614,
+          0.145
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegAnchorBoss_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.224,
+          0.293,
+          -0.237
+        ],
+        "max": [
+          0.238,
+          0.327,
+          -0.203
+        ],
+        "size": [
+          0.014,
+          0.034,
+          0.034
+        ],
+        "center": [
+          0.231,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegAnchorBoss_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.293,
+          -0.237
+        ],
+        "max": [
+          -0.224,
+          0.327,
+          -0.203
+        ],
+        "size": [
+          0.014,
+          0.034,
+          0.034
+        ],
+        "center": [
+          -0.231,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_L_+0.02_+0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.32755,
+          -0.18278
+        ],
+        "max": [
+          0.238,
+          0.33645,
+          -0.17322
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.332,
+          -0.178
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_L_+0.02_-0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.32755,
+          -0.26678
+        ],
+        "max": [
+          0.238,
+          0.33645,
+          -0.25722
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.332,
+          -0.262
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_L_-0.02_+0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.28355,
+          -0.18278
+        ],
+        "max": [
+          0.238,
+          0.29245,
+          -0.17322
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.288,
+          -0.178
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_L_-0.02_-0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.28355,
+          -0.26678
+        ],
+        "max": [
+          0.238,
+          0.29245,
+          -0.25722
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.288,
+          -0.262
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_R_+0.02_+0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.32755,
+          -0.18278
+        ],
+        "max": [
+          -0.234,
+          0.33645,
+          -0.17322
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.332,
+          -0.178
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_R_+0.02_-0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.32755,
+          -0.26678
+        ],
+        "max": [
+          -0.234,
+          0.33645,
+          -0.25722
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.332,
+          -0.262
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_R_-0.02_+0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.28355,
+          -0.18278
+        ],
+        "max": [
+          -0.234,
+          0.29245,
+          -0.17322
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.288,
+          -0.178
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegBolt_R_-0.02_-0.04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.28355,
+          -0.26678
+        ],
+        "max": [
+          -0.234,
+          0.29245,
+          -0.25722
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.288,
+          -0.262
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegHangerBracket_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 70,
+      "tris": 136,
+      "aabb_gltf": {
+        "min": [
+          0.186,
+          0.26209,
+          -0.295
+        ],
+        "max": [
+          0.224,
+          0.36553,
+          -0.152
+        ],
+        "size": [
+          0.038,
+          0.10344,
+          0.143
+        ],
+        "center": [
+          0.205,
+          0.31381,
+          -0.2235
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegHangerBracket_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 70,
+      "tris": 136,
+      "aabb_gltf": {
+        "min": [
+          -0.224,
+          0.26209,
+          -0.295
+        ],
+        "max": [
+          -0.186,
+          0.36553,
+          -0.152
+        ],
+        "size": [
+          0.038,
+          0.10344,
+          0.143
+        ],
+        "center": [
+          -0.205,
+          0.31381,
+          -0.2235
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegMountPad_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.224,
+          0.274,
+          -0.279
+        ],
+        "max": [
+          0.236,
+          0.346,
+          -0.161
+        ],
+        "size": [
+          0.012,
+          0.072,
+          0.118
+        ],
+        "center": [
+          0.23,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FootpegMountPad_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.236,
+          0.274,
+          -0.279
+        ],
+        "max": [
+          -0.224,
+          0.346,
+          -0.161
+        ],
+        "size": [
+          0.012,
+          0.072,
+          0.118
+        ],
+        "center": [
+          -0.23,
+          0.31,
+          -0.22
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontBarrelReturnFitting_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.098,
+          0.55211,
+          0.26141
+        ],
+        "max": [
+          0.108,
+          0.56389,
+          0.27459
+        ],
+        "size": [
+          0.01,
+          0.01178,
+          0.01318
+        ],
+        "center": [
+          0.103,
+          0.558,
+          0.268
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontBarrelReturnFitting_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.108,
+          0.55211,
+          0.26141
+        ],
+        "max": [
+          -0.098,
+          0.56389,
+          0.27459
+        ],
+        "size": [
+          0.01,
+          0.01178,
+          0.01318
+        ],
+        "center": [
+          -0.103,
+          0.558,
+          0.268
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontBarrelSupplyFitting_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.08984,
+          0.53784,
+          0.05141
+        ],
+        "max": [
+          0.10616,
+          0.55416,
+          0.06459
+        ],
+        "size": [
+          0.01633,
+          0.01633,
+          0.01318
+        ],
+        "center": [
+          0.098,
+          0.546,
+          0.058
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontBarrelSupplyFitting_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.10616,
+          0.53784,
+          0.05141
+        ],
+        "max": [
+          -0.08984,
+          0.55416,
+          0.06459
+        ],
+        "size": [
+          0.01633,
+          0.01633,
+          0.01318
+        ],
+        "center": [
+          -0.098,
+          0.546,
+          0.058
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontBulkheadBridge_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0675,
+          0.615,
+          0.333
+        ],
+        "max": [
+          0.1625,
+          0.645,
+          0.377
+        ],
+        "size": [
+          0.095,
+          0.03,
+          0.044
+        ],
+        "center": [
+          0.115,
+          0.63,
+          0.355
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontBulkheadBridge_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.1625,
+          0.615,
+          0.333
+        ],
+        "max": [
+          -0.0675,
+          0.645,
+          0.377
+        ],
+        "size": [
+          0.095,
+          0.03,
+          0.044
+        ],
+        "center": [
+          -0.115,
+          0.63,
+          0.355
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontCollarBolt_L_+0.07",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05329,
+          0.62094,
+          0.373
+        ],
+        "max": [
+          0.06271,
+          0.63106,
+          0.3775
+        ],
+        "size": [
+          0.00943,
+          0.01012,
+          0.0045
+        ],
+        "center": [
+          0.058,
+          0.626,
+          0.37525
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontCollarBolt_L_-0.06",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05329,
+          0.49094,
+          0.373
+        ],
+        "max": [
+          0.06271,
+          0.50106,
+          0.3775
+        ],
+        "size": [
+          0.00943,
+          0.01012,
+          0.0045
+        ],
+        "center": [
+          0.058,
+          0.496,
+          0.37525
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontCollarBolt_R_+0.07",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.06271,
+          0.62094,
+          0.373
+        ],
+        "max": [
+          -0.05329,
+          0.63106,
+          0.3775
+        ],
+        "size": [
+          0.00943,
+          0.01012,
+          0.0045
+        ],
+        "center": [
+          -0.058,
+          0.626,
+          0.37525
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontCollarBolt_R_-0.06",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.06271,
+          0.49094,
+          0.373
+        ],
+        "max": [
+          -0.05329,
+          0.50106,
+          0.3775
+        ],
+        "size": [
+          0.00943,
+          0.01012,
+          0.0045
+        ],
+        "center": [
+          -0.058,
+          0.496,
+          0.37525
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontCollarLockLED",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.033,
+          0.639,
+          0.352
+        ],
+        "max": [
+          0.033,
+          0.643,
+          0.36
+        ],
+        "size": [
+          0.066,
+          0.004,
+          0.008
+        ],
+        "center": [
+          0.0,
+          0.641,
+          0.356
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontGuideCollar_Bot",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.074,
+          0.483,
+          0.338
+        ],
+        "max": [
+          0.074,
+          0.505,
+          0.374
+        ],
+        "size": [
+          0.148,
+          0.022,
+          0.036
+        ],
+        "center": [
+          0.0,
+          0.494,
+          0.356
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontGuideCollar_Side_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.05,
+          0.501,
+          0.338
+        ],
+        "max": [
+          0.068,
+          0.619,
+          0.374
+        ],
+        "size": [
+          0.018,
+          0.118,
+          0.036
+        ],
+        "center": [
+          0.059,
+          0.56,
+          0.356
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontGuideCollar_Side_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.068,
+          0.501,
+          0.338
+        ],
+        "max": [
+          -0.05,
+          0.619,
+          0.374
+        ],
+        "size": [
+          0.018,
+          0.118,
+          0.036
+        ],
+        "center": [
+          -0.059,
+          0.56,
+          0.356
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontGuideCollar_Top",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.074,
+          0.616,
+          0.338
+        ],
+        "max": [
+          0.074,
+          0.64,
+          0.374
+        ],
+        "size": [
+          0.148,
+          0.024,
+          0.036
+        ],
+        "center": [
+          0.0,
+          0.628,
+          0.356
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_L_EarBoss_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.101,
+          0.543,
+          0.003
+        ],
+        "max": [
+          0.11,
+          0.577,
+          0.037
+        ],
+        "size": [
+          0.009,
+          0.034,
+          0.034
+        ],
+        "center": [
+          0.1055,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_L_EarBoss_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.06,
+          0.543,
+          0.003
+        ],
+        "max": [
+          0.069,
+          0.577,
+          0.037
+        ],
+        "size": [
+          0.009,
+          0.034,
+          0.034
+        ],
+        "center": [
+          0.0645,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_L_EarWeb_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0974,
+          0.5519,
+          -0.006
+        ],
+        "max": [
+          0.1136,
+          0.5681,
+          0.02
+        ],
+        "size": [
+          0.0162,
+          0.0162,
+          0.026
+        ],
+        "center": [
+          0.1055,
+          0.56,
+          0.007
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_L_EarWeb_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0564,
+          0.5519,
+          -0.006
+        ],
+        "max": [
+          0.0726,
+          0.5681,
+          0.02
+        ],
+        "size": [
+          0.0162,
+          0.0162,
+          0.026
+        ],
+        "center": [
+          0.0645,
+          0.56,
+          0.007
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_L_PivotPin",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.054,
+          0.553,
+          0.013
+        ],
+        "max": [
+          0.116,
+          0.567,
+          0.027
+        ],
+        "size": [
+          0.062,
+          0.014,
+          0.014
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_R_EarBoss_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.069,
+          0.543,
+          0.003
+        ],
+        "max": [
+          -0.06,
+          0.577,
+          0.037
+        ],
+        "size": [
+          0.009,
+          0.034,
+          0.034
+        ],
+        "center": [
+          -0.0645,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_R_EarBoss_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.11,
+          0.543,
+          0.003
+        ],
+        "max": [
+          -0.101,
+          0.577,
+          0.037
+        ],
+        "size": [
+          0.009,
+          0.034,
+          0.034
+        ],
+        "center": [
+          -0.1055,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_R_EarWeb_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0726,
+          0.5519,
+          -0.006
+        ],
+        "max": [
+          -0.0564,
+          0.5681,
+          0.02
+        ],
+        "size": [
+          0.0162,
+          0.0162,
+          0.026
+        ],
+        "center": [
+          -0.0645,
+          0.56,
+          0.007
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_R_EarWeb_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.1136,
+          0.5519,
+          -0.006
+        ],
+        "max": [
+          -0.0974,
+          0.5681,
+          0.02
+        ],
+        "size": [
+          0.0162,
+          0.0162,
+          0.026
+        ],
+        "center": [
+          -0.1055,
+          0.56,
+          0.007
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydBaseClevis_R_PivotPin",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.116,
+          0.553,
+          0.013
+        ],
+        "max": [
+          -0.054,
+          0.567,
+          0.027
+        ],
+        "size": [
+          0.062,
+          0.014,
+          0.014
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydMidClamp_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          0.0625,
+          0.5375,
+          0.205
+        ],
+        "max": [
+          0.1075,
+          0.5825,
+          0.228
+        ],
+        "size": [
+          0.045,
+          0.045,
+          0.023
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.2165
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydMidClamp_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 288,
+      "tris": 576,
+      "aabb_gltf": {
+        "min": [
+          -0.1075,
+          0.5375,
+          0.205
+        ],
+        "max": [
+          -0.0625,
+          0.5825,
+          0.228
+        ],
+        "size": [
+          0.045,
+          0.045,
+          0.023
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.2165
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydMidClampWeb_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.102,
+          0.55,
+          0.2055
+        ],
+        "max": [
+          0.158,
+          0.57,
+          0.2275
+        ],
+        "size": [
+          0.056,
+          0.02,
+          0.022
+        ],
+        "center": [
+          0.13,
+          0.56,
+          0.2165
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontHydMidClampWeb_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.158,
+          0.55,
+          0.2055
+        ],
+        "max": [
+          -0.102,
+          0.57,
+          0.2275
+        ],
+        "size": [
+          0.056,
+          0.02,
+          0.022
+        ],
+        "center": [
+          -0.13,
+          0.56,
+          0.2165
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontKeelStealthProw",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 104,
+      "tris": 204,
+      "aabb_gltf": {
+        "min": [
+          -0.11687,
+          0.314,
+          0.44261
+        ],
+        "max": [
+          0.11687,
+          0.462,
+          0.538
+        ],
+        "size": [
+          0.23374,
+          0.148,
+          0.09539
+        ],
+        "center": [
+          0.0,
+          0.388,
+          0.49031
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontLowerBulkheadBridge_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0675,
+          0.479,
+          0.333
+        ],
+        "max": [
+          0.1625,
+          0.505,
+          0.377
+        ],
+        "size": [
+          0.095,
+          0.026,
+          0.044
+        ],
+        "center": [
+          0.115,
+          0.492,
+          0.355
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontLowerBulkheadBridge_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.1625,
+          0.479,
+          0.333
+        ],
+        "max": [
+          -0.0675,
+          0.505,
+          0.377
+        ],
+        "size": [
+          0.095,
+          0.026,
+          0.044
+        ],
+        "center": [
+          -0.115,
+          0.492,
+          0.355
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_L_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.01164,
+          0.32322,
+          0.49861
+        ],
+        "max": [
+          0.09636,
+          0.34078,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          0.054,
+          0.332,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_L_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.01164,
+          0.35622,
+          0.49861
+        ],
+        "max": [
+          0.09636,
+          0.37378,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          0.054,
+          0.365,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_L_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.01164,
+          0.38922,
+          0.49861
+        ],
+        "max": [
+          0.09636,
+          0.40678,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          0.054,
+          0.398,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_L_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.01164,
+          0.42222,
+          0.49861
+        ],
+        "max": [
+          0.09636,
+          0.43978,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          0.054,
+          0.431,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_R_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.09636,
+          0.32322,
+          0.49861
+        ],
+        "max": [
+          -0.01164,
+          0.34078,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          -0.054,
+          0.332,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_R_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.09636,
+          0.35622,
+          0.49861
+        ],
+        "max": [
+          -0.01164,
+          0.37378,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          -0.054,
+          0.365,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_R_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.09636,
+          0.38922,
+          0.49861
+        ],
+        "max": [
+          -0.01164,
+          0.40678,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          -0.054,
+          0.398,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwLouver_R_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.09636,
+          0.42222,
+          0.49861
+        ],
+        "max": [
+          -0.01164,
+          0.43978,
+          0.54139
+        ],
+        "size": [
+          0.08472,
+          0.01756,
+          0.04277
+        ],
+        "center": [
+          -0.054,
+          0.431,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontProwTiRidge",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.009,
+          0.307,
+          0.521
+        ],
+        "max": [
+          0.009,
+          0.469,
+          0.543
+        ],
+        "size": [
+          0.018,
+          0.162,
+          0.022
+        ],
+        "center": [
+          0.0,
+          0.388,
+          0.532
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontRampSkidRib_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.08,
+          0.19285,
+          0.39766
+        ],
+        "max": [
+          -0.064,
+          0.31615,
+          0.51634
+        ],
+        "size": [
+          0.016,
+          0.12329,
+          0.11867
+        ],
+        "center": [
+          -0.072,
+          0.2545,
+          0.457
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontRampSkidRib_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.008,
+          0.19285,
+          0.39766
+        ],
+        "max": [
+          0.008,
+          0.31615,
+          0.51634
+        ],
+        "size": [
+          0.016,
+          0.12329,
+          0.11867
+        ],
+        "center": [
+          0.0,
+          0.2545,
+          0.457
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontRampSkidRib_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.064,
+          0.19285,
+          0.39766
+        ],
+        "max": [
+          0.08,
+          0.31615,
+          0.51634
+        ],
+        "size": [
+          0.016,
+          0.12329,
+          0.11867
+        ],
+        "center": [
+          0.072,
+          0.2545,
+          0.457
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_L_Barrel",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.0685,
+          0.5435,
+          0.032
+        ],
+        "max": [
+          0.1015,
+          0.5765,
+          0.2804
+        ],
+        "size": [
+          0.033,
+          0.033,
+          0.2484
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.1562
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_L_BaseEndEye",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.07015,
+          0.54619,
+          0.00597
+        ],
+        "max": [
+          0.09985,
+          0.57381,
+          0.03402
+        ],
+        "size": [
+          0.0297,
+          0.02762,
+          0.02805
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_L_GlandCollar",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          0.06619,
+          0.54119,
+          0.2684
+        ],
+        "max": [
+          0.10381,
+          0.57881,
+          0.2944
+        ],
+        "size": [
+          0.03762,
+          0.03762,
+          0.026
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.2814
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_R_Barrel",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.1015,
+          0.5435,
+          0.032
+        ],
+        "max": [
+          -0.0685,
+          0.5765,
+          0.2804
+        ],
+        "size": [
+          0.033,
+          0.033,
+          0.2484
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.1562
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_R_BaseEndEye",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.09985,
+          0.54619,
+          0.00597
+        ],
+        "max": [
+          -0.07015,
+          0.57381,
+          0.03402
+        ],
+        "size": [
+          0.0297,
+          0.02762,
+          0.02805
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_R_GlandCollar",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.10381,
+          0.54119,
+          0.2684
+        ],
+        "max": [
+          -0.06619,
+          0.57881,
+          0.2944
+        ],
+        "size": [
+          0.03762,
+          0.03762,
+          0.026
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.2814
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkBase_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.1245,
+          0.261,
+          0.1105
+        ],
+        "max": [
+          0.1335,
+          0.409,
+          0.3855
+        ],
+        "size": [
+          0.009,
+          0.148,
+          0.275
+        ],
+        "center": [
+          0.129,
+          0.335,
+          0.248
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkBase_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.1335,
+          0.261,
+          0.1105
+        ],
+        "max": [
+          -0.1245,
+          0.409,
+          0.3855
+        ],
+        "size": [
+          0.009,
+          0.148,
+          0.275
+        ],
+        "center": [
+          -0.129,
+          0.335,
+          0.248
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_00",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.12225
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.12775
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.125
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_01",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.14475
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.15025
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.1475
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.16725
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.17275
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.17
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_03",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.18975
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.19525
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.1925
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.21225
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.21775
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.23475
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.24025
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.2375
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_06",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.25725
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.26275
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_07",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.27975
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.28525
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.2825
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_08",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.30225
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.30775
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.305
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_09",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.32475
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.33025
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.3275
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_10",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.34725
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.35275
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.35
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_L_11",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.133,
+          0.269,
+          0.36975
+        ],
+        "max": [
+          0.151,
+          0.401,
+          0.37525
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          0.142,
+          0.335,
+          0.3725
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_00",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.12225
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.12775
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.125
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_01",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.14475
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.15025
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.1475
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.16725
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.17275
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.17
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_03",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.18975
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.19525
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.1925
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.21225
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.21775
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.23475
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.24025
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.2375
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_06",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.25725
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.26275
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_07",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.27975
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.28525
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.2825
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_08",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.30225
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.30775
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.305
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_09",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.32475
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.33025
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.3275
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_10",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.34725
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.35275
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.35
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HeatSinkFin_R_11",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.151,
+          0.269,
+          0.36975
+        ],
+        "max": [
+          -0.133,
+          0.401,
+          0.37525
+        ],
+        "size": [
+          0.018,
+          0.132,
+          0.0055
+        ],
+        "center": [
+          -0.142,
+          0.335,
+          0.3725
+        ]
+      }
+    },
+    {
+      "name": "Chassis_HVPowerCable_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 600,
+      "tris": 1148,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HVPowerCable_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 600,
+      "tris": 1148,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HydHose_FrontReturn_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 600,
+      "tris": 1148,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HydHose_FrontReturn_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 600,
+      "tris": 1148,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HydHose_FrontSupply_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HydHose_FrontSupply_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HydHose_Rear_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HydHose_Rear_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 456,
+      "tris": 860,
+      "aabb_gltf": null
+    },
+    {
+      "name": "Chassis_HydraulicManifoldBlock",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.059,
+          0.457,
+          -0.021
+        ],
+        "max": [
+          0.059,
+          0.495,
+          0.031
+        ],
+        "size": [
+          0.118,
+          0.038,
+          0.052
+        ],
+        "center": [
+          0.0,
+          0.476,
+          0.005
+        ]
+      }
+    },
+    {
+      "name": "Chassis_LowerCrossMember_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.226,
+          0.393
+        ],
+        "max": [
+          0.156,
+          0.254,
+          0.427
+        ],
+        "size": [
+          0.312,
+          0.028,
+          0.034
+        ],
+        "center": [
+          0.0,
+          0.24,
+          0.41
+        ]
+      }
+    },
+    {
+      "name": "Chassis_LowerCrossMember_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.222,
+          0.069
+        ],
+        "max": [
+          0.156,
+          0.25,
+          0.101
+        ],
+        "size": [
+          0.312,
+          0.028,
+          0.032
+        ],
+        "center": [
+          0.0,
+          0.236,
+          0.085
+        ]
+      }
+    },
+    {
+      "name": "Chassis_LowerCrossMember_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.198,
+          -0.157
+        ],
+        "max": [
+          0.156,
+          0.214,
+          -0.123
+        ],
+        "size": [
+          0.312,
+          0.016,
+          0.034
+        ],
+        "center": [
+          0.0,
+          0.206,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_LowerCrossMember_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.213,
+          -0.359
+        ],
+        "max": [
+          0.156,
+          0.235,
+          -0.331
+        ],
+        "size": [
+          0.312,
+          0.022,
+          0.028
+        ],
+        "center": [
+          0.0,
+          0.224,
+          -0.345
+        ]
+      }
+    },
+    {
+      "name": "Chassis_ManifoldFitting_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.04763,
+          0.46971,
+          0.031
+        ],
+        "max": [
+          -0.03637,
+          0.48229,
+          0.044
+        ],
+        "size": [
+          0.01126,
+          0.01258,
+          0.013
+        ],
+        "center": [
+          -0.042,
+          0.476,
+          0.0375
+        ]
+      }
+    },
+    {
+      "name": "Chassis_ManifoldFitting_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.01963,
+          0.46971,
+          0.031
+        ],
+        "max": [
+          -0.00837,
+          0.48229,
+          0.044
+        ],
+        "size": [
+          0.01126,
+          0.01258,
+          0.013
+        ],
+        "center": [
+          -0.014,
+          0.476,
+          0.0375
+        ]
+      }
+    },
+    {
+      "name": "Chassis_ManifoldFitting_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.00837,
+          0.46971,
+          0.031
+        ],
+        "max": [
+          0.01963,
+          0.48229,
+          0.044
+        ],
+        "size": [
+          0.01126,
+          0.01258,
+          0.013
+        ],
+        "center": [
+          0.014,
+          0.476,
+          0.0375
+        ]
+      }
+    },
+    {
+      "name": "Chassis_ManifoldFitting_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.03637,
+          0.46971,
+          0.031
+        ],
+        "max": [
+          0.04763,
+          0.48229,
+          0.044
+        ],
+        "size": [
+          0.01126,
+          0.01258,
+          0.013
+        ],
+        "center": [
+          0.042,
+          0.476,
+          0.0375
+        ]
+      }
+    },
+    {
+      "name": "Chassis_MidRearSpineDeck",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 92,
+      "tris": 180,
+      "aabb_gltf": {
+        "min": [
+          -0.0875,
+          0.53892,
+          -0.345
+        ],
+        "max": [
+          0.0875,
+          0.62997,
+          0.08
+        ],
+        "size": [
+          0.175,
+          0.09105,
+          0.425
+        ],
+        "center": [
+          0.0,
+          0.58444,
+          -0.1325
+        ]
+      }
+    },
+    {
+      "name": "Chassis_MotorIsolatorBolt_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.138,
+          0.37114,
+          -0.149
+        ],
+        "max": [
+          0.166,
+          0.38886,
+          -0.131
+        ],
+        "size": [
+          0.028,
+          0.01773,
+          0.018
+        ],
+        "center": [
+          0.152,
+          0.38,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_MotorIsolatorBolt_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.166,
+          0.37114,
+          -0.149
+        ],
+        "max": [
+          -0.138,
+          0.38886,
+          -0.131
+        ],
+        "size": [
+          0.028,
+          0.01773,
+          0.018
+        ],
+        "center": [
+          -0.152,
+          0.38,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_MotorIsolatorOuter_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.142,
+          0.36,
+          -0.16
+        ],
+        "max": [
+          0.156,
+          0.4,
+          -0.12
+        ],
+        "size": [
+          0.014,
+          0.04,
+          0.04
+        ],
+        "center": [
+          0.149,
+          0.38,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_MotorIsolatorOuter_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.36,
+          -0.16
+        ],
+        "max": [
+          -0.142,
+          0.4,
+          -0.12
+        ],
+        "size": [
+          0.014,
+          0.04,
+          0.04
+        ],
+        "center": [
+          -0.149,
+          0.38,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_MotorMountConsole_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.146,
+          0.352,
+          -0.177
+        ],
+        "max": [
+          0.164,
+          0.408,
+          -0.103
+        ],
+        "size": [
+          0.018,
+          0.056,
+          0.074
+        ],
+        "center": [
+          0.155,
+          0.38,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_MotorMountConsole_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.164,
+          0.352,
+          -0.177
+        ],
+        "max": [
+          -0.146,
+          0.408,
+          -0.103
+        ],
+        "size": [
+          0.018,
+          0.056,
+          0.074
+        ],
+        "center": [
+          -0.155,
+          0.38,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_PDUStatusStrip_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0885,
+          0.451,
+          0.091
+        ],
+        "max": [
+          0.0935,
+          0.461,
+          0.139
+        ],
+        "size": [
+          0.005,
+          0.01,
+          0.048
+        ],
+        "center": [
+          0.091,
+          0.456,
+          0.115
+        ]
+      }
+    },
+    {
+      "name": "Chassis_PDUStatusStrip_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0935,
+          0.451,
+          0.091
+        ],
+        "max": [
+          -0.0885,
+          0.461,
+          0.139
+        ],
+        "size": [
+          0.005,
+          0.01,
+          0.048
+        ],
+        "center": [
+          -0.091,
+          0.456,
+          0.115
+        ]
+      }
+    },
+    {
+      "name": "Chassis_PowertrainCradleRail_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.147,
+          0.218,
+          -0.335
+        ],
+        "max": [
+          0.163,
+          0.238,
+          0.075
+        ],
+        "size": [
+          0.016,
+          0.02,
+          0.41
+        ],
+        "center": [
+          0.155,
+          0.228,
+          -0.13
+        ]
+      }
+    },
+    {
+      "name": "Chassis_PowertrainCradleRail_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.163,
+          0.218,
+          -0.335
+        ],
+        "max": [
+          -0.147,
+          0.238,
+          0.075
+        ],
+        "size": [
+          0.016,
+          0.02,
+          0.41
+        ],
+        "center": [
+          -0.155,
+          0.228,
+          -0.13
+        ]
+      }
+    },
+    {
+      "name": "Chassis_ReactorPDU",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.09,
+          0.435,
+          0.079
+        ],
+        "max": [
+          0.09,
+          0.477,
+          0.151
+        ],
+        "size": [
+          0.18,
+          0.042,
+          0.072
+        ],
+        "center": [
+          0.0,
+          0.456,
+          0.115
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearBarrelFitting_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.014,
+          0.51811,
+          -0.24459
+        ],
+        "max": [
+          0.024,
+          0.52989,
+          -0.23141
+        ],
+        "size": [
+          0.01,
+          0.01178,
+          0.01318
+        ],
+        "center": [
+          0.019,
+          0.524,
+          -0.238
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearBarrelFitting_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.024,
+          0.51811,
+          -0.24459
+        ],
+        "max": [
+          -0.014,
+          0.52989,
+          -0.23141
+        ],
+        "size": [
+          0.01,
+          0.01178,
+          0.01318
+        ],
+        "center": [
+          -0.019,
+          0.524,
+          -0.238
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearCollarBolt_L_0.428",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.12388,
+          0.42358,
+          -0.369
+        ],
+        "max": [
+          0.13212,
+          0.43242,
+          -0.365
+        ],
+        "size": [
+          0.00823,
+          0.00883,
+          0.004
+        ],
+        "center": [
+          0.128,
+          0.428,
+          -0.367
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearCollarBolt_L_0.524",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.12388,
+          0.51958,
+          -0.369
+        ],
+        "max": [
+          0.13212,
+          0.52842,
+          -0.365
+        ],
+        "size": [
+          0.00823,
+          0.00883,
+          0.004
+        ],
+        "center": [
+          0.128,
+          0.524,
+          -0.367
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearCollarBolt_R_0.428",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.13212,
+          0.42358,
+          -0.369
+        ],
+        "max": [
+          -0.12388,
+          0.43242,
+          -0.365
+        ],
+        "size": [
+          0.00823,
+          0.00883,
+          0.004
+        ],
+        "center": [
+          -0.128,
+          0.428,
+          -0.367
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearCollarBolt_R_0.524",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.13212,
+          0.51958,
+          -0.369
+        ],
+        "max": [
+          -0.12388,
+          0.52842,
+          -0.365
+        ],
+        "size": [
+          0.00823,
+          0.00883,
+          0.004
+        ],
+        "center": [
+          -0.128,
+          0.524,
+          -0.367
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearDiffuserCheek_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 62,
+      "tris": 120,
+      "aabb_gltf": {
+        "min": [
+          0.151,
+          0.20049,
+          -0.46125
+        ],
+        "max": [
+          0.169,
+          0.31137,
+          -0.32029
+        ],
+        "size": [
+          0.018,
+          0.11088,
+          0.14096
+        ],
+        "center": [
+          0.16,
+          0.25593,
+          -0.39077
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearDiffuserCheek_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 62,
+      "tris": 120,
+      "aabb_gltf": {
+        "min": [
+          -0.169,
+          0.20049,
+          -0.46125
+        ],
+        "max": [
+          -0.151,
+          0.31137,
+          -0.32029
+        ],
+        "size": [
+          0.018,
+          0.11088,
+          0.14096
+        ],
+        "center": [
+          -0.16,
+          0.25593,
+          -0.39077
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearDiffuserVane_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.1,
+          0.19461,
+          -0.46513
+        ],
+        "max": [
+          -0.09,
+          0.27739,
+          -0.35687
+        ],
+        "size": [
+          0.01,
+          0.08279,
+          0.10826
+        ],
+        "center": [
+          -0.095,
+          0.236,
+          -0.411
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearDiffuserVane_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.037,
+          0.19461,
+          -0.46513
+        ],
+        "max": [
+          -0.027,
+          0.27739,
+          -0.35687
+        ],
+        "size": [
+          0.01,
+          0.08279,
+          0.10826
+        ],
+        "center": [
+          -0.032,
+          0.236,
+          -0.411
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearDiffuserVane_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.027,
+          0.19461,
+          -0.46513
+        ],
+        "max": [
+          0.037,
+          0.27739,
+          -0.35687
+        ],
+        "size": [
+          0.01,
+          0.08279,
+          0.10826
+        ],
+        "center": [
+          0.032,
+          0.236,
+          -0.411
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearDiffuserVane_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.09,
+          0.19461,
+          -0.46513
+        ],
+        "max": [
+          0.1,
+          0.27739,
+          -0.35687
+        ],
+        "size": [
+          0.01,
+          0.08279,
+          0.10826
+        ],
+        "center": [
+          0.095,
+          0.236,
+          -0.411
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideBot_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.106,
+          0.422,
+          -0.365
+        ],
+        "max": [
+          0.154,
+          0.438,
+          -0.055
+        ],
+        "size": [
+          0.048,
+          0.016,
+          0.31
+        ],
+        "center": [
+          0.13,
+          0.43,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideBot_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.154,
+          0.422,
+          -0.365
+        ],
+        "max": [
+          -0.106,
+          0.438,
+          -0.055
+        ],
+        "size": [
+          0.048,
+          0.016,
+          0.31
+        ],
+        "center": [
+          -0.13,
+          0.43,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideCollarBot_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.1,
+          0.418,
+          -0.366
+        ],
+        "max": [
+          0.156,
+          0.438,
+          -0.338
+        ],
+        "size": [
+          0.056,
+          0.02,
+          0.028
+        ],
+        "center": [
+          0.128,
+          0.428,
+          -0.352
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideCollarBot_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.418,
+          -0.366
+        ],
+        "max": [
+          -0.1,
+          0.438,
+          -0.338
+        ],
+        "size": [
+          0.056,
+          0.02,
+          0.028
+        ],
+        "center": [
+          -0.128,
+          0.428,
+          -0.352
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideCollarTop_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.1,
+          0.514,
+          -0.366
+        ],
+        "max": [
+          0.156,
+          0.534,
+          -0.338
+        ],
+        "size": [
+          0.056,
+          0.02,
+          0.028
+        ],
+        "center": [
+          0.128,
+          0.524,
+          -0.352
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideCollarTop_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.156,
+          0.514,
+          -0.366
+        ],
+        "max": [
+          -0.1,
+          0.534,
+          -0.338
+        ],
+        "size": [
+          0.056,
+          0.02,
+          0.028
+        ],
+        "center": [
+          -0.128,
+          0.524,
+          -0.352
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideInnerWall_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.094,
+          0.43,
+          -0.365
+        ],
+        "max": [
+          0.106,
+          0.522,
+          -0.055
+        ],
+        "size": [
+          0.012,
+          0.092,
+          0.31
+        ],
+        "center": [
+          0.1,
+          0.476,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideInnerWall_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.106,
+          0.43,
+          -0.365
+        ],
+        "max": [
+          -0.094,
+          0.522,
+          -0.055
+        ],
+        "size": [
+          0.012,
+          0.092,
+          0.31
+        ],
+        "center": [
+          -0.1,
+          0.476,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideTop_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.106,
+          0.514,
+          -0.365
+        ],
+        "max": [
+          0.154,
+          0.53,
+          -0.055
+        ],
+        "size": [
+          0.048,
+          0.016,
+          0.31
+        ],
+        "center": [
+          0.13,
+          0.522,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearGuideTop_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.154,
+          0.514,
+          -0.365
+        ],
+        "max": [
+          -0.106,
+          0.53,
+          -0.055
+        ],
+        "size": [
+          0.048,
+          0.016,
+          0.31
+        ],
+        "center": [
+          -0.13,
+          0.522,
+          -0.21
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearHydBaseClevis_EarBoss_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.019,
+          0.499,
+          -0.081
+        ],
+        "max": [
+          0.03,
+          0.541,
+          -0.039
+        ],
+        "size": [
+          0.011,
+          0.042,
+          0.042
+        ],
+        "center": [
+          0.0245,
+          0.52,
+          -0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearHydBaseClevis_EarBoss_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.03,
+          0.499,
+          -0.081
+        ],
+        "max": [
+          -0.019,
+          0.541,
+          -0.039
+        ],
+        "size": [
+          0.011,
+          0.042,
+          0.042
+        ],
+        "center": [
+          -0.0245,
+          0.52,
+          -0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearHydBaseClevis_EarWeb_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0146,
+          0.51041,
+          -0.06248
+        ],
+        "max": [
+          0.0344,
+          0.54084,
+          -0.01395
+        ],
+        "size": [
+          0.0198,
+          0.03042,
+          0.04852
+        ],
+        "center": [
+          0.0245,
+          0.52563,
+          -0.03821
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearHydBaseClevis_EarWeb_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0344,
+          0.51041,
+          -0.06248
+        ],
+        "max": [
+          -0.0146,
+          0.54084,
+          -0.01395
+        ],
+        "size": [
+          0.0198,
+          0.03042,
+          0.04852
+        ],
+        "center": [
+          -0.0245,
+          0.52563,
+          -0.03821
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearHydBaseClevis_PivotPin",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.036,
+          0.5115,
+          -0.0685
+        ],
+        "max": [
+          0.036,
+          0.5285,
+          -0.0515
+        ],
+        "size": [
+          0.072,
+          0.017,
+          0.017
+        ],
+        "center": [
+          0.0,
+          0.52,
+          -0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearManifoldFitting_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.03237,
+          0.46971,
+          -0.03
+        ],
+        "max": [
+          0.04363,
+          0.48229,
+          -0.019
+        ],
+        "size": [
+          0.01126,
+          0.01258,
+          0.011
+        ],
+        "center": [
+          0.038,
+          0.476,
+          -0.0245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearManifoldFitting_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.04363,
+          0.46971,
+          -0.03
+        ],
+        "max": [
+          -0.03237,
+          0.48229,
+          -0.019
+        ],
+        "size": [
+          0.01126,
+          0.01258,
+          0.011
+        ],
+        "center": [
+          -0.038,
+          0.476,
+          -0.0245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearSpineHyd_Barrel",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.0185,
+          0.5015,
+          -0.2646
+        ],
+        "max": [
+          0.0185,
+          0.5385,
+          -0.072
+        ],
+        "size": [
+          0.037,
+          0.037,
+          0.1926
+        ],
+        "center": [
+          0.0,
+          0.52,
+          -0.1683
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearSpineHyd_BaseEndEye",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.01665,
+          0.50451,
+          -0.07572
+        ],
+        "max": [
+          0.01665,
+          0.53549,
+          -0.04428
+        ],
+        "size": [
+          0.0333,
+          0.03097,
+          0.03145
+        ],
+        "center": [
+          0.0,
+          0.52,
+          -0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearSpineHyd_GlandCollar",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 144,
+      "tris": 284,
+      "aabb_gltf": {
+        "min": [
+          -0.02109,
+          0.49891,
+          -0.2786
+        ],
+        "max": [
+          0.02109,
+          0.54109,
+          -0.2526
+        ],
+        "size": [
+          0.04218,
+          0.04218,
+          0.026
+        ],
+        "center": [
+          0.0,
+          0.52,
+          -0.2656
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleFrontBasePlate",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.048,
+          0.627,
+          0.024
+        ],
+        "max": [
+          0.048,
+          0.645,
+          0.096
+        ],
+        "size": [
+          0.096,
+          0.018,
+          0.072
+        ],
+        "center": [
+          0.0,
+          0.636,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleFrontBolt_+0.04_+0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.03388,
+          0.644,
+          0.07958
+        ],
+        "max": [
+          0.04212,
+          0.648,
+          0.08842
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          0.038,
+          0.646,
+          0.084
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleFrontBolt_+0.04_-0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.03388,
+          0.644,
+          0.03158
+        ],
+        "max": [
+          0.04212,
+          0.648,
+          0.04042
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          0.038,
+          0.646,
+          0.036
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleFrontBolt_-0.04_+0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.04212,
+          0.644,
+          0.07958
+        ],
+        "max": [
+          -0.03388,
+          0.648,
+          0.08842
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          -0.038,
+          0.646,
+          0.084
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleFrontBolt_-0.04_-0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.04212,
+          0.644,
+          0.03158
+        ],
+        "max": [
+          -0.03388,
+          0.648,
+          0.04042
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          -0.038,
+          0.646,
+          0.036
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotFront_EarBoss_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.018,
+          0.651,
+          0.041
+        ],
+        "max": [
+          0.031,
+          0.689,
+          0.079
+        ],
+        "size": [
+          0.013,
+          0.038,
+          0.038
+        ],
+        "center": [
+          0.0245,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotFront_EarBoss_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.651,
+          0.041
+        ],
+        "max": [
+          -0.018,
+          0.689,
+          0.079
+        ],
+        "size": [
+          0.013,
+          0.038,
+          0.038
+        ],
+        "center": [
+          -0.0245,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotFront_EarWeb_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0128,
+          0.642,
+          0.0483
+        ],
+        "max": [
+          0.0362,
+          0.67,
+          0.0717
+        ],
+        "size": [
+          0.0234,
+          0.028,
+          0.0234
+        ],
+        "center": [
+          0.0245,
+          0.656,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotFront_EarWeb_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0362,
+          0.642,
+          0.0483
+        ],
+        "max": [
+          -0.0128,
+          0.67,
+          0.0717
+        ],
+        "size": [
+          0.0234,
+          0.028,
+          0.0234
+        ],
+        "center": [
+          -0.0245,
+          0.656,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotFront_PivotPin",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.037,
+          0.6615,
+          0.0515
+        ],
+        "max": [
+          0.037,
+          0.6785,
+          0.0685
+        ],
+        "size": [
+          0.074,
+          0.017,
+          0.017
+        ],
+        "center": [
+          0.0,
+          0.67,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotRear_EarBoss_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.018,
+          0.621,
+          -0.279
+        ],
+        "max": [
+          0.031,
+          0.659,
+          -0.241
+        ],
+        "size": [
+          0.013,
+          0.038,
+          0.038
+        ],
+        "center": [
+          0.0245,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotRear_EarBoss_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.621,
+          -0.279
+        ],
+        "max": [
+          -0.018,
+          0.659,
+          -0.241
+        ],
+        "size": [
+          0.013,
+          0.038,
+          0.038
+        ],
+        "center": [
+          -0.0245,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotRear_EarWeb_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0128,
+          0.608,
+          -0.2717
+        ],
+        "max": [
+          0.0362,
+          0.64,
+          -0.2483
+        ],
+        "size": [
+          0.0234,
+          0.032,
+          0.0234
+        ],
+        "center": [
+          0.0245,
+          0.624,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotRear_EarWeb_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0362,
+          0.608,
+          -0.2717
+        ],
+        "max": [
+          -0.0128,
+          0.64,
+          -0.2483
+        ],
+        "size": [
+          0.0234,
+          0.032,
+          0.0234
+        ],
+        "center": [
+          -0.0245,
+          0.624,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddlePivotRear_PivotPin",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.037,
+          0.6315,
+          -0.2685
+        ],
+        "max": [
+          0.037,
+          0.6485,
+          -0.2515
+        ],
+        "size": [
+          0.074,
+          0.017,
+          0.017
+        ],
+        "center": [
+          0.0,
+          0.64,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleRearBasePlate",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.048,
+          0.596,
+          -0.296
+        ],
+        "max": [
+          0.048,
+          0.612,
+          -0.224
+        ],
+        "size": [
+          0.096,
+          0.016,
+          0.072
+        ],
+        "center": [
+          0.0,
+          0.604,
+          -0.26
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleRearBolt_+0.04_+0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.03388,
+          0.611,
+          -0.24042
+        ],
+        "max": [
+          0.04212,
+          0.615,
+          -0.23158
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          0.038,
+          0.613,
+          -0.236
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleRearBolt_+0.04_-0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.03388,
+          0.611,
+          -0.28842
+        ],
+        "max": [
+          0.04212,
+          0.615,
+          -0.27958
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          0.038,
+          0.613,
+          -0.284
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleRearBolt_-0.04_+0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.04212,
+          0.611,
+          -0.24042
+        ],
+        "max": [
+          -0.03388,
+          0.615,
+          -0.23158
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          -0.038,
+          0.613,
+          -0.236
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SaddleRearBolt_-0.04_-0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.04212,
+          0.611,
+          -0.28842
+        ],
+        "max": [
+          -0.03388,
+          0.615,
+          -0.27958
+        ],
+        "size": [
+          0.00823,
+          0.004,
+          0.00883
+        ],
+        "center": [
+          -0.038,
+          0.613,
+          -0.284
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SideSparPlate_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 248,
+      "tris": 508,
+      "aabb_gltf": {
+        "min": [
+          0.156,
+          0.198,
+          -0.415
+        ],
+        "max": [
+          0.188,
+          0.695,
+          0.535
+        ],
+        "size": [
+          0.032,
+          0.497,
+          0.95
+        ],
+        "center": [
+          0.172,
+          0.4465,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SideSparPlate_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 248,
+      "tris": 508,
+      "aabb_gltf": {
+        "min": [
+          -0.188,
+          0.198,
+          -0.415
+        ],
+        "max": [
+          -0.156,
+          0.695,
+          0.535
+        ],
+        "size": [
+          0.032,
+          0.497,
+          0.95
+        ],
+        "center": [
+          -0.172,
+          0.4465,
+          0.06
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_00",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.65918,
+          0.45875
+        ],
+        "max": [
+          0.2072,
+          0.67082,
+          0.47125
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2046,
+          0.665,
+          0.465
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_01",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.64618,
+          0.35375
+        ],
+        "max": [
+          0.2072,
+          0.65782,
+          0.36625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2046,
+          0.652,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.61018,
+          0.23875
+        ],
+        "max": [
+          0.2072,
+          0.62182,
+          0.25125
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2046,
+          0.616,
+          0.245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_03",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.60618,
+          0.10375
+        ],
+        "max": [
+          0.2072,
+          0.61782,
+          0.11625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2046,
+          0.612,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.60018,
+          -0.04625
+        ],
+        "max": [
+          0.2072,
+          0.61182,
+          -0.03375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2046,
+          0.606,
+          -0.04
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.58918,
+          -0.20125
+        ],
+        "max": [
+          0.2072,
+          0.60082,
+          -0.18875
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2046,
+          0.595,
+          -0.195
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_06",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.202,
+          0.54218,
+          -0.34125
+        ],
+        "max": [
+          0.2072,
+          0.55382,
+          -0.32875
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2046,
+          0.548,
+          -0.335
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_07",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.21218,
+          0.37875
+        ],
+        "max": [
+          0.2052,
+          0.22382,
+          0.39125
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.218,
+          0.385
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_08",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.21218,
+          0.24375
+        ],
+        "max": [
+          0.2052,
+          0.22382,
+          0.25625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.218,
+          0.25
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_09",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.21218,
+          0.10375
+        ],
+        "max": [
+          0.2052,
+          0.22382,
+          0.11625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.218,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_10",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.21218,
+          -0.04625
+        ],
+        "max": [
+          0.2052,
+          0.22382,
+          -0.03375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.218,
+          -0.04
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_11",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.21218,
+          -0.18625
+        ],
+        "max": [
+          0.2052,
+          0.22382,
+          -0.17375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.218,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_12",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.21218,
+          -0.31625
+        ],
+        "max": [
+          0.2052,
+          0.22382,
+          -0.30375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.218,
+          -0.31
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_13",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.47418,
+          0.45375
+        ],
+        "max": [
+          0.2052,
+          0.48582,
+          0.46625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.48,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_14",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.35918,
+          0.10375
+        ],
+        "max": [
+          0.2052,
+          0.37082,
+          0.11625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.365,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_L_15",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.2,
+          0.38418,
+          -0.16625
+        ],
+        "max": [
+          0.2052,
+          0.39582,
+          -0.15375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          0.2026,
+          0.39,
+          -0.16
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_00",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2072,
+          0.65918,
+          0.45875
+        ],
+        "max": [
+          -0.202,
+          0.67082,
+          0.47125
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2046,
+          0.665,
+          0.465
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_01",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2072,
+          0.64618,
+          0.35375
+        ],
+        "max": [
+          -0.202,
+          0.65782,
+          0.36625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2046,
+          0.652,
+          0.36
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2072,
+          0.61018,
+          0.23875
+        ],
+        "max": [
+          -0.202,
+          0.62182,
+          0.25125
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2046,
+          0.616,
+          0.245
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_03",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2072,
+          0.60618,
+          0.10375
+        ],
+        "max": [
+          -0.202,
+          0.61782,
+          0.11625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2046,
+          0.612,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_04",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2072,
+          0.60018,
+          -0.04625
+        ],
+        "max": [
+          -0.202,
+          0.61182,
+          -0.03375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2046,
+          0.606,
+          -0.04
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2072,
+          0.58918,
+          -0.20125
+        ],
+        "max": [
+          -0.202,
+          0.60082,
+          -0.18875
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2046,
+          0.595,
+          -0.195
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_06",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2072,
+          0.54218,
+          -0.34125
+        ],
+        "max": [
+          -0.202,
+          0.55382,
+          -0.32875
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2046,
+          0.548,
+          -0.335
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_07",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.21218,
+          0.37875
+        ],
+        "max": [
+          -0.2,
+          0.22382,
+          0.39125
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.218,
+          0.385
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_08",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.21218,
+          0.24375
+        ],
+        "max": [
+          -0.2,
+          0.22382,
+          0.25625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.218,
+          0.25
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_09",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.21218,
+          0.10375
+        ],
+        "max": [
+          -0.2,
+          0.22382,
+          0.11625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.218,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_10",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.21218,
+          -0.04625
+        ],
+        "max": [
+          -0.2,
+          0.22382,
+          -0.03375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.218,
+          -0.04
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_11",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.21218,
+          -0.18625
+        ],
+        "max": [
+          -0.2,
+          0.22382,
+          -0.17375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.218,
+          -0.18
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_12",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.21218,
+          -0.31625
+        ],
+        "max": [
+          -0.2,
+          0.22382,
+          -0.30375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.218,
+          -0.31
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_13",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.47418,
+          0.45375
+        ],
+        "max": [
+          -0.2,
+          0.48582,
+          0.46625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.48,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_14",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.35918,
+          0.10375
+        ],
+        "max": [
+          -0.2,
+          0.37082,
+          0.11625
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.365,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparBolt_R_15",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2052,
+          0.38418,
+          -0.16625
+        ],
+        "max": [
+          -0.2,
+          0.39582,
+          -0.15375
+        ],
+        "size": [
+          0.0052,
+          0.01165,
+          0.0125
+        ],
+        "center": [
+          -0.2026,
+          0.39,
+          -0.16
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparLowerTiRail_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          0.187,
+          0.204,
+          -0.33422
+        ],
+        "max": [
+          0.201,
+          0.31926,
+          0.48714
+        ],
+        "size": [
+          0.014,
+          0.11526,
+          0.82136
+        ],
+        "center": [
+          0.194,
+          0.26163,
+          0.07646
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparLowerTiRail_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 84,
+      "tris": 164,
+      "aabb_gltf": {
+        "min": [
+          -0.201,
+          0.204,
+          -0.33422
+        ],
+        "max": [
+          -0.187,
+          0.31926,
+          0.48714
+        ],
+        "size": [
+          0.014,
+          0.11526,
+          0.82136
+        ],
+        "center": [
+          -0.194,
+          0.26163,
+          0.07646
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_L_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.187,
+          0.23454,
+          0.09301
+        ],
+        "max": [
+          0.201,
+          0.49546,
+          0.12699
+        ],
+        "size": [
+          0.014,
+          0.26092,
+          0.03398
+        ],
+        "center": [
+          0.194,
+          0.365,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_L_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.187,
+          0.45121,
+          0.04362
+        ],
+        "max": [
+          0.201,
+          0.60879,
+          0.11638
+        ],
+        "size": [
+          0.014,
+          0.15759,
+          0.07277
+        ],
+        "center": [
+          0.194,
+          0.53,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_L_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.187,
+          0.23465,
+          -0.17699
+        ],
+        "max": [
+          0.201,
+          0.58035,
+          -0.14301
+        ],
+        "size": [
+          0.014,
+          0.3457,
+          0.03399
+        ],
+        "center": [
+          0.194,
+          0.4075,
+          -0.16
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_L_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.187,
+          0.31964,
+          0.44301
+        ],
+        "max": [
+          0.201,
+          0.65036,
+          0.47699
+        ],
+        "size": [
+          0.014,
+          0.33073,
+          0.03399
+        ],
+        "center": [
+          0.194,
+          0.485,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_R_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.201,
+          0.23454,
+          0.09301
+        ],
+        "max": [
+          -0.187,
+          0.49546,
+          0.12699
+        ],
+        "size": [
+          0.014,
+          0.26092,
+          0.03398
+        ],
+        "center": [
+          -0.194,
+          0.365,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_R_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.201,
+          0.45121,
+          0.04362
+        ],
+        "max": [
+          -0.187,
+          0.60879,
+          0.11638
+        ],
+        "size": [
+          0.014,
+          0.15759,
+          0.07277
+        ],
+        "center": [
+          -0.194,
+          0.53,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_R_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.201,
+          0.23465,
+          -0.17699
+        ],
+        "max": [
+          -0.187,
+          0.58035,
+          -0.14301
+        ],
+        "size": [
+          0.014,
+          0.3457,
+          0.03399
+        ],
+        "center": [
+          -0.194,
+          0.4075,
+          -0.16
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparRib_R_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.201,
+          0.31964,
+          0.44301
+        ],
+        "max": [
+          -0.187,
+          0.65036,
+          0.47699
+        ],
+        "size": [
+          0.014,
+          0.33073,
+          0.03399
+        ],
+        "center": [
+          -0.194,
+          0.485,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparUpperTiRail_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 104,
+      "tris": 204,
+      "aabb_gltf": {
+        "min": [
+          0.187,
+          0.53274,
+          -0.355
+        ],
+        "max": [
+          0.203,
+          0.67975,
+          0.48751
+        ],
+        "size": [
+          0.016,
+          0.14701,
+          0.84251
+        ],
+        "center": [
+          0.195,
+          0.60625,
+          0.06625
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SparUpperTiRail_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 104,
+      "tris": 204,
+      "aabb_gltf": {
+        "min": [
+          -0.203,
+          0.53274,
+          -0.355
+        ],
+        "max": [
+          -0.187,
+          0.67975,
+          0.48751
+        ],
+        "size": [
+          0.016,
+          0.14701,
+          0.84251
+        ],
+        "center": [
+          -0.195,
+          0.60625,
+          0.06625
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineDeckTiFlange_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 104,
+      "tris": 204,
+      "aabb_gltf": {
+        "min": [
+          0.06,
+          0.55562,
+          -0.335
+        ],
+        "max": [
+          0.076,
+          0.632,
+          0.35
+        ],
+        "size": [
+          0.016,
+          0.07638,
+          0.685
+        ],
+        "center": [
+          0.068,
+          0.59381,
+          0.0075
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineDeckTiFlange_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 104,
+      "tris": 204,
+      "aabb_gltf": {
+        "min": [
+          -0.076,
+          0.55562,
+          -0.335
+        ],
+        "max": [
+          -0.06,
+          0.632,
+          0.35
+        ],
+        "size": [
+          0.016,
+          0.07638,
+          0.685
+        ],
+        "center": [
+          -0.068,
+          0.59381,
+          0.0075
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontBotChord",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.066,
+          0.484,
+          -0.004
+        ],
+        "max": [
+          0.066,
+          0.504,
+          0.364
+        ],
+        "size": [
+          0.132,
+          0.02,
+          0.368
+        ],
+        "center": [
+          0.0,
+          0.494,
+          0.18
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontGuideWall_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.05,
+          0.503,
+          -0.001
+        ],
+        "max": [
+          0.063,
+          0.617,
+          0.361
+        ],
+        "size": [
+          0.013,
+          0.114,
+          0.362
+        ],
+        "center": [
+          0.0565,
+          0.56,
+          0.18
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontGuideWall_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.063,
+          0.503,
+          -0.001
+        ],
+        "max": [
+          -0.05,
+          0.617,
+          0.361
+        ],
+        "size": [
+          0.013,
+          0.114,
+          0.362
+        ],
+        "center": [
+          -0.0565,
+          0.56,
+          0.18
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontTopChord",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.066,
+          0.617,
+          -0.004
+        ],
+        "max": [
+          0.066,
+          0.63,
+          0.364
+        ],
+        "size": [
+          0.132,
+          0.013,
+          0.368
+        ],
+        "center": [
+          0.0,
+          0.6235,
+          0.18
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_L_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.06,
+          0.496,
+          0.057
+        ],
+        "max": [
+          0.066,
+          0.624,
+          0.073
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          0.063,
+          0.56,
+          0.065
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_L_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.06,
+          0.496,
+          0.137
+        ],
+        "max": [
+          0.066,
+          0.624,
+          0.153
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          0.063,
+          0.56,
+          0.145
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_L_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.06,
+          0.496,
+          0.217
+        ],
+        "max": [
+          0.066,
+          0.624,
+          0.233
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          0.063,
+          0.56,
+          0.225
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_L_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.06,
+          0.496,
+          0.297
+        ],
+        "max": [
+          0.066,
+          0.624,
+          0.313
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          0.063,
+          0.56,
+          0.305
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_R_0",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.066,
+          0.496,
+          0.057
+        ],
+        "max": [
+          -0.06,
+          0.624,
+          0.073
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          -0.063,
+          0.56,
+          0.065
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_R_1",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.066,
+          0.496,
+          0.137
+        ],
+        "max": [
+          -0.06,
+          0.624,
+          0.153
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          -0.063,
+          0.56,
+          0.145
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_R_2",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.066,
+          0.496,
+          0.217
+        ],
+        "max": [
+          -0.06,
+          0.624,
+          0.233
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          -0.063,
+          0.56,
+          0.225
+        ]
+      }
+    },
+    {
+      "name": "Chassis_SpineFrontWallRib_R_3",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.066,
+          0.496,
+          0.297
+        ],
+        "max": [
+          -0.06,
+          0.624,
+          0.313
+        ],
+        "size": [
+          0.006,
+          0.128,
+          0.016
+        ],
+        "center": [
+          -0.063,
+          0.56,
+          0.305
+        ]
+      }
+    },
+    {
+      "name": "Chassis_UpperCrossRib_L_+0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.082,
+          0.599,
+          0.002
+        ],
+        "max": [
+          0.162,
+          0.625,
+          0.038
+        ],
+        "size": [
+          0.08,
+          0.026,
+          0.036
+        ],
+        "center": [
+          0.122,
+          0.612,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_UpperCrossRib_L_-0.14",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.082,
+          0.585,
+          -0.158
+        ],
+        "max": [
+          0.162,
+          0.611,
+          -0.122
+        ],
+        "size": [
+          0.08,
+          0.026,
+          0.036
+        ],
+        "center": [
+          0.122,
+          0.598,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_UpperCrossRib_L_-0.29",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.082,
+          0.562,
+          -0.308
+        ],
+        "max": [
+          0.162,
+          0.588,
+          -0.272
+        ],
+        "size": [
+          0.08,
+          0.026,
+          0.036
+        ],
+        "center": [
+          0.122,
+          0.575,
+          -0.29
+        ]
+      }
+    },
+    {
+      "name": "Chassis_UpperCrossRib_R_+0.02",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.162,
+          0.599,
+          0.002
+        ],
+        "max": [
+          -0.082,
+          0.625,
+          0.038
+        ],
+        "size": [
+          0.08,
+          0.026,
+          0.036
+        ],
+        "center": [
+          -0.122,
+          0.612,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Chassis_UpperCrossRib_R_-0.14",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.162,
+          0.585,
+          -0.158
+        ],
+        "max": [
+          -0.082,
+          0.611,
+          -0.122
+        ],
+        "size": [
+          0.08,
+          0.026,
+          0.036
+        ],
+        "center": [
+          -0.122,
+          0.598,
+          -0.14
+        ]
+      }
+    },
+    {
+      "name": "Chassis_UpperCrossRib_R_-0.29",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.162,
+          0.562,
+          -0.308
+        ],
+        "max": [
+          -0.082,
+          0.588,
+          -0.272
+        ],
+        "size": [
+          0.08,
+          0.026,
+          0.036
+        ],
+        "center": [
+          -0.122,
+          0.575,
+          -0.29
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponDovetailRail_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.232,
+          0.7,
+          0.396
+        ],
+        "max": [
+          0.238,
+          0.716,
+          0.514
+        ],
+        "size": [
+          0.006,
+          0.016,
+          0.118
+        ],
+        "center": [
+          0.235,
+          0.708,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponDovetailRail_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.7,
+          0.396
+        ],
+        "max": [
+          -0.232,
+          0.716,
+          0.514
+        ],
+        "size": [
+          0.006,
+          0.016,
+          0.118
+        ],
+        "center": [
+          -0.235,
+          0.708,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_L_+0.03_+0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.70355,
+          0.50122
+        ],
+        "max": [
+          0.238,
+          0.71245,
+          0.51078
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.708,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_L_+0.03_-0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.70355,
+          0.40322
+        ],
+        "max": [
+          0.238,
+          0.71245,
+          0.41278
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.708,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_L_-0.03_+0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.64755,
+          0.50122
+        ],
+        "max": [
+          0.238,
+          0.65645,
+          0.51078
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.652,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_L_-0.03_-0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.234,
+          0.64755,
+          0.40322
+        ],
+        "max": [
+          0.238,
+          0.65645,
+          0.41278
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          0.236,
+          0.652,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_R_+0.03_+0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.70355,
+          0.50122
+        ],
+        "max": [
+          -0.234,
+          0.71245,
+          0.51078
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.708,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_R_+0.03_-0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.70355,
+          0.40322
+        ],
+        "max": [
+          -0.234,
+          0.71245,
+          0.41278
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.708,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_R_-0.03_+0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.64755,
+          0.50122
+        ],
+        "max": [
+          -0.234,
+          0.65645,
+          0.51078
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.652,
+          0.506
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountBolt_R_-0.03_-0.05",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.64755,
+          0.40322
+        ],
+        "max": [
+          -0.234,
+          0.65645,
+          0.41278
+        ],
+        "size": [
+          0.004,
+          0.00891,
+          0.00956
+        ],
+        "center": [
+          -0.236,
+          0.652,
+          0.408
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountPlate_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.222,
+          0.636,
+          0.382
+        ],
+        "max": [
+          0.236,
+          0.724,
+          0.528
+        ],
+        "size": [
+          0.014,
+          0.088,
+          0.146
+        ],
+        "center": [
+          0.229,
+          0.68,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponMountPlate_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.236,
+          0.636,
+          0.382
+        ],
+        "max": [
+          -0.222,
+          0.724,
+          0.528
+        ],
+        "size": [
+          0.014,
+          0.088,
+          0.146
+        ],
+        "center": [
+          -0.229,
+          0.68,
+          0.455
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponOutriggerArm_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 62,
+      "tris": 120,
+      "aabb_gltf": {
+        "min": [
+          0.186,
+          0.625,
+          0.355
+        ],
+        "max": [
+          0.224,
+          0.724,
+          0.525
+        ],
+        "size": [
+          0.038,
+          0.099,
+          0.17
+        ],
+        "center": [
+          0.205,
+          0.6745,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponOutriggerArm_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 62,
+      "tris": 120,
+      "aabb_gltf": {
+        "min": [
+          -0.224,
+          0.625,
+          0.355
+        ],
+        "max": [
+          -0.186,
+          0.724,
+          0.525
+        ],
+        "size": [
+          0.038,
+          0.099,
+          0.17
+        ],
+        "center": [
+          -0.205,
+          0.6745,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponRecoilBoss_L",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.224,
+          0.662,
+          0.442
+        ],
+        "max": [
+          0.238,
+          0.698,
+          0.478
+        ],
+        "size": [
+          0.014,
+          0.036,
+          0.036
+        ],
+        "center": [
+          0.231,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Chassis_WeaponRecoilBoss_R",
+      "parent": "JNT_CHASSIS_ROOT",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.238,
+          0.662,
+          0.442
+        ],
+        "max": [
+          -0.224,
+          0.698,
+          0.478
+        ],
+        "size": [
+          0.014,
+          0.036,
+          0.036
+        ],
+        "center": [
+          -0.231,
+          0.68,
+          0.46
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_L_ChromeRod",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.0755,
+          0.5505,
+          0.11114
+        ],
+        "max": [
+          0.0945,
+          0.5695,
+          0.43
+        ],
+        "size": [
+          0.019,
+          0.019,
+          0.31886
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.27057
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_L_RodEndEye",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          0.07218,
+          0.54737,
+          0.42717
+        ],
+        "max": [
+          0.09782,
+          0.57263,
+          0.45283
+        ],
+        "size": [
+          0.02565,
+          0.02526,
+          0.02565
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_R_ChromeRod",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.0945,
+          0.5505,
+          0.11114
+        ],
+        "max": [
+          -0.0755,
+          0.5695,
+          0.43
+        ],
+        "size": [
+          0.019,
+          0.019,
+          0.31886
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.27057
+        ]
+      }
+    },
+    {
+      "name": "Chassis_FrontSpineHyd_R_RodEndEye",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.09782,
+          0.54737,
+          0.42717
+        ],
+        "max": [
+          -0.07218,
+          0.57263,
+          0.45283
+        ],
+        "size": [
+          0.02565,
+          0.02526,
+          0.02565
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockBolt_L_0",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05088,
+          0.51558,
+          0.4388
+        ],
+        "max": [
+          0.05912,
+          0.52442,
+          0.443
+        ],
+        "size": [
+          0.00823,
+          0.00884,
+          0.0042
+        ],
+        "center": [
+          0.055,
+          0.52,
+          0.4409
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockBolt_L_1",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05088,
+          0.55558,
+          0.4388
+        ],
+        "max": [
+          0.05912,
+          0.56442,
+          0.443
+        ],
+        "size": [
+          0.00823,
+          0.00884,
+          0.0042
+        ],
+        "center": [
+          0.055,
+          0.56,
+          0.4409
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockBolt_L_2",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.05088,
+          0.63558,
+          0.4388
+        ],
+        "max": [
+          0.05912,
+          0.64442,
+          0.443
+        ],
+        "size": [
+          0.00823,
+          0.00884,
+          0.0042
+        ],
+        "center": [
+          0.055,
+          0.64,
+          0.4409
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockBolt_R_0",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.05912,
+          0.51558,
+          0.4388
+        ],
+        "max": [
+          -0.05088,
+          0.52442,
+          0.443
+        ],
+        "size": [
+          0.00823,
+          0.00884,
+          0.0042
+        ],
+        "center": [
+          -0.055,
+          0.52,
+          0.4409
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockBolt_R_1",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.05912,
+          0.55558,
+          0.4388
+        ],
+        "max": [
+          -0.05088,
+          0.56442,
+          0.443
+        ],
+        "size": [
+          0.00823,
+          0.00884,
+          0.0042
+        ],
+        "center": [
+          -0.055,
+          0.56,
+          0.4409
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockBolt_R_2",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.05912,
+          0.63558,
+          0.4388
+        ],
+        "max": [
+          -0.05088,
+          0.64442,
+          0.443
+        ],
+        "size": [
+          0.00823,
+          0.00884,
+          0.0042
+        ],
+        "center": [
+          -0.055,
+          0.64,
+          0.4409
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockFlange",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.064,
+          0.51,
+          0.442
+        ],
+        "max": [
+          0.064,
+          0.658,
+          0.46
+        ],
+        "size": [
+          0.128,
+          0.148,
+          0.018
+        ],
+        "center": [
+          0.0,
+          0.584,
+          0.451
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_FrontDockRibUpper",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.044,
+          0.61,
+          0.40274
+        ],
+        "max": [
+          0.044,
+          0.656,
+          0.458
+        ],
+        "size": [
+          0.088,
+          0.046,
+          0.05526
+        ],
+        "center": [
+          0.0,
+          0.633,
+          0.43037
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydCrossBar_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.061,
+          0.533,
+          0.453
+        ],
+        "max": [
+          0.111,
+          0.587,
+          0.459
+        ],
+        "size": [
+          0.05,
+          0.054,
+          0.006
+        ],
+        "center": [
+          0.086,
+          0.56,
+          0.456
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydCrossBar_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.111,
+          0.533,
+          0.453
+        ],
+        "max": [
+          -0.061,
+          0.587,
+          0.459
+        ],
+        "size": [
+          0.05,
+          0.054,
+          0.006
+        ],
+        "center": [
+          -0.086,
+          0.56,
+          0.456
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_L_EarBoss_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.1015,
+          0.543,
+          0.423
+        ],
+        "max": [
+          0.1095,
+          0.577,
+          0.457
+        ],
+        "size": [
+          0.008,
+          0.034,
+          0.034
+        ],
+        "center": [
+          0.1055,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_L_EarBoss_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.0605,
+          0.543,
+          0.423
+        ],
+        "max": [
+          0.0685,
+          0.577,
+          0.457
+        ],
+        "size": [
+          0.008,
+          0.034,
+          0.034
+        ],
+        "center": [
+          0.0645,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_L_EarWeb_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0983,
+          0.5528,
+          0.44
+        ],
+        "max": [
+          0.1127,
+          0.5672,
+          0.457
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.017
+        ],
+        "center": [
+          0.1055,
+          0.56,
+          0.4485
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_L_EarWeb_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0573,
+          0.5528,
+          0.44
+        ],
+        "max": [
+          0.0717,
+          0.5672,
+          0.457
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.017
+        ],
+        "center": [
+          0.0645,
+          0.56,
+          0.4485
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_L_PivotPin",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.0545,
+          0.5528,
+          0.4328
+        ],
+        "max": [
+          0.1155,
+          0.5672,
+          0.4472
+        ],
+        "size": [
+          0.061,
+          0.0144,
+          0.0144
+        ],
+        "center": [
+          0.085,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_R_EarBoss_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.0685,
+          0.543,
+          0.423
+        ],
+        "max": [
+          -0.0605,
+          0.577,
+          0.457
+        ],
+        "size": [
+          0.008,
+          0.034,
+          0.034
+        ],
+        "center": [
+          -0.0645,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_R_EarBoss_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.1095,
+          0.543,
+          0.423
+        ],
+        "max": [
+          -0.1015,
+          0.577,
+          0.457
+        ],
+        "size": [
+          0.008,
+          0.034,
+          0.034
+        ],
+        "center": [
+          -0.1055,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_R_EarWeb_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0717,
+          0.5528,
+          0.44
+        ],
+        "max": [
+          -0.0573,
+          0.5672,
+          0.457
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.017
+        ],
+        "center": [
+          -0.0645,
+          0.56,
+          0.4485
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_R_EarWeb_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.1127,
+          0.5528,
+          0.44
+        ],
+        "max": [
+          -0.0983,
+          0.5672,
+          0.457
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.017
+        ],
+        "center": [
+          -0.1055,
+          0.56,
+          0.4485
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydRodClevis_R_PivotPin",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.1155,
+          0.5528,
+          0.4328
+        ],
+        "max": [
+          -0.0545,
+          0.5672,
+          0.4472
+        ],
+        "size": [
+          0.061,
+          0.0144,
+          0.0144
+        ],
+        "center": [
+          -0.085,
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydYokeTieLower_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.061,
+          0.531,
+          0.433
+        ],
+        "max": [
+          0.111,
+          0.545,
+          0.458
+        ],
+        "size": [
+          0.05,
+          0.014,
+          0.025
+        ],
+        "center": [
+          0.086,
+          0.538,
+          0.4455
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydYokeTieLower_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.111,
+          0.531,
+          0.433
+        ],
+        "max": [
+          -0.061,
+          0.545,
+          0.458
+        ],
+        "size": [
+          0.05,
+          0.014,
+          0.025
+        ],
+        "center": [
+          -0.086,
+          0.538,
+          0.4455
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydYokeTieUpper_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.061,
+          0.575,
+          0.433
+        ],
+        "max": [
+          0.111,
+          0.589,
+          0.458
+        ],
+        "size": [
+          0.05,
+          0.014,
+          0.025
+        ],
+        "center": [
+          0.086,
+          0.582,
+          0.4455
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_HydYokeTieUpper_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.111,
+          0.575,
+          0.433
+        ],
+        "max": [
+          -0.061,
+          0.589,
+          0.458
+        ],
+        "size": [
+          0.05,
+          0.014,
+          0.025
+        ],
+        "center": [
+          -0.086,
+          0.582,
+          0.4455
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_InnerTiRail",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.048,
+          0.509,
+          0.02
+        ],
+        "max": [
+          0.048,
+          0.611,
+          0.45
+        ],
+        "size": [
+          0.096,
+          0.102,
+          0.43
+        ],
+        "center": [
+          0.0,
+          0.56,
+          0.235
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockDetentBand_0",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.608,
+          0.228
+        ],
+        "max": [
+          0.031,
+          0.614,
+          0.242
+        ],
+        "size": [
+          0.062,
+          0.006,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.611,
+          0.235
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockDetentBand_1",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.608,
+          0.263
+        ],
+        "max": [
+          0.031,
+          0.614,
+          0.277
+        ],
+        "size": [
+          0.062,
+          0.006,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.611,
+          0.27
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockDetentBand_2",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.608,
+          0.298
+        ],
+        "max": [
+          0.031,
+          0.614,
+          0.312
+        ],
+        "size": [
+          0.062,
+          0.006,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.611,
+          0.305
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockDetentBand_3",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.608,
+          0.333
+        ],
+        "max": [
+          0.031,
+          0.614,
+          0.347
+        ],
+        "size": [
+          0.062,
+          0.006,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.611,
+          0.34
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockDetentBand_4",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.608,
+          0.368
+        ],
+        "max": [
+          0.031,
+          0.614,
+          0.382
+        ],
+        "size": [
+          0.062,
+          0.006,
+          0.014
+        ],
+        "center": [
+          0.0,
+          0.611,
+          0.375
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockSleeveCapBot",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.059,
+          0.498,
+          0.4
+        ],
+        "max": [
+          0.059,
+          0.514,
+          0.444
+        ],
+        "size": [
+          0.118,
+          0.016,
+          0.044
+        ],
+        "center": [
+          0.0,
+          0.506,
+          0.422
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockSleeveCapTop",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.059,
+          0.606,
+          0.4
+        ],
+        "max": [
+          0.059,
+          0.622,
+          0.444
+        ],
+        "size": [
+          0.118,
+          0.016,
+          0.044
+        ],
+        "center": [
+          0.0,
+          0.614,
+          0.422
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_LockSleeveYoke",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.057,
+          0.519,
+          0.402
+        ],
+        "max": [
+          0.057,
+          0.601,
+          0.436
+        ],
+        "size": [
+          0.114,
+          0.082,
+          0.034
+        ],
+        "center": [
+          0.0,
+          0.56,
+          0.419
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_RailCarbonInlay_L",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.0455,
+          0.532,
+          0.0425
+        ],
+        "max": [
+          0.0485,
+          0.588,
+          0.4075
+        ],
+        "size": [
+          0.003,
+          0.056,
+          0.365
+        ],
+        "center": [
+          0.047,
+          0.56,
+          0.225
+        ]
+      }
+    },
+    {
+      "name": "SpineFront_RailCarbonInlay_R",
+      "parent": "JNT_SPINE_FRONT_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.0485,
+          0.532,
+          0.0425
+        ],
+        "max": [
+          -0.0455,
+          0.588,
+          0.4075
+        ],
+        "size": [
+          0.003,
+          0.056,
+          0.365
+        ],
+        "center": [
+          -0.047,
+          0.56,
+          0.225
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearSpineHyd_ChromeRod",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.0108,
+          0.5092,
+          -0.38
+        ],
+        "max": [
+          0.0108,
+          0.5308,
+          -0.13161
+        ],
+        "size": [
+          0.0216,
+          0.0216,
+          0.24839
+        ],
+        "center": [
+          0.0,
+          0.52,
+          -0.2558
+        ]
+      }
+    },
+    {
+      "name": "Chassis_RearSpineHyd_RodEndEye",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 108,
+      "tris": 212,
+      "aabb_gltf": {
+        "min": [
+          -0.01458,
+          0.50564,
+          -0.40458
+        ],
+        "max": [
+          0.01458,
+          0.53436,
+          -0.37542
+        ],
+        "size": [
+          0.02916,
+          0.02872,
+          0.02916
+        ],
+        "center": [
+          0.0,
+          0.52,
+          -0.39
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_L_0",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.117,
+          0.5085,
+          -0.271
+        ],
+        "max": [
+          0.139,
+          0.5135,
+          -0.259
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          0.128,
+          0.511,
+          -0.265
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_L_1",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.117,
+          0.5085,
+          -0.306
+        ],
+        "max": [
+          0.139,
+          0.5135,
+          -0.294
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          0.128,
+          0.511,
+          -0.3
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_L_2",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.117,
+          0.5085,
+          -0.341
+        ],
+        "max": [
+          0.139,
+          0.5135,
+          -0.329
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          0.128,
+          0.511,
+          -0.335
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_L_3",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.117,
+          0.5085,
+          -0.376
+        ],
+        "max": [
+          0.139,
+          0.5135,
+          -0.364
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          0.128,
+          0.511,
+          -0.37
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_R_0",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.139,
+          0.5085,
+          -0.271
+        ],
+        "max": [
+          -0.117,
+          0.5135,
+          -0.259
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          -0.128,
+          0.511,
+          -0.265
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_R_1",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.139,
+          0.5085,
+          -0.306
+        ],
+        "max": [
+          -0.117,
+          0.5135,
+          -0.294
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          -0.128,
+          0.511,
+          -0.3
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_R_2",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.139,
+          0.5085,
+          -0.341
+        ],
+        "max": [
+          -0.117,
+          0.5135,
+          -0.329
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          -0.128,
+          0.511,
+          -0.335
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_DetentSlot_R_3",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.139,
+          0.5085,
+          -0.376
+        ],
+        "max": [
+          -0.117,
+          0.5135,
+          -0.364
+        ],
+        "size": [
+          0.022,
+          0.005,
+          0.012
+        ],
+        "center": [
+          -0.128,
+          0.511,
+          -0.37
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_HydRodClevis_EarBoss_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.018,
+          0.505,
+          -0.405
+        ],
+        "max": [
+          0.026,
+          0.535,
+          -0.375
+        ],
+        "size": [
+          0.008,
+          0.03,
+          0.03
+        ],
+        "center": [
+          0.022,
+          0.52,
+          -0.39
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_HydRodClevis_EarBoss_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.026,
+          0.505,
+          -0.405
+        ],
+        "max": [
+          -0.018,
+          0.535,
+          -0.375
+        ],
+        "size": [
+          0.008,
+          0.03,
+          0.03
+        ],
+        "center": [
+          -0.022,
+          0.52,
+          -0.39
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_HydRodClevis_EarWeb_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0148,
+          0.5128,
+          -0.39
+        ],
+        "max": [
+          0.0292,
+          0.5272,
+          -0.366
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.024
+        ],
+        "center": [
+          0.022,
+          0.52,
+          -0.378
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_HydRodClevis_EarWeb_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0292,
+          0.5128,
+          -0.39
+        ],
+        "max": [
+          -0.0148,
+          0.5272,
+          -0.366
+        ],
+        "size": [
+          0.0144,
+          0.0144,
+          0.024
+        ],
+        "center": [
+          -0.022,
+          0.52,
+          -0.378
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_HydRodClevis_PivotPin",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.032,
+          0.512,
+          -0.398
+        ],
+        "max": [
+          0.032,
+          0.528,
+          -0.382
+        ],
+        "size": [
+          0.064,
+          0.016,
+          0.016
+        ],
+        "center": [
+          0.0,
+          0.52,
+          -0.39
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_HydThrustArm_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.01935,
+          0.4754,
+          -0.39215
+        ],
+        "max": [
+          0.12865,
+          0.5286,
+          -0.36985
+        ],
+        "size": [
+          0.1093,
+          0.05319,
+          0.02229
+        ],
+        "center": [
+          0.074,
+          0.502,
+          -0.381
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_HydThrustArm_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.12865,
+          0.4754,
+          -0.39215
+        ],
+        "max": [
+          -0.01935,
+          0.5286,
+          -0.36985
+        ],
+        "size": [
+          0.1093,
+          0.05319,
+          0.02229
+        ],
+        "center": [
+          -0.074,
+          0.502,
+          -0.381
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_InnerTiRail_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.11,
+          0.442,
+          -0.452
+        ],
+        "max": [
+          0.146,
+          0.51,
+          -0.06
+        ],
+        "size": [
+          0.036,
+          0.068,
+          0.392
+        ],
+        "center": [
+          0.128,
+          0.476,
+          -0.256
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_InnerTiRail_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.146,
+          0.442,
+          -0.452
+        ],
+        "max": [
+          -0.11,
+          0.51,
+          -0.06
+        ],
+        "size": [
+          0.036,
+          0.068,
+          0.392
+        ],
+        "center": [
+          -0.128,
+          0.476,
+          -0.256
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_PivotCapBolt_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.207,
+          0.43273,
+          -0.44779
+        ],
+        "max": [
+          0.2125,
+          0.44727,
+          -0.43221
+        ],
+        "size": [
+          0.0055,
+          0.01453,
+          0.01559
+        ],
+        "center": [
+          0.20975,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_PivotCapBolt_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.2125,
+          0.43273,
+          -0.44779
+        ],
+        "max": [
+          -0.207,
+          0.44727,
+          -0.43221
+        ],
+        "size": [
+          0.0055,
+          0.01453,
+          0.01559
+        ],
+        "center": [
+          -0.20975,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockArchLegMain_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          0.04783,
+          0.49399,
+          -0.42189
+        ],
+        "max": [
+          0.14727,
+          0.65776,
+          -0.37255
+        ],
+        "size": [
+          0.09945,
+          0.16377,
+          0.04934
+        ],
+        "center": [
+          0.09755,
+          0.57587,
+          -0.39722
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockArchLegMain_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 112,
+      "tris": 220,
+      "aabb_gltf": {
+        "min": [
+          -0.14727,
+          0.49399,
+          -0.42189
+        ],
+        "max": [
+          -0.04783,
+          0.65776,
+          -0.37255
+        ],
+        "size": [
+          0.09945,
+          0.16377,
+          0.04934
+        ],
+        "center": [
+          -0.09755,
+          0.57587,
+          -0.39722
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockArchStrutRear_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          0.04415,
+          0.45495,
+          -0.4509
+        ],
+        "max": [
+          0.1649,
+          0.65594,
+          -0.39167
+        ],
+        "size": [
+          0.12076,
+          0.20098,
+          0.05923
+        ],
+        "center": [
+          0.10452,
+          0.55545,
+          -0.42128
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockArchStrutRear_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 96,
+      "tris": 188,
+      "aabb_gltf": {
+        "min": [
+          -0.1649,
+          0.45495,
+          -0.4509
+        ],
+        "max": [
+          -0.04415,
+          0.65594,
+          -0.39167
+        ],
+        "size": [
+          0.12076,
+          0.20098,
+          0.05923
+        ],
+        "center": [
+          -0.10452,
+          0.55545,
+          -0.42128
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockCrownBolt_+0.04",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          0.03954,
+          0.659,
+          -0.39078
+        ],
+        "max": [
+          0.04846,
+          0.6632,
+          -0.38122
+        ],
+        "size": [
+          0.00891,
+          0.0042,
+          0.00956
+        ],
+        "center": [
+          0.044,
+          0.6611,
+          -0.386
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockCrownBolt_-0.04",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 36,
+      "tris": 68,
+      "aabb_gltf": {
+        "min": [
+          -0.04846,
+          0.659,
+          -0.39078
+        ],
+        "max": [
+          -0.03954,
+          0.6632,
+          -0.38122
+        ],
+        "size": [
+          0.00891,
+          0.0042,
+          0.00956
+        ],
+        "center": [
+          -0.044,
+          0.6611,
+          -0.386
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockTowerCrown",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.064,
+          0.634,
+          -0.418
+        ],
+        "max": [
+          0.064,
+          0.66,
+          -0.354
+        ],
+        "size": [
+          0.128,
+          0.026,
+          0.064
+        ],
+        "center": [
+          0.0,
+          0.647,
+          -0.386
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockUpperClevis_EarBoss_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.017,
+          0.656,
+          -0.404
+        ],
+        "max": [
+          0.031,
+          0.704,
+          -0.356
+        ],
+        "size": [
+          0.014,
+          0.048,
+          0.048
+        ],
+        "center": [
+          0.024,
+          0.68,
+          -0.38
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockUpperClevis_EarBoss_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.031,
+          0.656,
+          -0.404
+        ],
+        "max": [
+          -0.017,
+          0.704,
+          -0.356
+        ],
+        "size": [
+          0.014,
+          0.048,
+          0.048
+        ],
+        "center": [
+          -0.024,
+          0.68,
+          -0.38
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockUpperClevis_EarWeb_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.0114,
+          0.646,
+          -0.3926
+        ],
+        "max": [
+          0.0366,
+          0.68,
+          -0.3674
+        ],
+        "size": [
+          0.0252,
+          0.034,
+          0.0252
+        ],
+        "center": [
+          0.024,
+          0.663,
+          -0.38
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockUpperClevis_EarWeb_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.0366,
+          0.646,
+          -0.3926
+        ],
+        "max": [
+          -0.0114,
+          0.68,
+          -0.3674
+        ],
+        "size": [
+          0.0252,
+          0.034,
+          0.0252
+        ],
+        "center": [
+          -0.024,
+          0.663,
+          -0.38
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_ShockUpperClevis_PivotPin",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.037,
+          0.67,
+          -0.39
+        ],
+        "max": [
+          0.037,
+          0.69,
+          -0.37
+        ],
+        "size": [
+          0.074,
+          0.02,
+          0.02
+        ],
+        "center": [
+          0.0,
+          0.68,
+          -0.38
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_L_EarBoss_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.187,
+          0.41,
+          -0.47
+        ],
+        "max": [
+          0.202,
+          0.47,
+          -0.41
+        ],
+        "size": [
+          0.015,
+          0.06,
+          0.06
+        ],
+        "center": [
+          0.1945,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_L_EarBoss_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.138,
+          0.41,
+          -0.47
+        ],
+        "max": [
+          0.153,
+          0.47,
+          -0.41
+        ],
+        "size": [
+          0.015,
+          0.06,
+          0.06
+        ],
+        "center": [
+          0.1455,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_L_EarWeb_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.1624,
+          0.42355,
+          -0.44898
+        ],
+        "max": [
+          0.20982,
+          0.47324,
+          -0.3893
+        ],
+        "size": [
+          0.04742,
+          0.04969,
+          0.05969
+        ],
+        "center": [
+          0.18611,
+          0.44839,
+          -0.41914
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_L_EarWeb_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          0.1134,
+          0.42355,
+          -0.44898
+        ],
+        "max": [
+          0.16082,
+          0.47324,
+          -0.3893
+        ],
+        "size": [
+          0.04742,
+          0.04969,
+          0.05969
+        ],
+        "center": [
+          0.13711,
+          0.44839,
+          -0.41914
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_L_PivotPin",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          0.132,
+          0.4275,
+          -0.4525
+        ],
+        "max": [
+          0.208,
+          0.4525,
+          -0.4275
+        ],
+        "size": [
+          0.076,
+          0.025,
+          0.025
+        ],
+        "center": [
+          0.17,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_R_EarBoss_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.153,
+          0.41,
+          -0.47
+        ],
+        "max": [
+          -0.138,
+          0.47,
+          -0.41
+        ],
+        "size": [
+          0.015,
+          0.06,
+          0.06
+        ],
+        "center": [
+          -0.1455,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_R_EarBoss_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.202,
+          0.41,
+          -0.47
+        ],
+        "max": [
+          -0.187,
+          0.47,
+          -0.41
+        ],
+        "size": [
+          0.015,
+          0.06,
+          0.06
+        ],
+        "center": [
+          -0.1945,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_R_EarWeb_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.16082,
+          0.42355,
+          -0.44898
+        ],
+        "max": [
+          -0.1134,
+          0.47324,
+          -0.3893
+        ],
+        "size": [
+          0.04742,
+          0.04969,
+          0.05969
+        ],
+        "center": [
+          -0.13711,
+          0.44839,
+          -0.41914
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_R_EarWeb_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 72,
+      "tris": 140,
+      "aabb_gltf": {
+        "min": [
+          -0.20982,
+          0.42355,
+          -0.44898
+        ],
+        "max": [
+          -0.1624,
+          0.47324,
+          -0.3893
+        ],
+        "size": [
+          0.04742,
+          0.04969,
+          0.05969
+        ],
+        "center": [
+          -0.18611,
+          0.44839,
+          -0.41914
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmClevis_R_PivotPin",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 120,
+      "tris": 236,
+      "aabb_gltf": {
+        "min": [
+          -0.208,
+          0.4275,
+          -0.4525
+        ],
+        "max": [
+          -0.132,
+          0.4525,
+          -0.4275
+        ],
+        "size": [
+          0.076,
+          0.025,
+          0.025
+        ],
+        "center": [
+          -0.17,
+          0.44,
+          -0.44
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmFlare_L",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          0.11161,
+          0.41358,
+          -0.45984
+        ],
+        "max": [
+          0.18439,
+          0.50142,
+          -0.36716
+        ],
+        "size": [
+          0.07277,
+          0.08784,
+          0.09268
+        ],
+        "center": [
+          0.148,
+          0.4575,
+          -0.4135
+        ]
+      }
+    },
+    {
+      "name": "SpineRear_SwingarmFlare_R",
+      "parent": "JNT_SPINE_REAR_EXTEND",
+      "verts": 56,
+      "tris": 108,
+      "aabb_gltf": {
+        "min": [
+          -0.18439,
+          0.41358,
+          -0.45984
+        ],
+        "max": [
+          -0.11161,
+          0.50142,
+          -0.36716
+        ],
+        "size": [
+          0.07277,
+          0.08784,
+          0.09268
+        ],
+        "center": [
+          -0.148,
+          0.4575,
+          -0.4135
+        ]
+      }
+    }
+  ]
+}
