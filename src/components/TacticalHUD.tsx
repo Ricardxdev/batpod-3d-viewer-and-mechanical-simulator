@@ -1,4 +1,5 @@
 import { ALL_FINISH_IDS, FINISH_PRESETS } from '../core/finishes';
+import { assetUrl } from '../core/assets';
 import {
   ALL_CAMERA_PRESET_IDS,
   ALL_PART_IDS,
@@ -6,80 +7,82 @@ import {
   TRANSFORMATION_SPEC,
 } from '../core/spec-loader';
 import type { CameraPresetId, FooterTabId, ModeId, PartId } from '../core/types';
-import { assetUrl } from '../core/assets';
 import { useBatpodStore } from '../simulation/store';
 
-interface ModeCardMeta {
+interface ModeItem {
   readonly id: ModeId;
-  readonly title: string;
-  readonly subtitle: string;
+  readonly keycap: string;
+  readonly name: string;
+  readonly detail: string;
   readonly thumb: string;
-  readonly topSpeedKmh: number;
-  readonly stealthRangeKm: number;
-  readonly weightKg: number;
-  readonly accelZeroHundred: string;
+  readonly accent: string;
 }
 
-const MODE_CARDS: readonly ModeCardMeta[] = [
+const MODES: readonly ModeItem[] = [
   {
     id: 'cruise',
-    title: 'STANDARD',
-    subtitle: 'Core Pursuit',
+    keycap: '1',
+    name: 'Cruise',
+    detail: '2.15m · Nominal',
     thumb: assetUrl('/thumbs/cruise.png'),
-    topSpeedKmh: 320,
-    stealthRangeKm: 280,
-    weightKg: 600,
-    accelZeroHundred: '2.8s',
+    accent: '#38bdf8',
   },
   {
     id: 'pursuit',
-    title: 'PURSUIT MODE',
-    subtitle: 'High-Speed Aero',
+    keycap: '2',
+    name: 'Pursuit',
+    detail: '2.28m · Low-Drag',
     thumb: assetUrl('/thumbs/pursuit.png'),
-    topSpeedKmh: 355,
-    stealthRangeKm: 240,
-    weightKg: 585,
-    accelZeroHundred: '2.4s',
+    accent: '#f97316',
   },
   {
     id: 'combat',
-    title: 'COMBAT MODE',
-    subtitle: 'Weapon Systems',
+    keycap: '3',
+    name: 'Combat',
+    detail: '40mm · Armed',
     thumb: assetUrl('/thumbs/combat.png'),
-    topSpeedKmh: 300,
-    stealthRangeKm: 250,
-    weightKg: 690,
-    accelZeroHundred: '3.1s',
+    accent: '#ef4444',
   },
   {
     id: 'crab_strafe',
-    title: 'TACTICAL CRAB',
-    subtitle: '90° Hub-Pivot',
+    keycap: '4',
+    name: 'Crab',
+    detail: '90° · Omni-Hub',
     thumb: assetUrl('/thumbs/crab_strafe.png'),
-    topSpeedKmh: 95,
-    stealthRangeKm: 310,
-    weightKg: 655,
-    accelZeroHundred: '3.0s',
+    accent: '#10b981',
   },
 ];
 
-const CAMERA_SHORT_LABELS: Record<CameraPresetId, string> = {
-  hero_orbit: 'HERO',
-  low_wheel: 'WHEEL',
-  chase_sim: 'CHASE',
-  cockpit_hud: 'COCKPIT',
-  weapons_close: 'WEAPONS',
+const CAMERA_LABELS: Record<CameraPresetId, string> = {
+  hero_orbit: 'Hero',
+  low_wheel: 'Wheel',
+  chase_sim: 'Chase',
+  cockpit_hud: 'Cockpit',
+  weapons_close: 'Weapons',
 };
 
-const STAGE_LABELS: Record<string, string> = {
-  LOCKED: 'LOCKED',
-  STAGE_A_STOW: '01 STOW',
-  STAGE_B_REPOSITION: '02 SPINE',
-  STAGE_C_OPEN: '03 CLEAR',
-  STAGE_D_DEPLOY: '04 DEPLOY',
+const STAGE_META: Record<string, { index: number; label: string }> = {
+  LOCKED: { index: 0, label: 'Locked' },
+  STAGE_A_STOW: { index: 1, label: 'Stow' },
+  STAGE_B_REPOSITION: { index: 2, label: 'Spine' },
+  STAGE_C_OPEN: { index: 3, label: 'Clear' },
+  STAGE_D_DEPLOY: { index: 4, label: 'Deploy' },
 };
 
-function BatEmblemIcon({ className }: { readonly className?: string }) {
+const PART_SHORT_LABELS: Record<PartId, string> = {
+  chassis: 'Chassis',
+  front_assembly: 'Front Hub',
+  rear_powertrain: 'Powertrain',
+  ergonomics: 'Cockpit',
+  armor_aero: 'Armor & Aero',
+  weapons: 'Weapons',
+};
+
+/* ---------------------------------------------------------------------------
+   Minimal Precision SVG Icons (16px geometric stroke)
+   --------------------------------------------------------------------------- */
+
+function BatMark({ className }: { readonly className?: string }) {
   return (
     <svg className={className} viewBox="0 0 64 26" fill="currentColor" aria-hidden="true">
       <path d="M32 23.5c-2.2-4.6-6.2-6.8-11.2-6.8-3.6 0-6.6 1.5-8.9 4C9.8 14.3 5.7 10.6 1 9.5 6.8 6.4 13.5 5 20.6 5.2c1.4 3.5 3.6 5.1 6.1 5.1 1.4 0 2.5-.9 2.9-2.5L30.8 2l1.2 3.2L33.2 2l1.2 5.8c.4 1.6 1.5 2.5 2.9 2.5 2.5 0 4.7-1.6 6.1-5.1 7.1-.2 13.8 1.2 19.6 4.3-4.7 1.1-8.8 4.8-10.9 11.2-2.3-2.5-5.3-4-8.9-4-5 0-9 2.2-11.2 6.8z" />
@@ -87,70 +90,103 @@ function BatEmblemIcon({ className }: { readonly className?: string }) {
   );
 }
 
-function WayneLogoMark() {
+function IconXray() {
   return (
-    <svg className="wayne-w-mark" viewBox="0 0 46 28" fill="currentColor" aria-hidden="true">
-      <path d="M2 2h7.6l4.6 15.8L19.4 2h7.2l5.2 15.8L36.4 2H44l-8.4 24h-7.4L23 10.8 17.8 26h-7.4L2 2z" />
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="9" cy="9" r="3" />
+      <circle cx="9" cy="9" r="6.5" strokeDasharray="2.5 2.5" />
+      <path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2" />
     </svg>
   );
 }
 
-function BlueprintWatermark({ wheelbaseMm }: { readonly wheelbaseMm: number }) {
+function IconExplode() {
   return (
-    <div className="blueprint-layer" aria-hidden="true">
-      <div className="bp-left-callout">
-        <span className="bp-orange-diamond" />
-        <div className="bp-callout-text">
-          <div>WAYNETECH</div>
-          <div>TACTICAL</div>
-          <div>PURSUIT</div>
-          <div>VEHICLE</div>
-        </div>
-        <div className="bp-leader-line" />
-      </div>
-
-      <div className="bp-center-schematic">
-        <div className="bp-dim-top">
-          <span className="bp-dim-tick" />
-          <span className="bp-dim-line" />
-          <span className="bp-dim-label">{wheelbaseMm} mm</span>
-          <span className="bp-dim-line" />
-          <span className="bp-dim-tick" />
-        </div>
-        <svg className="bp-svg" viewBox="0 0 360 118" fill="none" stroke="currentColor" strokeWidth="0.9">
-          {/* Technical orthographic wireframe silhouette */}
-          <circle cx="62" cy="74" r="34" />
-          <circle cx="62" cy="74" r="22" strokeDasharray="3 3" />
-          <circle cx="62" cy="74" r="10" />
-          <circle cx="298" cy="74" r="34" />
-          <circle cx="298" cy="74" r="22" strokeDasharray="3 3" />
-          <circle cx="298" cy="74" r="10" />
-          {/* Overhead portal swingarms & spine */}
-          <path d="M62 34 L126 34 L144 58 L224 58 L244 34 L298 34" strokeWidth="1.2" />
-          <path d="M62 34 L62 74 M298 34 L298 74" strokeDasharray="2 2" />
-          <path d="M112 62 L248 62 L238 92 L122 92 Z" />
-          <path d="M136 52 L176 42 L218 46 L234 58" />
-          <line x1="16" y1="108" x2="344" y2="108" strokeDasharray="4 4" opacity="0.55" />
-        </svg>
-        <div className="bp-dim-right">
-          <span>899 mm</span>
-        </div>
-      </div>
-
-      <div className="bp-right-callout">
-        <div className="bp-right-title">BATPOD</div>
-        <div className="bp-right-sub">
-          PURSUIT
-          <br />
-          INFILTRATION
-          <br />
-          RESPONSE
-        </div>
-        <span className="bp-orange-bar" />
-      </div>
-    </div>
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 2.5L15 5.8 9 9 3 5.8 9 2.5Z" />
+      <path d="M3 9.2L9 12.4 15 9.2" />
+      <path d="M3 12.6L9 15.8 15 12.6" />
+    </svg>
   );
 }
+
+function IconPlay({ playing }: { readonly playing: boolean }) {
+  return playing ? (
+    <svg viewBox="0 0 18 18" fill="currentColor">
+      <rect x="4.5" y="4.5" width="9" height="9" rx="1.5" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 18 18" fill="currentColor">
+      <path d="M5.5 3.8l9 5.2-9 5.2V3.8z" />
+    </svg>
+  );
+}
+
+function IconTheme({ isLight }: { readonly isLight: boolean }) {
+  return isLight ? (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.5 11.2A5.8 5.8 0 0 1 6.8 3.5a6 6 0 1 0 7.7 7.7Z" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      <circle cx="9" cy="9" r="3.2" />
+      <path d="M9 2v1.6M9 14.4V16M2 9h1.6M14.4 9H16M4.05 4.05l1.13 1.13M12.82 12.82l1.13 1.13M13.95 4.05l-1.13 1.13M5.18 12.82l-1.13 1.13" />
+    </svg>
+  );
+}
+
+function IconSound({ muted }: { readonly muted: boolean }) {
+  return muted ? (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 6.8h2.8L9.5 3.8v10.4L5.8 11.2H3V6.8Z" />
+      <path d="M12.5 7l3 4M15.5 7l-3 4" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 6.8h2.8L9.5 3.8v10.4L5.8 11.2H3V6.8Z" />
+      <path d="M12.3 6.5a3.5 3.5 0 0 1 0 5M14.3 4.5a6.2 6.2 0 0 1 0 9" />
+    </svg>
+  );
+}
+
+function IconSliders() {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      <path d="M3 5h12M3 9h12M3 13h12" />
+      <circle cx="6.5" cy="5" r="1.6" fill="currentColor" />
+      <circle cx="11.5" cy="9" r="1.6" fill="currentColor" />
+      <circle cx="7.5" cy="13" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+function IconEye({ hidden }: { readonly hidden: boolean }) {
+  return hidden ? (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.2 9s2.5-4.5 6.8-4.5S15.8 9 15.8 9s-2.5 4.5-6.8 4.5S2.2 9 2.2 9Z" />
+      <circle cx="9" cy="9" r="2" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.5 2.5l13 13" />
+      <path d="M7.6 7.6a2 2 0 0 0 2.8 2.8" />
+      <path d="M5.4 5.5C3.5 6.7 2.2 9 2.2 9s2.5 4.5 6.8 4.5c1.4 0 2.6-.4 3.6-1M9 4.5c3.5 0 5.8 2.9 6.8 4.5-.4.7-1.1 1.7-2.1 2.5" />
+    </svg>
+  );
+}
+
+function IconCrosshair() {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <circle cx="9" cy="9" r="5" />
+      <path d="M9 1.8v2.6M9 13.6v2.6M1.8 9h2.6M13.6 9h2.6" />
+    </svg>
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   Main Redesigned Floating Studio HUD
+   --------------------------------------------------------------------------- */
 
 export function TacticalHUD() {
   const transform = useBatpodStore((s) => s.transform);
@@ -169,6 +205,7 @@ export function TacticalHUD() {
   const selectedPart = useBatpodStore((s) => s.selectedPart);
   const hoveredPart = useBatpodStore((s) => s.hoveredPart);
   const audioMuted = useBatpodStore((s) => s.audioMuted);
+  const hudHidden = useBatpodStore((s) => s.hudHidden);
 
   const selectMode = useBatpodStore((s) => s.selectMode);
   const setScrubProgress = useBatpodStore((s) => s.setScrubProgress);
@@ -186,422 +223,242 @@ export function TacticalHUD() {
   const toggleXrayMode = useBatpodStore((s) => s.toggleXrayMode);
   const setIsolatedPart = useBatpodStore((s) => s.setIsolatedPart);
   const toggleAudioMuted = useBatpodStore((s) => s.toggleAudioMuted);
+  const toggleHudHidden = useBatpodStore((s) => s.toggleHudHidden);
   const setInputPartial = useBatpodStore((s) => s.setInputPartial);
   const fireCannons = useBatpodStore((s) => s.fireCannons);
   const resetSimulation = useBatpodStore((s) => s.resetSimulation);
 
   const activeModeId: ModeId = transform.isTransitioning ? transform.targetMode : transform.currentMode;
-  const activeMeta = MODE_CARDS.find((m) => m.id === activeModeId) ?? MODE_CARDS[0];
+  const activeModeMeta = MODES.find((m) => m.id === activeModeId) ?? MODES[0];
   const finishSpec = FINISH_PRESETS[finish];
-  const isDriving = telemetry.vehicleSpeedKmh > 0.8 || Math.abs(physics.yawRateRadS) > 0.05;
+  const isLight = studioTheme === 'studio_light';
   const isCombatArmed = transform.currentMode === 'combat' && !transform.isTransitioning;
   const isCrabActive = transform.currentMode === 'crab_strafe' && !transform.isTransitioning;
-  const isExploded = explodedAmount > 0.08;
+  const isExploded = explodedAmount > 0.05;
+  const stageInfo = STAGE_META[transform.activeStage] ?? STAGE_META.LOCKED;
 
-  const wheelbaseMm = Math.round(telemetry.wheelbaseM * 1000);
-  const rideDeltaMm = Math.round(telemetry.rideHeightMm - 190);
-  const wheelbaseDeltaMm = wheelbaseMm - 2150;
+  const inspectorTab: FooterTabId =
+    activeFooterTab === 'configure' ? 'performance' : activeFooterTab;
 
-  // Dynamic orange-dot telemetry pills matching batman.mp4's live status ribbon
-  const statusPills: Array<{ label: string; value: string; alert?: boolean }> = [];
-  if (isExploded) {
-    statusPills.push({ label: 'ASSEMBLY', value: `EXPLODED ${Math.round(explodedAmount * 100)}%` });
-  }
-  statusPills.push({
-    label: 'RIDE HEIGHT',
-    value: rideDeltaMm === 0 ? 'NOMINAL 190 MM' : `${rideDeltaMm > 0 ? '+' : ''}${rideDeltaMm} MM`,
-  });
-  if (Math.abs(wheelbaseDeltaMm) > 2) {
-    statusPills.push({
-      label: 'WHEELBASE',
-      value: `+${wheelbaseDeltaMm} MM`,
-    });
-  }
-  statusPills.push({
-    label: 'HUBS',
-    value:
-      Math.abs(telemetry.hubPivotAngleDeg) > 1
-        ? `${telemetry.hubPivotAngleDeg.toFixed(0)}° OMNI-STRAFE`
-        : '0° LOCKED',
-  });
-  statusPills.push({
-    label: 'WEAPONS',
-    value: isCombatArmed
-      ? '40MM ARMED + GRAPPLE UP'
-      : transform.targetMode === 'combat' && transform.isTransitioning
-        ? 'DEPLOYING'
-        : 'STOWED',
-    alert: isCombatArmed,
-  });
-  if (activeModeId === 'pursuit') {
-    statusPills.push({ label: 'SADDLE', value: 'PRONE 22° · THRUSTER OPEN' });
-  }
-  if (telemetry.activeInterlockBadge.severity !== 'CLEAR') {
-    statusPills.push({
-      label: 'INTERLOCK',
-      value: telemetry.activeInterlockBadge.code.replace(/_/g, ' '),
-      alert: true,
-    });
-  }
+  const inspectedPart = hoveredPart ?? selectedPart ?? isolatedPart;
+  const showTimeline = transform.isTransitioning || transform.isScrubbing;
+  const showInterlockToast = telemetry.activeInterlockBadge.severity !== 'CLEAR';
 
-  const showScrubberBar =
-    transform.isTransitioning || transform.isScrubbing || activeFooterTab === 'technology';
-
-  const openDrawerTab = (tab: FooterTabId) => {
-    if (configDrawerOpen && activeFooterTab === tab) {
-      setConfigDrawerOpen(false);
-    } else {
-      setActiveFooterTab(tab);
-    }
-  };
+  // Zen Mode: 100% unobstructed 3D viewport with a single subtle restore pill
+  if (hudHidden) {
+    return (
+      <div className="hud-zen-layer">
+        <button
+          className="glass-pill zen-restore-btn"
+          onClick={toggleHudHidden}
+          title="Restore interface (H)"
+        >
+          <span className="btn-icon">
+            <IconEye hidden />
+          </span>
+          <span>Show HUD</span>
+          <kbd>H</kbd>
+        </button>
+      </div>
+    );
+  }
 
   return (
-    <div className="wayne-hud">
-      {/* Subtle architectural CAD blueprint watermark behind center 3D viewport */}
-      <BlueprintWatermark wheelbaseMm={wheelbaseMm} />
+    <div
+      className="studio-hud"
+      style={{ '--mode-accent': activeModeMeta.accent } as React.CSSProperties}
+    >
+      {/* =================================================================== */}
+      {/* TOP-LEFT: Minimal Identity + Live State Indicator                   */}
+      {/* =================================================================== */}
+      <div className="hud-corner hud-top-left">
+        <button
+          className="brand-anchor"
+          onClick={resetCamera}
+          title="Click or double-click canvas to reset camera (R)"
+        >
+          <BatMark className="brand-mark" />
+          <div className="brand-stack">
+            <div className="brand-title">
+              BATPOD <span>MK-IV</span>
+            </div>
+            <div className="brand-status">
+              <span
+                className={`status-dot ${transform.isTransitioning ? 'pulsing' : ''}`}
+              />
+              <span>{activeModeMeta.name.toUpperCase()}</span>
+              <span className="status-sep">·</span>
+              <span className="status-sub">
+                {transform.isTransitioning
+                  ? `${stageInfo.label.toUpperCase()} ${Math.round(transform.progress * 100)}%`
+                  : isExploded
+                    ? `EXPLODED ${Math.round(explodedAmount * 100)}%`
+                    : isCombatArmed
+                      ? '40MM ARMED'
+                      : isCrabActive
+                        ? '90° OMNI'
+                        : 'LOCKED'}
+              </span>
+            </div>
+          </div>
+        </button>
+      </div>
 
       {/* =================================================================== */}
-      {/* TOP ARCHITECTURAL NAVIGATION BAR                                     */}
+      {/* TOP-CENTER: Interlock Alert Toast (Only When Triggered)             */}
       {/* =================================================================== */}
-      <header className="wayne-topbar">
-        <div className="wayne-brand" onClick={() => resetCamera()} title="Double-click or click to reset view">
-          <WayneLogoMark />
-          <div className="wayne-brand-text">
-            <span className="wayne-brand-main">WAYNE</span>
-            <span className="wayne-brand-sub">ENTERPRISES</span>
-          </div>
+      {showInterlockToast && (
+        <div
+          className={`interlock-toast sev-${telemetry.activeInterlockBadge.severity.toLowerCase()}`}
+          role="status"
+        >
+          <span className="toast-dot" />
+          <span className="toast-code">
+            {telemetry.activeInterlockBadge.code.replace(/_/g, ' ')}
+          </span>
+          <span className="toast-msg">{telemetry.activeInterlockBadge.message}</span>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* TOP-RIGHT: Compact Floating Utility Bar                             */}
+      {/* =================================================================== */}
+      <div className="hud-corner hud-top-right">
+        {/* Camera Segmented Pill */}
+        <div className="glass-group cam-group" role="group" aria-label="Camera presets">
+          {ALL_CAMERA_PRESET_IDS.map((pid) => (
+            <button
+              key={pid}
+              className={`seg-btn ${cameraPreset === pid ? 'active' : ''}`}
+              onClick={() => setCameraPreset(pid)}
+              title={`Camera: ${CAMERA_LABELS[pid]} (Press C to cycle)`}
+            >
+              {CAMERA_LABELS[pid]}
+            </button>
+          ))}
         </div>
 
-        <nav className="wayne-nav" aria-label="Primary sections">
+        {/* Visual / Audio / Theme Tool Buttons */}
+        <div className="glass-group tool-group">
           <button
-            className={`wayne-nav-link ${!configDrawerOpen && activeFooterTab === 'configure' ? 'active' : ''}`}
-            onClick={() => setConfigDrawerOpen(false)}
-          >
-            CONFIGURE
-          </button>
-          <button
-            className={`wayne-nav-link ${configDrawerOpen && activeFooterTab === 'performance' ? 'active' : ''}`}
-            onClick={() => openDrawerTab('performance')}
-          >
-            DRIVE SIM
-          </button>
-          <button
-            className={`wayne-nav-link ${configDrawerOpen && activeFooterTab === 'technology' ? 'active' : ''}`}
-            onClick={() => openDrawerTab('technology')}
-          >
-            MECHANICS
-          </button>
-          <button
-            className={`wayne-nav-link ${configDrawerOpen && activeFooterTab === 'telemetry' ? 'active' : ''}`}
-            onClick={() => openDrawerTab('telemetry')}
-          >
-            TELEMETRY
-          </button>
-          <button
-            className={`wayne-nav-link ${studioTheme === 'batcave_dark' ? 'active' : ''}`}
-            onClick={toggleStudioTheme}
-            title="Toggle Clean-Room Studio Light / Gotham Batcave Dark (Key B)"
-          >
-            {studioTheme === 'studio_light' ? 'BATCAVE' : 'STUDIO'}
-          </button>
-        </nav>
-
-        <div className="wayne-top-actions">
-          <div className="wayne-cam-pills" title="Cycle camera presets (Key C)">
-            {ALL_CAMERA_PRESET_IDS.map((pid) => (
-              <button
-                key={pid}
-                className={`wayne-cam-pill ${cameraPreset === pid ? 'active' : ''}`}
-                onClick={() => setCameraPreset(pid)}
-              >
-                {CAMERA_SHORT_LABELS[pid]}
-              </button>
-            ))}
-          </div>
-
-          <button
-            className={`wayne-icon-btn ${xrayMode ? 'active' : ''}`}
+            className={`icon-btn ${xrayMode ? 'active' : ''}`}
             onClick={toggleXrayMode}
-            title="Toggle Mechanical X-Ray & 62-Joint Skeleton (Key X)"
+            title="X-Ray 62-Joint Skeleton (X)"
+            aria-label="Toggle X-Ray skeleton"
           >
-            X-RAY
+            <IconXray />
           </button>
 
           <button
-            className={`wayne-icon-btn ${!audioMuted ? 'active' : ''}`}
+            className={`icon-btn ${isExploded ? 'active' : ''}`}
+            onClick={toggleExplodedView}
+            title="Exploded Assembly View"
+            aria-label="Toggle exploded view"
+          >
+            <IconExplode />
+          </button>
+
+          <button
+            className={`icon-btn ${demoTourActive ? 'active' : ''}`}
+            onClick={toggleDemoTour}
+            title={demoTourActive ? 'Stop Auto Showcase' : 'Auto Showcase Tour'}
+            aria-label="Toggle auto showcase"
+          >
+            <IconPlay playing={demoTourActive} />
+          </button>
+
+          <span className="group-divider" />
+
+          <button
+            className="icon-btn"
+            onClick={toggleStudioTheme}
+            title={isLight ? 'Switch to Obsidian Lab (B)' : 'Switch to Daylight Studio (B)'}
+            aria-label="Toggle studio lighting theme"
+          >
+            <IconTheme isLight={isLight} />
+          </button>
+
+          <button
+            className={`icon-btn ${!audioMuted ? 'active' : ''}`}
             onClick={toggleAudioMuted}
-            title="Toggle Procedural WebAudio Foley"
+            title={audioMuted ? 'Enable Procedural SFX' : 'Mute SFX'}
+            aria-label="Toggle sound effects"
           >
-            {audioMuted ? 'SFX OFF' : 'SFX ON'}
+            <IconSound muted={audioMuted} />
           </button>
 
           <button
-            className={`wayne-configure-cta ${configDrawerOpen ? 'open' : ''}`}
-            onClick={() => setConfigDrawerOpen(!configDrawerOpen)}
+            className="icon-btn"
+            onClick={toggleHudHidden}
+            title="Zen Mode — Hide HUD (H)"
+            aria-label="Hide HUD"
           >
-            <BatEmblemIcon className="cta-bat-icon" />
-            <span>{configDrawerOpen ? 'CLOSE' : 'CONFIGURE'}</span>
-            <span className="cta-arrow">{configDrawerOpen ? '×' : '→'}</span>
+            <IconEye hidden={false} />
           </button>
         </div>
-      </header>
+
+        {/* Inspector Drawer Toggle */}
+        <button
+          className={`glass-pill inspector-toggle ${configDrawerOpen ? 'open' : ''}`}
+          onClick={() => setConfigDrawerOpen(!configDrawerOpen)}
+          title="Open Simulator, Mechanics & Telemetry (I)"
+        >
+          <span className="btn-icon">
+            <IconSliders />
+          </span>
+          <span>Inspector</span>
+        </button>
+      </div>
 
       {/* =================================================================== */}
-      {/* LEFT HERO COLUMN (Headline, KPIs, Finish & Trim, Dark Gotham Card)  */}
+      {/* RIGHT FLOATING SLIDE-OVER INSPECTOR PANEL (Collapsed by Default)    */}
       {/* =================================================================== */}
-      <aside className="wayne-left-col">
-        <div className="hero-block">
-          <div className="hero-eyebrow">
-            WAYNE ENTERPRISES <span className="eyebrow-slash">//</span> BATPOD MK-IV
-          </div>
-          <h1 className="hero-title">
-            GOTHAM
-            <br />
-            MOVES
-            <br />
-            FASTER
-            <br />
-            IN DARKNESS.<span className="hero-slash">/</span>
-          </h1>
-          <p className="hero-sub">
-            TACTICAL ENGINEERING.
-            <br />A SAFER GOTHAM.
-          </p>
-
-          <div className="hero-kpis">
-            <div className="hero-kpi">
-              <span className="kpi-label">0-100 km/h</span>
-              <span className="kpi-val">{activeMeta.accelZeroHundred}</span>
-            </div>
-            <div className="hero-kpi">
-              <span className="kpi-label">{isDriving ? 'LIVE SPEED' : 'TOP SPEED'}</span>
-              <span className="kpi-val">
-                {isDriving ? Math.round(telemetry.vehicleSpeedKmh) : activeMeta.topSpeedKmh}
-                <small>km/h</small>
-              </span>
-            </div>
-            <div className="hero-kpi">
-              <span className="kpi-label">RANGE (STEALTH)</span>
-              <span className="kpi-val">
-                {activeMeta.stealthRangeKm}
-                <small>km</small>
-              </span>
-            </div>
-          </div>
-
-          <div className="orbit-hint">
-            <span className="orbit-hint-icon">⟳</span>
-            <span>
-              DRAG TO ORBIT · SCROLL TO ZOOM
-              <br />
-              RIGHT-DRAG TO PAN · DOUBLE-CLICK RESET
-              <br />
-              WASD DRIVE · 1-4 MODES · SPACE FIRE/BRAKE
-            </span>
-          </div>
-        </div>
-
-        {/* FINISH & TRIM Live PBR Swatch Card */}
-        <div className="chamfer-card finish-card">
-          <div className="card-kicker">FINISH &amp; TRIM</div>
-          <div className="finish-swatches">
-            {ALL_FINISH_IDS.map((fid) => {
-              const spec = FINISH_PRESETS[fid];
-              return (
+      {configDrawerOpen && (
+        <aside className="inspector-sheet" aria-label="Engineering Inspector">
+          <div className="sheet-header">
+            <div className="sheet-tabs" role="tablist">
+              {(
+                [
+                  ['performance', 'Drive'],
+                  ['technology', 'Mechanics'],
+                  ['telemetry', 'Telemetry'],
+                ] as const
+              ).map(([tab, label]) => (
                 <button
-                  key={fid}
-                  className={`finish-swatch ${finish === fid ? 'active' : ''}`}
-                  onClick={() => setFinish(fid)}
-                  title={`${spec.label} — ${spec.subtitle}`}
-                  aria-label={spec.label}
+                  key={tab}
+                  role="tab"
+                  aria-selected={inspectorTab === tab}
+                  className={`sheet-tab ${inspectorTab === tab ? 'active' : ''}`}
+                  onClick={() => setActiveFooterTab(tab)}
                 >
-                  <span className="swatch-fill" style={{ background: spec.swatchGradient }} />
+                  {label}
                 </button>
-              );
-            })}
-          </div>
-          <div className="finish-name-row">
-            <span className="finish-name">{finishSpec.label}</span>
-            <span className="finish-sub">{finishSpec.subtitle}</span>
-          </div>
-        </div>
-
-        {/* Bottom-Left Dark Gotham Accent Card */}
-        <div className="dark-card gotham-film-card">
-          <div className="gotham-skyline" aria-hidden="true" />
-          <div className="dark-card-content">
-            <div className="gotham-quote">
-              A DARKER
-              <br />
-              GOTHAM.
-              <br />A SAFER
-              <br />
-              TOMORROW.
+              ))}
             </div>
             <button
-              className={`gotham-play-btn ${demoTourActive ? 'active' : ''}`}
-              onClick={toggleDemoTour}
+              className="sheet-close"
+              onClick={() => setConfigDrawerOpen(false)}
+              title="Close Inspector (I)"
+              aria-label="Close Inspector"
             >
-              <span className="play-dot">{demoTourActive ? '■' : '▶'}</span>
-              <span>{demoTourActive ? 'STOP SHOWCASE' : 'AUTO SHOWCASE'}</span>
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      {/* =================================================================== */}
-      {/* RIGHT COLUMN: 4 CHAMFERED SPEC CARDS + BOTTOM-RIGHT CTA             */}
-      {/* (Replaced smoothly by Engineering Drawer when CONFIGURE is open)    */}
-      {/* =================================================================== */}
-      {!configDrawerOpen ? (
-        <aside className="wayne-right-col">
-          <button
-            className="chamfer-card spec-card"
-            onClick={() => setActiveFooterTab('technology')}
-          >
-            <div className="spec-icon-wrap">
-              <BatEmblemIcon className="spec-bat-svg" />
-            </div>
-            <div className="spec-body">
-              <span className="spec-kicker">ARMOR SYSTEM</span>
-              <span className="spec-value">WayneTech Composite</span>
-              <span className="spec-meta">62 Mechanical Joints · 0.0mm Fit</span>
-            </div>
-            <span className="spec-chevron">›</span>
-          </button>
-
-          <button
-            className="chamfer-card spec-card"
-            onClick={() => setActiveFooterTab('telemetry')}
-          >
-            <div className="spec-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="spec-svg">
-                <path d="M4 17a8 8 0 0 1 16 0" />
-                <path d="M7.5 17a4.5 4.5 0 0 1 9 0" />
-                <circle cx="12" cy="17" r="1.5" fill="currentColor" />
-              </svg>
-            </div>
-            <div className="spec-body">
-              <span className="spec-kicker">HYDRAULIC MANIFOLD</span>
-              <span className="spec-value">{telemetry.hydraulicPressureBar.toFixed(0)} bar</span>
-              <span className="spec-meta">
-                WB {telemetry.wheelbaseM.toFixed(2)} m · Ride {telemetry.rideHeightMm.toFixed(0)} mm
-              </span>
-            </div>
-            <span className="spec-chevron">›</span>
-          </button>
-
-          <button
-            className="chamfer-card spec-card"
-            onClick={() => setActiveFooterTab('performance')}
-          >
-            <div className="spec-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="spec-svg">
-                <path d="M5 18a9 9 0 1 1 14 0" />
-                <path d="M12 13l4-4" />
-                <circle cx="12" cy="13" r="1.5" fill="currentColor" />
-              </svg>
-            </div>
-            <div className="spec-body">
-              <span className="spec-kicker">{isDriving ? 'GROUND VELOCITY' : 'TOP SPEED'}</span>
-              <span className="spec-value">
-                {isDriving ? `${telemetry.vehicleSpeedKmh.toFixed(0)} km/h` : `${activeMeta.topSpeedKmh} km/h`}
-              </span>
-              <span className="spec-meta">
-                Turbine {(telemetry.turbineRpm / 1000).toFixed(1)}k RPM · {activeMeta.subtitle}
-              </span>
-            </div>
-            <span className="spec-chevron">›</span>
-          </button>
-
-          <button
-            className="chamfer-card spec-card"
-            onClick={() => setActiveFooterTab('telemetry')}
-          >
-            <div className="spec-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="spec-svg">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" />
-              </svg>
-            </div>
-            <div className="spec-body">
-              <span className="spec-kicker">COMBAT MASS &amp; LOCK</span>
-              <span className="spec-value">{activeMeta.weightKg} kg</span>
-              <span className={`spec-meta ${telemetry.activeInterlockBadge.severity !== 'CLEAR' ? 'warn' : ''}`}>
-                {telemetry.lockPinStatus.replace(/_/g, ' ')} · {telemetry.activeInterlockBadge.severity}
-              </span>
-            </div>
-            <span className="spec-chevron">›</span>
-          </button>
-
-          {/* Bottom-Right Dark CTA Card */}
-          <div className="dark-card configure-cta-card" onClick={() => setActiveFooterTab('performance')}>
-            <div className="gotham-skyline right" aria-hidden="true" />
-            <div className="cta-card-inner">
-              <div className="cta-card-eyebrow">BATPOD</div>
-              <div className="cta-card-title">
-                CONFIGURE
-                <br />
-                YOUR BATPOD
-              </div>
-              <div className="cta-card-footer">
-                <span className="cta-dash" />
-                <BatEmblemIcon className="cta-card-bat" />
-                <span className="cta-orange-box">→</span>
-              </div>
-            </div>
-          </div>
-        </aside>
-      ) : (
-        /* ================================================================= */
-        /* EXPANDED WAYNETECH ENGINEERING, SIMULATOR & DIAGNOSTICS DRAWER    */
-        /* ================================================================= */
-        <aside className="wayne-drawer">
-          <div className="drawer-header">
-            <div className="drawer-tabs">
-              <button
-                className={`drawer-tab ${activeFooterTab === 'performance' ? 'active' : ''}`}
-                onClick={() => setActiveFooterTab('performance')}
-              >
-                SIMULATOR
-              </button>
-              <button
-                className={`drawer-tab ${activeFooterTab === 'technology' ? 'active' : ''}`}
-                onClick={() => setActiveFooterTab('technology')}
-              >
-                MECHANICS
-              </button>
-              <button
-                className={`drawer-tab ${activeFooterTab === 'telemetry' ? 'active' : ''}`}
-                onClick={() => setActiveFooterTab('telemetry')}
-              >
-                TELEMETRY
-              </button>
-            </div>
-            <button className="drawer-close" onClick={() => setConfigDrawerOpen(false)} title="Close drawer">
               ×
             </button>
           </div>
 
-          <div className="drawer-body">
-            {/* Interlock Banner */}
-            <div className={`interlock-strip sev-${telemetry.activeInterlockBadge.severity.toLowerCase()}`}>
-              <span className="interlock-dot" />
-              <span className="interlock-text">{telemetry.activeInterlockBadge.message}</span>
-            </div>
-
-            {activeFooterTab === 'performance' && (
-              <div className="drawer-section">
-                <div className="section-head">
-                  <span>DRIVE &amp; PHYSICS SIMULATOR</span>
-                  <button className="mini-pill" onClick={resetSimulation}>
-                    RESET
+          <div className="sheet-body">
+            {/* ---------------- DRIVE SIMULATOR TAB ---------------- */}
+            {inspectorTab === 'performance' && (
+              <div className="sheet-stack">
+                <div className="sheet-section-row">
+                  <span className="section-label">Vehicle Dynamics</span>
+                  <button className="ghost-action" onClick={resetSimulation}>
+                    Reset All
                   </button>
                 </div>
 
-                <label className="slider-field">
-                  <div className="slider-row">
-                    <span>THROTTLE (W)</span>
+                <label className="control-slider">
+                  <div className="control-row">
+                    <span>Throttle</span>
                     <strong>{Math.round(input.throttle * 100)}%</strong>
                   </div>
                   <input
@@ -614,9 +471,9 @@ export function TacticalHUD() {
                   />
                 </label>
 
-                <label className="slider-field">
-                  <div className="slider-row">
-                    <span>BRAKE &amp; DIVE (S)</span>
+                <label className="control-slider">
+                  <div className="control-row">
+                    <span>Brake &amp; Dive</span>
                     <strong>{Math.round(input.brake * 100)}%</strong>
                   </div>
                   <input
@@ -629,9 +486,9 @@ export function TacticalHUD() {
                   />
                 </label>
 
-                <label className="slider-field">
-                  <div className="slider-row">
-                    <span>{isCrabActive ? 'LATERAL CRAB STRAFE (A/D)' : 'STEERING & LEAN (A/D)'}</span>
+                <label className="control-slider">
+                  <div className="control-row">
+                    <span>{isCrabActive ? 'Lateral Crab Strafe' : 'Steering & Lean'}</span>
                     <strong>
                       {isCrabActive
                         ? `${physics.lateralSpeedMs.toFixed(1)} m/s`
@@ -649,9 +506,9 @@ export function TacticalHUD() {
                 </label>
 
                 {isCrabActive && (
-                  <label className="slider-field">
-                    <div className="slider-row">
-                      <span>ZERO-RADIUS YAW SPIN (Q/E)</span>
+                  <label className="control-slider">
+                    <div className="control-row">
+                      <span>Zero-Radius Yaw Spin</span>
                       <strong>{((physics.yawRateRadS * 180) / Math.PI).toFixed(0)}°/s</strong>
                     </div>
                     <input
@@ -665,25 +522,27 @@ export function TacticalHUD() {
                   </label>
                 )}
 
-                <div className="drawer-btn-grid">
+                <div className="toggle-pair">
                   <button
-                    className={`drawer-toggle ${input.roadTestEnabled ? 'active' : ''}`}
+                    className={`pill-toggle ${input.roadTestEnabled ? 'active' : ''}`}
                     onClick={() => setInputPartial({ roadTestEnabled: !input.roadTestEnabled })}
                   >
-                    {input.roadTestEnabled ? '● ROAD BUMPS ON' : '○ ROAD BUMPS'}
+                    <span className="mini-dot" />
+                    Road Bumps
                   </button>
                   <button
-                    className={`drawer-toggle ${input.airBrakeManual ? 'active' : ''}`}
+                    className={`pill-toggle ${input.airBrakeManual ? 'active' : ''}`}
                     onClick={() => setInputPartial({ airBrakeManual: !input.airBrakeManual })}
                   >
-                    {input.airBrakeManual ? '● AIR-BRAKE 42°' : '○ AIR-BRAKE'}
+                    <span className="mini-dot" />
+                    Air-Brake 42°
                   </button>
                 </div>
 
                 {input.roadTestEnabled && (
-                  <label className="slider-field">
-                    <div className="slider-row">
-                      <span>BUMP AMPLITUDE</span>
+                  <label className="control-slider">
+                    <div className="control-row">
+                      <span>Bump Amplitude</span>
                       <strong>{Math.round(input.bumpAmplitude * 100)}%</strong>
                     </div>
                     <input
@@ -698,16 +557,17 @@ export function TacticalHUD() {
                 )}
 
                 {isCombatArmed && (
-                  <div className="combat-box">
-                    <div className="section-head">
-                      <span>40MM AUTOCANNON GIMBALS</span>
-                      <button className="fire-btn" onClick={fireCannons}>
-                        TEST FIRE [SPACE]
+                  <div className="combat-panel">
+                    <div className="sheet-section-row">
+                      <span className="section-label combat-label">40mm Autocannons</span>
+                      <button className="fire-pill" onClick={fireCannons}>
+                        Fire [Space]
                       </button>
                     </div>
-                    <label className="slider-field">
-                      <div className="slider-row">
-                        <span>GIMBAL AZIMUTH</span>
+
+                    <label className="control-slider">
+                      <div className="control-row">
+                        <span>Gimbal Azimuth</span>
                         <strong>{Math.round(input.gimbalYawNorm * 100)}%</strong>
                       </div>
                       <input
@@ -719,9 +579,10 @@ export function TacticalHUD() {
                         onChange={(e) => setInputPartial({ gimbalYawNorm: parseFloat(e.target.value) })}
                       />
                     </label>
-                    <label className="slider-field">
-                      <div className="slider-row">
-                        <span>GIMBAL ELEVATION</span>
+
+                    <label className="control-slider">
+                      <div className="control-row">
+                        <span>Gimbal Elevation</span>
                         <strong>{Math.round(input.gimbalPitchNorm * 100)}%</strong>
                       </div>
                       <input
@@ -735,19 +596,59 @@ export function TacticalHUD() {
                     </label>
                   </div>
                 )}
+
+                <div className="keybind-card">
+                  <div className="keybind-row">
+                    <span>Drive &amp; Steer</span>
+                    <kbd>W A S D</kbd>
+                  </div>
+                  <div className="keybind-row">
+                    <span>Crab Zero-Turn Spin</span>
+                    <kbd>Q / E</kbd>
+                  </div>
+                  <div className="keybind-row">
+                    <span>Transform Modes</span>
+                    <kbd>1 – 4</kbd>
+                  </div>
+                  <div className="keybind-row">
+                    <span>Fire 40mm / Air-Brake</span>
+                    <kbd>Space</kbd>
+                  </div>
+                  <div className="keybind-row">
+                    <span>Camera / Theme / Zen</span>
+                    <kbd>C · B · H</kbd>
+                  </div>
+                </div>
               </div>
             )}
 
-            {activeFooterTab === 'technology' && (
-              <div className="drawer-section">
-                <div className="section-head">
-                  <span>TRANSFORMATION TIMELINE</span>
-                  <span className="stage-tag">{STAGE_LABELS[transform.activeStage] ?? transform.activeStage}</span>
+            {/* ---------------- MECHANICS & CAD TAB ---------------- */}
+            {inspectorTab === 'technology' && (
+              <div className="sheet-stack">
+                <div className="sheet-section-row">
+                  <span className="section-label">Kinematics Timeline</span>
+                  <span className="meta-badge">{stageInfo.label}</span>
                 </div>
 
-                <label className="slider-field">
-                  <div className="slider-row">
-                    <span>MANUAL SCRUBBER</span>
+                <div className="stage-stepper" aria-hidden="true">
+                  {(['Stow', 'Spine', 'Clear', 'Deploy'] as const).map((label, idx) => {
+                    const active = stageInfo.index === idx + 1;
+                    const passed = stageInfo.index > idx + 1;
+                    return (
+                      <div
+                        key={label}
+                        className={`stage-step ${active ? 'active' : passed ? 'passed' : ''}`}
+                      >
+                        <span className="step-bar" />
+                        <span>{label}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <label className="control-slider">
+                  <div className="control-row">
+                    <span>Manual Scrubber</span>
                     <strong>{Math.round(transform.progress * 100)}%</strong>
                   </div>
                   <input
@@ -760,23 +661,25 @@ export function TacticalHUD() {
                   />
                 </label>
 
-                <div className="drawer-btn-grid">
-                  <button className="drawer-toggle" onClick={togglePlayPause}>
-                    {transform.isTransitioning && !transform.isPaused ? '❚❚ PAUSE' : '▶ PLAY'}
+                <div className="toggle-pair">
+                  <button className="pill-toggle" onClick={togglePlayPause}>
+                    {transform.isTransitioning && !transform.isPaused ? '❚❚ Pause' : '▶ Play'}
                   </button>
-                  <button className="drawer-toggle" onClick={reverseActiveTransition}>
-                    ⇄ REVERSE
+                  <button className="pill-toggle" onClick={reverseActiveTransition}>
+                    ⇄ Reverse
                   </button>
                 </div>
 
-                <div className="section-head" style={{ marginTop: 12 }}>
-                  <span>CAD ASSEMBLY INSPECTOR</span>
-                  <span className="stage-tag">6 SUBSYSTEMS</span>
+                <div className="sheet-divider" />
+
+                <div className="sheet-section-row">
+                  <span className="section-label">Assembly Inspector</span>
+                  <span className="meta-badge">62 Joints</span>
                 </div>
 
-                <label className="slider-field">
-                  <div className="slider-row">
-                    <span>EXPLODED VIEW</span>
+                <label className="control-slider">
+                  <div className="control-row">
+                    <span>Exploded Separation</span>
                     <strong>{Math.round(explodedAmount * 100)}%</strong>
                   </div>
                   <input
@@ -789,102 +692,167 @@ export function TacticalHUD() {
                   />
                 </label>
 
-                <div className="drawer-btn-grid">
+                <div className="toggle-pair">
                   <button
-                    className={`drawer-toggle ${xrayMode ? 'active' : ''}`}
+                    className={`pill-toggle ${xrayMode ? 'active' : ''}`}
                     onClick={toggleXrayMode}
                   >
-                    {xrayMode ? '● X-RAY SKELETON ON' : '○ X-RAY SKELETON'}
+                    <span className="mini-dot" />
+                    X-Ray Skeleton
                   </button>
-                  <button className="drawer-toggle" onClick={toggleStudioTheme}>
-                    {studioTheme === 'studio_light' ? '☾ BATCAVE DARK' : '☀ STUDIO LIGHT'}
+                  <button
+                    className={`pill-toggle ${isLight ? 'active' : ''}`}
+                    onClick={toggleStudioTheme}
+                  >
+                    <span className="mini-dot" />
+                    {isLight ? 'Daylight Studio' : 'Obsidian Lab'}
                   </button>
                 </div>
 
-                <div className="part-chip-grid">
+                <div className="sheet-section-row">
+                  <span className="section-label">Subsystem Isolation</span>
+                  {isolatedPart && (
+                    <button className="ghost-action" onClick={() => setIsolatedPart(null)}>
+                      Show All
+                    </button>
+                  )}
+                </div>
+
+                <div className="part-matrix">
                   <button
-                    className={`part-chip ${isolatedPart === null ? 'active' : ''}`}
+                    className={`part-btn ${isolatedPart === null ? 'active' : ''}`}
                     onClick={() => setIsolatedPart(null)}
                   >
-                    ALL PARTS
+                    All 6 Parts
                   </button>
-                  {ALL_PART_IDS.map((pid: PartId) => (
+                  {ALL_PART_IDS.map((pid) => (
                     <button
                       key={pid}
-                      className={`part-chip ${isolatedPart === pid ? 'active' : ''}`}
+                      className={`part-btn ${isolatedPart === pid ? 'active' : ''}`}
                       onClick={() => setIsolatedPart(isolatedPart === pid ? null : pid)}
                     >
-                      {PART_LABELS[pid].split(' ')[0].toUpperCase()}
+                      {PART_SHORT_LABELS[pid]}
                     </button>
                   ))}
                 </div>
-
-                {(selectedPart || hoveredPart) && (
-                  <div className="selected-part-bar">
-                    <span>INSPECTING:</span>
-                    <strong>{PART_LABELS[selectedPart ?? hoveredPart!]}</strong>
-                  </div>
-                )}
               </div>
             )}
 
-            {activeFooterTab === 'telemetry' && (
-              <div className="drawer-section">
-                <div className="section-head">
-                  <span>12-CHANNEL MECHANICAL TELEMETRY</span>
-                  <span className="stage-tag">
-                    {TRANSFORMATION_SPEC.modes[activeModeId].label.split('/')[0].trim().toUpperCase()}
+            {/* ---------------- LIVE TELEMETRY TAB ---------------- */}
+            {inspectorTab === 'telemetry' && (
+              <div className="sheet-stack">
+                <div className="sheet-section-row">
+                  <span className="section-label">Live Mechanical Channels</span>
+                  <span className="meta-badge">
+                    {TRANSFORMATION_SPEC.modes[activeModeId].label.split('/')[0].trim()}
                   </span>
                 </div>
 
-                <div className="telemetry-grid">
-                  <div className="t-cell">
-                    <span>GROUND SPEED</span>
-                    <strong>{telemetry.vehicleSpeedKmh.toFixed(1)} km/h</strong>
+                <div className={`interlock-card sev-${telemetry.activeInterlockBadge.severity.toLowerCase()}`}>
+                  <span className="interlock-dot" />
+                  <div>
+                    <div className="interlock-title">
+                      PLC Interlock · {telemetry.activeInterlockBadge.severity}
+                    </div>
+                    <div className="interlock-desc">{telemetry.activeInterlockBadge.message}</div>
                   </div>
-                  <div className="t-cell">
-                    <span>TURBINE CORE</span>
-                    <strong>{Math.round(telemetry.turbineRpm).toLocaleString()} RPM</strong>
+                </div>
+
+                <div className="telemetry-list">
+                  <div className="telem-tile">
+                    <span>Ground Speed</span>
+                    <strong>
+                      {telemetry.vehicleSpeedKmh.toFixed(1)} <small>km/h</small>
+                    </strong>
+                    <div className="telem-bar">
+                      <i style={{ width: `${Math.min(100, (telemetry.vehicleSpeedKmh / 355) * 100)}%` }} />
+                    </div>
                   </div>
-                  <div className="t-cell">
-                    <span>HYD MANIFOLD</span>
-                    <strong>{telemetry.hydraulicPressureBar.toFixed(0)} bar</strong>
+
+                  <div className="telem-tile">
+                    <span>Turbine Core</span>
+                    <strong>
+                      {(telemetry.turbineRpm / 1000).toFixed(1)} <small>kRPM</small>
+                    </strong>
+                    <div className="telem-bar">
+                      <i style={{ width: `${Math.min(100, (telemetry.turbineRpm / 95000) * 100)}%` }} />
+                    </div>
                   </div>
-                  <div className="t-cell">
-                    <span>WHEELBASE</span>
-                    <strong>{telemetry.wheelbaseM.toFixed(3)} m</strong>
+
+                  <div className="telem-tile">
+                    <span>Hydraulic Line</span>
+                    <strong>
+                      {telemetry.hydraulicPressureBar.toFixed(0)} <small>bar</small>
+                    </strong>
+                    <div className="telem-bar">
+                      <i style={{ width: `${Math.min(100, (telemetry.hydraulicPressureBar / 320) * 100)}%` }} />
+                    </div>
                   </div>
-                  <div className="t-cell">
-                    <span>RIDE HEIGHT</span>
-                    <strong>{telemetry.rideHeightMm.toFixed(0)} mm</strong>
+
+                  <div className="telem-tile">
+                    <span>Wheelbase</span>
+                    <strong>
+                      {telemetry.wheelbaseM.toFixed(3)} <small>m</small>
+                    </strong>
+                    <div className="telem-bar">
+                      <i style={{ width: `${Math.min(100, ((telemetry.wheelbaseM - 2.1) / 0.25) * 100)}%` }} />
+                    </div>
                   </div>
-                  <div className="t-cell">
-                    <span>GROUND ERR</span>
-                    <strong>{telemetry.contactErrorMm.toFixed(3)} mm</strong>
+
+                  <div className="telem-tile">
+                    <span>Ride Height</span>
+                    <strong>
+                      {telemetry.rideHeightMm.toFixed(0)} <small>mm</small>
+                    </strong>
                   </div>
-                  <div className="t-cell">
-                    <span>FRONT SUSP</span>
-                    <strong>{telemetry.suspensionTravelFrontMm.toFixed(1)} mm</strong>
+
+                  <div className="telem-tile">
+                    <span>Contact Error</span>
+                    <strong>
+                      {telemetry.contactErrorMm.toFixed(3)} <small>mm</small>
+                    </strong>
                   </div>
-                  <div className="t-cell">
-                    <span>REAR SUSP</span>
-                    <strong>{telemetry.suspensionTravelRearMm.toFixed(1)} mm</strong>
+
+                  <div className="telem-tile">
+                    <span>Front Susp</span>
+                    <strong>
+                      {telemetry.suspensionTravelFrontMm.toFixed(1)} <small>mm</small>
+                    </strong>
                   </div>
-                  <div className="t-cell">
-                    <span>FRONT SHOCK</span>
-                    <strong>{(telemetry.frontShockStrokeRatio * 100).toFixed(1)}%</strong>
+
+                  <div className="telem-tile">
+                    <span>Rear Susp</span>
+                    <strong>
+                      {telemetry.suspensionTravelRearMm.toFixed(1)} <small>mm</small>
+                    </strong>
                   </div>
-                  <div className="t-cell">
-                    <span>REAR SHOCK</span>
-                    <strong>{(telemetry.rearShockStrokeRatio * 100).toFixed(1)}%</strong>
+
+                  <div className="telem-tile">
+                    <span>Front Shock</span>
+                    <strong>
+                      {(telemetry.frontShockStrokeRatio * 100).toFixed(0)} <small>%</small>
+                    </strong>
                   </div>
-                  <div className="t-cell">
-                    <span>HUB PIVOT</span>
-                    <strong>{telemetry.hubPivotAngleDeg.toFixed(1)}°</strong>
+
+                  <div className="telem-tile">
+                    <span>Rear Shock</span>
+                    <strong>
+                      {(telemetry.rearShockStrokeRatio * 100).toFixed(0)} <small>%</small>
+                    </strong>
                   </div>
-                  <div className="t-cell">
-                    <span>AERO FLAP</span>
-                    <strong>{telemetry.airBrakeFlapDeg.toFixed(1)}°</strong>
+
+                  <div className="telem-tile">
+                    <span>Hub Pivot</span>
+                    <strong>
+                      {telemetry.hubPivotAngleDeg.toFixed(1)} <small>°</small>
+                    </strong>
+                  </div>
+
+                  <div className="telem-tile">
+                    <span>Aero Flap</span>
+                    <strong>
+                      {telemetry.airBrakeFlapDeg.toFixed(1)} <small>°</small>
+                    </strong>
                   </div>
                 </div>
               </div>
@@ -894,125 +862,148 @@ export function TacticalHUD() {
       )}
 
       {/* =================================================================== */}
-      {/* BOTTOM CENTER: STATUS PILLS, SCRUBBER & 5-CARD MODE SELECTOR        */}
+      {/* BOTTOM FLEX BAR: Swatches (Left) · Mode Dock (Center) · Stats (Right)*/}
       {/* =================================================================== */}
-      <section className="wayne-bottom-deck">
-        {/* Live orange-dot status pill ribbon */}
-        <div className="status-ribbon">
-          {statusPills.map((pill) => (
-            <span key={pill.label} className={`status-pill ${pill.alert ? 'alert' : ''}`}>
-              <span className="pill-dot" />
-              <span className="pill-key">{pill.label}</span>
-              <strong className="pill-val">{pill.value}</strong>
-            </span>
-          ))}
-        </div>
-
-        {/* Inline slim timeline scrubber when transitioning or inspecting mechanics */}
-        {showScrubberBar && (
-          <div className="inline-scrubber">
-            <span className="scrub-stage">{STAGE_LABELS[transform.activeStage] ?? 'TRANSIT'}</span>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.005}
-              value={transform.progress}
-              onChange={(e) => setScrubProgress(parseFloat(e.target.value))}
-              aria-label="Transformation timeline scrubber"
-            />
-            <span className="scrub-pct">{Math.round(transform.progress * 100)}%</span>
-            <button className="scrub-mini-btn" onClick={togglePlayPause}>
-              {transform.isTransitioning && !transform.isPaused ? '❚❚' : '▶'}
-            </button>
+      <div className="hud-bottom-row">
+        {/* Left: Precision Surface Finish Swatches */}
+        <div className="hud-bottom-slot slot-left">
+          <div className="glass-bar finish-strip" title={`${finishSpec.label} — ${finishSpec.subtitle}`}>
+            <div className="swatch-row" role="group" aria-label="Surface Finish">
+              {ALL_FINISH_IDS.map((fid) => {
+                const spec = FINISH_PRESETS[fid];
+                return (
+                  <button
+                    key={fid}
+                    className={`swatch-dot ${finish === fid ? 'active' : ''}`}
+                    onClick={() => setFinish(fid)}
+                    title={`${spec.label} — ${spec.subtitle}`}
+                    aria-label={spec.label}
+                  >
+                    <span style={{ background: spec.swatchGradient }} />
+                  </button>
+                );
+              })}
+            </div>
+            <span className="strip-label">{finishSpec.label}</span>
           </div>
-        )}
-
-        <div className="deck-divider">
-          <span className="deck-line" />
-          <span className="deck-title">// BATPOD //</span>
-          <span className="deck-line" />
         </div>
 
-        {/* 5-Card Mode Selector Deck (4 Mode Thumbnails + Custom/Explode Card) */}
-        <div className="mode-cards-row">
-          {MODE_CARDS.map((card) => {
-            const isSelected = !isExploded && activeModeId === card.id;
-            return (
+        {/* Center: Context Chip + Inline Timeline + Mode Selector Dock */}
+        <div className="hud-bottom-slot slot-center">
+          {inspectedPart && (
+            <div className="context-chip">
+              <span className="context-dot" />
+              <span className="context-name">{PART_LABELS[inspectedPart]}</span>
               <button
-                key={card.id}
-                className={`mode-card ${isSelected ? 'active' : ''}`}
-                onClick={() => selectMode(card.id)}
+                className="context-action"
+                onClick={() =>
+                  setIsolatedPart(isolatedPart === inspectedPart ? null : inspectedPart)
+                }
               >
-                <div className="mode-thumb-wrap">
-                  <img
-                    src={card.thumb}
-                    alt={`${card.title} configuration`}
-                    className="mode-thumb-img"
-                    loading="eager"
-                  />
-                </div>
-                <div className="mode-card-title">{card.title}</div>
-                <div className="mode-card-sub">{card.subtitle}</div>
+                {isolatedPart === inspectedPart ? 'Show All' : 'Isolate'}
               </button>
-            );
-          })}
+            </div>
+          )}
 
+          {showTimeline && (
+            <div className="timeline-bar">
+              <span className="tl-stage">{stageInfo.label}</span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.005}
+                value={transform.progress}
+                onChange={(e) => setScrubProgress(parseFloat(e.target.value))}
+                aria-label="Transformation progress"
+              />
+              <span className="tl-pct">{Math.round(transform.progress * 100)}%</span>
+              <button
+                className="tl-btn"
+                onClick={togglePlayPause}
+                title="Play / Pause transition"
+              >
+                {transform.isTransitioning && !transform.isPaused ? '❚❚' : '▶'}
+              </button>
+              <button
+                className="tl-btn"
+                onClick={reverseActiveTransition}
+                title="Reverse transition"
+              >
+                ⇄
+              </button>
+            </div>
+          )}
+
+          <div className="mode-dock" role="group" aria-label="Batpod transformation modes">
+            {MODES.map((m) => {
+              const isActive = !isExploded && activeModeId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  className={`dock-mode ${isActive ? 'active' : ''}`}
+                  style={{ '--item-accent': m.accent } as React.CSSProperties}
+                  onClick={() => selectMode(m.id)}
+                >
+                  <div className="dock-thumb">
+                    <img src={m.thumb} alt="" loading="eager" />
+                  </div>
+                  <div className="dock-copy">
+                    <div className="dock-title-row">
+                      <span className="dock-name">{m.name}</span>
+                      <kbd>{m.keycap}</kbd>
+                    </div>
+                    <span className="dock-detail">{m.detail}</span>
+                  </div>
+                </button>
+              );
+            })}
+
+            {isCombatArmed && (
+              <button
+                className="dock-fire-btn"
+                onClick={fireCannons}
+                title="Test-fire twin 40mm autocannons (Space)"
+              >
+                <span className="btn-icon">
+                  <IconCrosshair />
+                </span>
+                <span>FIRE</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Right: Compact Live Telemetry Readout Pill */}
+        <div className="hud-bottom-slot slot-right">
           <button
-            className={`mode-card custom-card ${isExploded ? 'active' : ''}`}
-            onClick={toggleExplodedView}
+            className="glass-bar stats-strip"
+            onClick={() => setActiveFooterTab('telemetry')}
+            title="Open full 12-channel mechanical telemetry"
           >
-            <div className="custom-plus-box">{isExploded ? '⤡' : '+'}</div>
-            <div className="mode-card-title">{isExploded ? 'ASSEMBLE' : 'EXPLODED'}</div>
-            <div className="mode-card-sub">
-              {isExploded ? 'Collapse 6 Parts' : 'Inspect Internals'}
+            <div className="micro-stat">
+              <span className="ms-val">{Math.round(telemetry.vehicleSpeedKmh)}</span>
+              <span className="ms-unit">km/h</span>
+            </div>
+            <span className="group-divider" />
+            <div className="micro-stat">
+              <span className="ms-val">{telemetry.wheelbaseM.toFixed(2)}</span>
+              <span className="ms-unit">m</span>
+            </div>
+            <span className="group-divider" />
+            <div className="micro-stat">
+              <span className="ms-val">
+                {Math.abs(telemetry.hubPivotAngleDeg) > 1
+                  ? `${telemetry.hubPivotAngleDeg.toFixed(0)}°`
+                  : `${telemetry.rideHeightMm.toFixed(0)}`}
+              </span>
+              <span className="ms-unit">
+                {Math.abs(telemetry.hubPivotAngleDeg) > 1 ? 'hub' : 'mm'}
+              </span>
             </div>
           </button>
         </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* BOTTOM ARCHITECTURAL FOOTER                                          */}
-      {/* =================================================================== */}
-      <footer className="wayne-footer">
-        <div className="footer-side">
-          PROTECTING
-          <br />
-          WHAT MATTERS
-        </div>
-
-        <div className="footer-steps">
-          {(
-            [
-              ['01', 'CONFIGURE', 'configure'],
-              ['02', 'PERFORMANCE', 'performance'],
-              ['03', 'TECHNOLOGY', 'technology'],
-              ['04', 'TELEMETRY', 'telemetry'],
-            ] as const
-          ).map(([num, label, tab]) => {
-            const isCurrent =
-              tab === 'configure'
-                ? !configDrawerOpen && activeFooterTab === 'configure'
-                : configDrawerOpen && activeFooterTab === tab;
-            return (
-              <button
-                key={tab}
-                className={`footer-step ${isCurrent ? 'active' : ''}`}
-                onClick={() => (tab === 'configure' ? setConfigDrawerOpen(false) : openDrawerTab(tab))}
-              >
-                <span className="step-num">{num}</span>
-                <span className="step-label">{label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="footer-side right">
-          A SAFER GOTHAM
-          <br />
-          THROUGH INNOVATION
-        </div>
-      </footer>
+      </div>
     </div>
   );
 }

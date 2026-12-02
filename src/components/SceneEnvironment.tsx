@@ -146,52 +146,52 @@ export function SceneEnvironment() {
 
   return (
     <>
-      <color attach="background" args={[isLight ? '#dde3e8' : '#05070b']} />
-      <fog attach="fog" args={[isLight ? '#dde3e8' : '#05070b', isLight ? 13 : 11, isLight ? 36 : 34]} />
+      <color attach="background" args={[isLight ? '#e8ecf1' : '#080b10']} />
+      <fog attach="fog" args={[isLight ? '#e8ecf1' : '#080b10', isLight ? 14 : 12, isLight ? 38 : 34]} />
 
       {/* Deterministic offline studio IBL using Lightformer softbox strips */}
       <Environment resolution={256} frames={1} key={studioTheme}>
         <group rotation={[-Math.PI / 3, 0, 0]}>
-          {/* Main overhead clean-room softbox strip */}
+          {/* Main overhead studio softbox strip */}
           <Lightformer
             form="rect"
-            intensity={isLight ? 4.2 : 3.6}
-            color={isLight ? '#ffffff' : '#e8f1ff'}
-            position={[0, 5.5, 1.2]}
+            intensity={isLight ? 4.2 : 4.4}
+            color={isLight ? '#ffffff' : '#edf4ff'}
+            position={[0, 5.4, 1.0]}
             rotation={[Math.PI / 2, 0, 0]}
-            scale={[3.2, 10.5, 1]}
+            scale={[3.4, 11.0, 1]}
           />
           {/* Key softbox highlighting matte ceramic, carbon weave & machined titanium bevels */}
           <Lightformer
             form="rect"
-            intensity={isLight ? 3.2 : 2.8}
-            color="#fff8f0"
-            position={[5.2, 3.4, 3.6]}
+            intensity={isLight ? 3.2 : 3.6}
+            color="#fff7ee"
+            position={[5.0, 3.3, 3.6]}
             rotation={[0, -Math.PI / 3, 0]}
-            scale={[5.2, 2.8, 1]}
+            scale={[5.5, 3.0, 1]}
           />
           {/* Cool architectural fill strip along rider's right side */}
           <Lightformer
             form="rect"
-            intensity={isLight ? 2.6 : 3.1}
-            color={isLight ? '#d8e6f4' : '#8bc6ff'}
-            position={[-5.4, 2.8, -2.5]}
+            intensity={isLight ? 2.6 : 3.4}
+            color={isLight ? '#dae6f4' : '#96ccff'}
+            position={[-5.4, 2.8, -2.2]}
             rotation={[0, Math.PI / 2.2, 0]}
-            scale={[6.5, 2.4, 1]}
+            scale={[6.8, 2.6, 1]}
           />
-          {/* Rear silhouette kick lightformer */}
+          {/* Rear silhouette rim lightformer */}
           <Lightformer
             form="ring"
-            intensity={isLight ? 2.4 : 2.2}
-            color={isLight ? '#edf4fb' : '#a5d8ff'}
-            position={[0, 3.6, -6.2]}
-            scale={4.0}
+            intensity={isLight ? 2.4 : 2.8}
+            color={isLight ? '#eef4fb' : '#b8e0ff'}
+            position={[0, 3.4, -6.0]}
+            scale={4.2}
           />
           {/* Ground bounce panel */}
           <Lightformer
             form="rect"
-            intensity={isLight ? 1.4 : 0.9}
-            color={isLight ? '#eef3f7' : '#0ea5e9'}
+            intensity={isLight ? 1.4 : 1.1}
+            color={isLight ? '#eef3f7' : '#1b3552'}
             position={[0, -2.0, 0]}
             rotation={[-Math.PI / 2, 0, 0]}
             scale={[8, 8, 1]}
@@ -201,13 +201,13 @@ export function SceneEnvironment() {
 
       {/* Physical direct lighting rig */}
       <hemisphereLight
-        args={[isLight ? '#f4f8fc' : '#8fb8e6', isLight ? '#c0cad4' : '#0b0e14', isLight ? 0.95 : 0.35]}
+        args={[isLight ? '#f4f8fc' : '#a8c8ec', isLight ? '#c2ccd6' : '#101622', isLight ? 0.95 : 0.48]}
       />
 
       <directionalLight
         position={[4.2, 6.8, 4.8]}
-        intensity={isLight ? 2.4 : 2.6}
-        color={isLight ? '#fffdf9' : '#f5f7ff'}
+        intensity={isLight ? 2.4 : 2.9}
+        color={isLight ? '#fffdf9' : '#f7f9ff'}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-near={0.5}
@@ -222,18 +222,18 @@ export function SceneEnvironment() {
 
       <directionalLight
         position={[-4.6, 3.8, -4.0]}
-        intensity={isLight ? 1.1 : 1.35}
-        color={isLight ? '#dceaff' : '#7cc4ff'}
+        intensity={isLight ? 1.1 : 1.65}
+        color={isLight ? '#dceaff' : '#8acbff'}
       />
 
       {!isLight && (
         <spotLight
-          position={[0, 5.2, 0.2]}
-          angle={0.58}
-          penumbra={0.75}
-          intensity={18}
-          color="#d6eaff"
-          distance={14}
+          position={[0, 5.4, 0.4]}
+          angle={0.62}
+          penumbra={0.8}
+          intensity={22}
+          color="#e2f0ff"
+          distance={15}
           decay={2}
         />
       )}
@@ -243,11 +243,11 @@ export function SceneEnvironment() {
         <>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]} receiveShadow>
             <planeGeometry args={[52, 52]} />
-            <meshStandardMaterial color="#dde3e8" roughness={0.84} metalness={0.04} />
+            <meshStandardMaterial color="#e8ecf1" roughness={0.84} metalness={0.04} />
           </mesh>
           <ContactShadows
             position={[0, 0.0005, 0]}
-            opacity={0.56}
+            opacity={0.54}
             scale={7.2}
             blur={1.7}
             far={2.4}
@@ -259,17 +259,17 @@ export function SceneEnvironment() {
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]} receiveShadow>
           <planeGeometry args={[48, 48]} />
           <MeshReflectorMaterial
-            blur={[320, 96]}
+            blur={[360, 110]}
             resolution={512}
-            mixBlur={0.92}
-            mixStrength={2.1}
-            roughness={0.58}
+            mixBlur={0.9}
+            mixStrength={1.85}
+            roughness={0.62}
             depthScale={1.1}
             minDepthThreshold={0.4}
             maxDepthThreshold={1.4}
-            color="#0a0d13"
-            metalness={0.32}
-            mirror={0.45}
+            color="#0c1018"
+            metalness={0.34}
+            mirror={0.42}
           />
         </mesh>
       )}

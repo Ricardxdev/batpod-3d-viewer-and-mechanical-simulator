@@ -53,6 +53,7 @@ export interface BatpodStoreState {
   selectedPart: PartId | null;
   hoveredPart: PartId | null;
   audioMuted: boolean;
+  hudHidden: boolean;
   rightPanelOpen: boolean;
   leftHelpOpen: boolean;
 
@@ -76,6 +77,7 @@ export interface BatpodStoreState {
   setSelectedPart: (part: PartId | null) => void;
   setHoveredPart: (part: PartId | null) => void;
   toggleAudioMuted: () => void;
+  toggleHudHidden: () => void;
   setRightPanelOpen: (open: boolean) => void;
   setLeftHelpOpen: (open: boolean) => void;
   setInputPartial: (partial: Partial<SimInputState>) => void;
@@ -109,7 +111,7 @@ export const useBatpodStore = create<BatpodStoreState>((set, get) => ({
   telemetry: initialTelemetry,
 
   finish: 'stealth_black',
-  studioTheme: 'studio_light',
+  studioTheme: 'batcave_dark',
   activeFooterTab: 'configure',
   configDrawerOpen: false,
   demoTourActive: false,
@@ -121,6 +123,7 @@ export const useBatpodStore = create<BatpodStoreState>((set, get) => ({
   selectedPart: null,
   hoveredPart: null,
   audioMuted: true,
+  hudHidden: false,
   rightPanelOpen: false,
   leftHelpOpen: false,
 
@@ -272,6 +275,8 @@ export const useBatpodStore = create<BatpodStoreState>((set, get) => ({
     sharedAudioEngine.setMuted(nextMuted);
     set({ audioMuted: nextMuted });
   },
+
+  toggleHudHidden: () => set((s) => ({ hudHidden: !s.hudHidden })),
 
   setRightPanelOpen: (open) => set({ rightPanelOpen: open, configDrawerOpen: open }),
   setLeftHelpOpen: (open) => set({ leftHelpOpen: open }),

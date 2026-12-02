@@ -61,6 +61,14 @@ function useKeyboardControls(): void {
         store.toggleStudioTheme();
         return;
       }
+      if (e.code === 'KeyH' && !e.repeat) {
+        store.toggleHudHidden();
+        return;
+      }
+      if (e.code === 'KeyI' && !e.repeat) {
+        store.setConfigDrawerOpen(!store.configDrawerOpen);
+        return;
+      }
       if (e.code === 'KeyR' && !e.repeat) {
         store.resetCamera();
         return;
